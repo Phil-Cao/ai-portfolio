@@ -1,0 +1,2724 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 基础设施投资机会全景图 —「3大+2小」框架 ｜ 2026年6月12日</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  .top-nav { display:flex; gap:10px; margin-bottom:16px; align-items:center; flex-wrap:wrap; }
+  .top-nav a { display:inline-flex; align-items:center; gap:5px; padding:7px 16px; border-radius:8px; font-size:0.82rem; text-decoration:none; font-weight:500; transition:all 0.15s; border:1px solid #ddd; }
+  .top-nav a.nav-us { background:white; color:#6366f1; border-color:#6366f1; }
+  .top-nav a.nav-us:hover { background:#eef2ff; }
+  .top-nav a.nav-cn { background:white; color:#e74c3c; border-color:#e74c3c; }
+  .top-nav a.nav-cn:hover { background:#fef2f2; }
+  .top-nav a.nav-hk { background:white; color:#de2910; border-color:#de2910; }
+  .top-nav a.nav-hk:hover { background:#fef2f2; }
+  .top-nav .nav-label { font-size:0.78rem; color:#999; }
+  body {
+    font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #f5f6fa; color: #1a1a2e; line-height:1.7;
+    max-width: 1300px; margin:0 auto; padding: 20px;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    color: white; border-radius: 16px; padding: 44px 40px 36px; margin-bottom: 28px;
+    position: relative; overflow: hidden;
+  }
+  .hero::after {
+    content: ''; position: absolute; top: -60px; right: -40px;
+    width: 300px; height: 300px; border-radius: 50%;
+    background: rgba(255,255,255,0.04); pointer-events:none;
+  }
+  .hero h1 { font-size: 1.9rem; font-weight:700; margin-bottom:10px; letter-spacing: -0.5px; }
+  .hero .subtitle { font-size: 0.93rem; opacity:0.82; font-weight:300; line-height:1.6; }
+  .hero .date-badge { display:inline-block; background: rgba(255,255,255,0.12); padding: 4px 14px; border-radius: 20px; font-size: 0.8rem; margin-top: 14px; }
+  .hero .stats { display:flex; gap:28px; margin-top:20px; flex-wrap:wrap; }
+  .hero .stat-item { font-size:0.82rem; opacity:0.8; }
+  .hero .stat-item strong { font-size:1.3rem; color:#fbbf24; }
+
+  /* ---- OVERVIEW ROW ---- */
+  .overview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 28px; }
+  .ov-card {
+    background: white; border-radius: 12px; padding: 18px 14px; text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05); border-top: 3px solid #e0e0e0;
+    transition: transform 0.15s;
+  }
+  .ov-card:hover { transform: translateY(-2px); }
+  .ov-card.major { border-top-color: #e74c3c; }
+  .ov-card.minor { border-top-color: #3498db; }
+  .ov-card .cat-num { font-size: 0.7rem; text-transform: uppercase; color: #999; letter-spacing:1px; margin-bottom:2px; }
+  .ov-card .cat-name { font-size: 1.35rem; font-weight:700; line-height:1.2; }
+  .ov-card .cat-tagline { font-size: 0.72rem; color: #777; margin-top:4px; }
+  .ov-card .cat-count { font-size:0.68rem; color:#aaa; margin-top:6px; }
+
+  /* ---- SECTION ---- */
+  .section { background: white; border-radius: 14px; padding: 30px 32px; margin-bottom: 22px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04); }
+  .section-header { display: flex; align-items:center; gap: 14px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid #eee; }
+  .section-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items:center; justify-content: center; font-size: 1.5rem; color: white; flex-shrink:0; }
+  .section-header h2 { font-size: 1.35rem; font-weight:700; }
+  .section-header .badge { display:inline-block; padding:2px 10px; border-radius: 12px; font-size:0.72rem; font-weight:600; margin-left:6px; }
+  .section-header .sub-info { font-size:0.82rem; color:#888; margin-top:2px; }
+
+  .logic { background: #f8f9fd; border-left: 4px solid #6366f1; border-radius: 0 10px 10px 0; padding: 14px 20px; margin-bottom: 20px; font-size:0.9rem; color: #333; }
+
+  .dual-tables { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .market-block { background: #fafbfc; border-radius: 10px; padding: 16px; }
+  .market-block h3 { font-size: 0.93rem; margin-bottom: 10px; padding-bottom: 8px; border-bottom:2px solid #e0e0e0; display:flex; align-items:center; gap:6px; }
+  .market-block h3 .flag { font-size:1.1rem; }
+  .market-block h3 .stock-count { font-size:0.72rem; color:#999; font-weight:400; margin-left:auto; }
+
+  table { width:100%; border-collapse: collapse; font-size:0.8rem; }
+  th { background: #f0f1f5; padding: 7px 8px; text-align: left; font-weight:600; font-size:0.74rem; color: #555; border-bottom:2px solid #ddd; white-space:nowrap; }
+  td { padding: 6px 8px; border-bottom: 1px solid #eee; vertical-align:top; }
+  tr:hover td { background: #f4f5fd; }
+  .code { font-family: 'SF Mono', 'Consolas', monospace; color: #6366f1; font-size:0.74rem; white-space:nowrap; }
+  .price { font-weight:600; white-space:nowrap; font-size:0.82rem; }
+  .up { color: #e74c3c; } .down { color: #22c55e; }
+  .mcap { color: #555; white-space:nowrap; }
+  .pe { color: #888; white-space:nowrap; }
+  .rationale { font-size:0.76rem; color: #555; max-width:250px; line-height:1.4; }
+  .tag { display:inline-block; background:#eef2ff; color:#4338ca; padding:1px 7px; border-radius:4px; font-size:0.66rem; margin:1px 2px; }
+  .tag-new { background:#dcfce7; color:#15803d; }
+
+  .insight { background: linear-gradient(135deg, #fff7ed, #fffbeb); border: 1px solid #fde68a; border-radius: 10px; padding: 15px 20px; margin-top: 18px; font-size:0.86rem; color: #92400e; }
+
+  /* ---- TOC ---- */
+  .toc { background:white; border-radius:14px; padding:20px 28px; margin-bottom:24px; box-shadow:0 2px 8px rgba(0,0,0,0.04); }
+  .toc h3 { font-size:0.95rem; margin-bottom:12px; color:#555; }
+  .toc-grid { display:flex; gap:16px; flex-wrap:wrap; }
+  .toc-item { padding:6px 14px; background:#f8f9fd; border-radius:8px; font-size:0.82rem; color:#4338ca; text-decoration:none; border:1px solid #e0e0e0; }
+  .toc-item:hover { background:#eef2ff; }
+
+  /* ---- DOSSIER ---- */
+  .dossier { background:white; border-radius:14px; padding:26px 30px; margin-bottom:22px; box-shadow:0 2px 12px rgba(0,0,0,0.04); border:2px solid #6366f1; }
+  .dossier h2 { font-size:1.25rem; margin-bottom:14px; }
+  .dossier table { font-size:0.82rem; }
+  .dossier th { font-size:0.76rem; }
+
+  /* ---- PORTFOLIO DASHBOARD ---- */
+  .dashboard { background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); color: white; border-radius: 16px; padding: 36px 40px; margin-bottom: 22px; }
+  .dashboard h2 { font-size: 1.3rem; margin-bottom: 20px; display:flex; align-items:center; gap: 10px; }
+  .dash-summary { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 24px; }
+  .dash-card { background: rgba(255,255,255,0.08); border-radius: 10px; padding: 16px 18px; text-align: center; }
+  .dash-card .d-label { font-size: 0.7rem; text-transform: uppercase; opacity: 0.7; letter-spacing: 0.5px; }
+  .dash-card .d-value { font-size: 1.5rem; font-weight: 700; margin-top: 4px; }
+  .dash-card .d-sub { font-size: 0.72rem; opacity: 0.6; margin-top: 2px; }
+  .dash-card.gain { border-left: 3px solid #22c55e; } .dash-card.loss { border-left: 3px solid #ef4444; }
+  .dash-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .dash-panel { background: rgba(255,255,255,0.05); border-radius: 10px; padding: 18px 20px; }
+  .dash-panel h4 { font-size: 0.85rem; margin-bottom: 12px; opacity: 0.9; }
+  .dash-bar-row { display:flex; align-items:center; gap: 8px; margin-bottom:6px; font-size: 0.78rem; }
+  .dash-bar-row .d-name { width: 60px; text-align: right; flex-shrink: 0; }
+  .dash-bar-wrap { flex:1; height:18px; background: rgba(255,255,255,0.1); border-radius: 9px; overflow: hidden; min-width: 80px; }
+  .dash-bar-fill { height:100%; border-radius:9px; transition: width 0.5s; }
+  .dash-pct { width: 65px; text-align: right; font-weight: 600; font-size: 0.76rem; flex-shrink:0; }
+  .dash-amount { width: 100px; text-align: right; font-size: 0.72rem; opacity: 0.7; flex-shrink:0; }
+  .dash-table { width:100%; font-size:0.78rem; border-collapse:collapse; }
+  .dash-table th { text-align:left; padding:4px 8px; font-size:0.68rem; opacity:0.6; font-weight:500; border-bottom:1px solid rgba(255,255,255,0.1); }
+  .dash-table td { padding:5px 8px; border-bottom:1px solid rgba(255,255,255,0.05); }
+  .dash-table .up { color:#22c55e; } .dash-table .down { color:#ef4444; }
+  .dash-empty { text-align:center; padding:30px; opacity:0.5; font-size:0.85rem; }
+  .dash-btn { display:inline-flex; align-items:center; gap:6px; padding:8px 20px; border-radius:8px; font-size:0.82rem; font-weight:600; cursor:pointer; border:none; transition:all 0.15s; font-family:inherit; background:rgba(255,255,255,0.15); color:white; }
+  .dash-btn:hover { background:rgba(255,255,255,0.25); }
+  .dash-status { font-size:0.7rem; opacity:0.6; margin-left:12px; }
+
+  /* ---- AI ANALYSIS ---- */
+  .ai-panel { background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460); color: #e0e6ed; border-radius: 16px; padding: 36px 40px; margin-bottom: 22px; border: 1px solid rgba(99,102,241,0.3); position: relative; overflow: hidden; }
+  .ai-panel::before { content: ''; position: absolute; top: -80px; right: -80px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(99,102,241,0.12) 0%, transparent 70%); pointer-events: none; }
+  .ai-panel h2 { font-size: 1.3rem; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; position: relative; z-index: 1; }
+  .ai-panel .ai-subtitle { font-size: 0.78rem; opacity: 0.6; margin-bottom: 24px; position: relative; z-index: 1; }
+  .ai-panel .ai-content { position: relative; z-index: 1; font-size: 0.88rem; line-height: 1.9; }
+  .ai-panel .ai-content h3 { font-size: 1.05rem; font-weight: 700; margin: 28px 0 12px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.1); color: #a5b4fc; }
+  .ai-panel .ai-content h4 { font-size: 0.9rem; font-weight: 600; margin: 16px 0 8px; color: #c7d2fe; }
+  .ai-panel .ai-content p { margin-bottom: 10px; }
+  .ai-panel .ai-content ul, .ai-panel .ai-content ol { margin: 8px 0 14px 20px; }
+  .ai-panel .ai-content li { margin-bottom: 4px; }
+  .ai-panel .ai-content strong { color: #fbbf24; font-weight: 600; }
+  .ai-panel .ai-content table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.8rem; }
+  .ai-panel .ai-content th { background: rgba(255,255,255,0.08); padding: 8px 10px; text-align: left; font-weight: 600; font-size: 0.74rem; color: #a5b4fc; border-bottom: 1px solid rgba(255,255,255,0.12); }
+  .ai-panel .ai-content td { padding: 7px 10px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .ai-panel .ai-content code { background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px; font-size: 0.82rem; color: #e2e8f0; }
+  .ai-panel .ai-content blockquote { border-left: 3px solid #6366f1; padding: 8px 16px; margin: 12px 0; background: rgba(99,102,241,0.08); border-radius: 0 8px 8px 0; color: #c7d2fe; font-style: italic; }
+  .ai-loading { display: flex; align-items: center; gap: 12px; padding: 40px 20px; justify-content: center; font-size: 0.95rem; opacity: 0.7; }
+  .ai-loading .spinner { width: 28px; height: 28px; border: 3px solid rgba(255,255,255,0.15); border-top-color: #6366f1; border-radius: 50%; animation: spin 0.8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .ai-error { text-align: center; padding: 40px 20px; color: #fca5a5; }
+  .ai-error .icon { font-size: 2rem; margin-bottom: 10px; }
+  .ai-empty { text-align: center; padding: 60px 20px; opacity: 0.5; }
+  .ai-empty .icon { font-size: 2.5rem; margin-bottom: 12px; }
+  .ai-actions { display: flex; align-items: center; gap: 10px; position: relative; z-index: 1; }
+  .ai-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 20px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.15s; font-family: inherit; }
+  .ai-btn-primary { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; }
+  .ai-btn-primary:hover { background: linear-gradient(135deg, #4f46e5, #7c3aed); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(99,102,241,0.35); }
+  .ai-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+  .ai-btn-secondary { background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.15); }
+  .ai-btn-secondary:hover { background: rgba(255,255,255,0.18); }
+  .ai-meta { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; font-size: 0.72rem; opacity: 0.5; position: relative; z-index: 1; }
+
+  /* ---- SIGNAL ANALYSIS ---- */
+  .signal-panel { background: linear-gradient(135deg, #1a1a2e, #0f2027, #203a43); color: #e0e6ed; border-radius: 16px; padding: 36px 40px; margin-bottom: 22px; border: 1px solid rgba(245,158,11,0.3); position: relative; overflow: hidden; }
+  .signal-panel::before { content: ''; position: absolute; top: -60px; right: -60px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(245,158,11,0.1) 0%, transparent 70%); pointer-events: none; }
+  .signal-panel h2 { font-size: 1.25rem; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; position: relative; z-index: 1; }
+  .signal-panel .sig-subtitle { font-size: 0.78rem; opacity: 0.6; margin-bottom: 20px; position: relative; z-index: 1; }
+  .signal-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; position: relative; z-index: 1; }
+  .signal-summary .sig-stat { background: rgba(255,255,255,0.06); border-radius: 10px; padding: 14px 16px; text-align: center; }
+  .sig-stat .sig-num { font-size: 2rem; font-weight: 700; }
+  .sig-stat .sig-label { font-size: 0.7rem; opacity: 0.6; margin-top: 2px; }
+  .sig-badge { display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 0.7rem; font-weight: 700; }
+  .sig-badge.buy { background: rgba(34,197,94,0.2); color: #4ade80; border: 1px solid rgba(34,197,94,0.3); }
+  .sig-badge.sell { background: rgba(239,68,68,0.2); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+  .sig-badge.info { background: rgba(99,102,241,0.2); color: #a5b4fc; border: 1px solid rgba(99,102,241,0.3); }
+  .sig-table-wrap { overflow-x: auto; position: relative; z-index: 1; }
+  .sig-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+  .sig-table th { background: rgba(255,255,255,0.06); padding: 8px 10px; text-align: left; font-weight: 600; font-size: 0.72rem; color: #a5b4fc; border-bottom: 1px solid rgba(255,255,255,0.1); white-space: nowrap; }
+  .sig-table td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .sig-table tr:hover td { background: rgba(255,255,255,0.03); }
+  .sig-row-buy { border-left: 3px solid #22c55e; }
+  .sig-row-sell { border-left: 3px solid #ef4444; }
+  .signal-ai { background: rgba(255,255,255,0.04); border-radius: 10px; padding: 20px 24px; margin-top: 24px; position: relative; z-index: 1; font-size: 0.86rem; line-height: 1.8; }
+  .signal-ai h3 { color: #fbbf24; font-size: 1rem; margin-bottom: 12px; }
+  .signal-ai h4 { color: #fcd34d; font-size: 0.88rem; margin: 14px 0 6px; }
+  .signal-ai strong { color: #fbbf24; }
+  .signal-ai ul, .signal-ai ol { margin: 6px 0 10px 18px; }
+  .signal-ai li { margin-bottom: 3px; }
+  .signal-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 20px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer; border: none; transition: all 0.15s; font-family: inherit; }
+  .signal-btn-primary { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; }
+  .signal-btn-primary:hover { background: linear-gradient(135deg, #d97706, #b45309); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(245,158,11,0.35); }
+  .signal-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+  .signal-btn-secondary { background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.15); }
+  .signal-btn-secondary:hover { background: rgba(255,255,255,0.18); }
+  .sig-no-data { text-align: center; padding: 40px; opacity: 0.5; }
+  @media (max-width: 768px) { .signal-summary { grid-template-columns: repeat(2, 1fr); } }
+
+  /* ---- FOOTER ---- */
+  .disclaimer { text-align:center; font-size:0.7rem; color: #aaa; margin-top: 32px; padding: 18px; border-top:1px solid #eee; line-height:1.8; }
+
+  hr.divider { border:none; border-top:1px dashed #ddd; margin:16px 0; }
+
+  @media (max-width: 960px) {
+    .overview { grid-template-columns: repeat(3, 1fr); }
+    .ov-card .cat-name { font-size: 1.1rem; }
+    .dash-summary { grid-template-columns: repeat(2, 1fr); }
+    .dash-row { grid-template-columns: 1fr; }
+    .dual-tables { grid-template-columns: 1fr; }
+    body { padding: 10px; }
+    .section { padding: 18px 14px; }
+    .dashboard { padding: 24px 18px; }
+  }
+
+  /* ── K-line Chart Modal ── */
+  .chart-overlay {
+    display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+    background:rgba(0,0,0,0.75); z-index:9999; justify-content:center; align-items:center;
+  }
+  .chart-overlay.show { display:flex; }
+  .chart-modal {
+    background:#1a1a2e; border-radius:14px; padding:24px 28px; width:95%; max-width:1100px;
+    max-height:92vh; border:1px solid rgba(255,255,255,0.12); position:relative;
+    box-shadow:0 20px 60px rgba(0,0,0,0.5); overflow:hidden;
+  }
+  .chart-modal .chart-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; flex-wrap:wrap; gap:10px; }
+  .chart-modal .chart-title { font-size:1.05rem; font-weight:700; color:#fbbf24; }
+  .chart-modal .chart-sub { font-size:0.72rem; opacity:0.55; }
+  .chart-close { background:rgba(255,255,255,0.1); border:none; color:#fff; font-size:1.4rem; width:34px; height:34px; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:0.15s; }
+  .chart-close:hover { background:rgba(239,68,68,0.5); }
+  .chart-toolbar { display:flex; gap:8px; flex-wrap:wrap; }
+  .chart-tb-btn { padding:4px 12px; border-radius:6px; font-size:0.72rem; cursor:pointer; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.05); color:#ccc; font-family:inherit; transition:0.15s; }
+  .chart-tb-btn:hover { background:rgba(255,255,255,0.12); }
+  .chart-tb-btn.active { background:rgba(245,158,11,0.2); border-color:#f59e0b; color:#fbbf24; }
+  .chart-canvas-wrap { position:relative; overflow:hidden; border-radius:8px; background:rgba(0,0,0,0.2); }
+  .chart-canvas-wrap canvas { display:block; width:100%; }
+  .chart-tooltip { position:absolute; background:rgba(0,0,0,0.85); color:#e0e6ed; padding:8px 12px; border-radius:8px; font-size:0.72rem; pointer-events:none; display:none; border:1px solid rgba(255,255,255,0.12); white-space:nowrap; line-height:1.6; z-index:10; }
+  .chart-legend { display:flex; gap:16px; margin-top:8px; font-size:0.7rem; opacity:0.5; flex-wrap:wrap; }
+  .chart-legend span { display:inline-flex; align-items:center; gap:4px; }
+  .chart-legend .up-dot { width:10px; height:10px; border-radius:2px; background:#22c55e; }
+  .chart-legend .dn-dot { width:10px; height:10px; border-radius:2px; background:#ef4444; }
+  .chart-loading { text-align:center; padding:60px; opacity:0.5; }
+  .chart-loading .spinner { width:28px; height:28px; border:3px solid rgba(255,255,255,0.08); border-top-color:#f59e0b; border-radius:50%; animation:spin 0.7s linear infinite; margin:0 auto 14px; }
+  tr[data-ticker] { cursor:pointer; transition:background 0.1s; }
+  tr[data-ticker]:hover td { background:rgba(245,158,11,0.08) !important; }
+
+  /* ── Cost Management ── */
+  .cost-panel { background:rgba(255,255,255,0.05); border-radius:12px; padding:20px 22px; border:1px solid rgba(255,255,255,0.08); }
+  .cost-panel h4 { font-size:0.88rem; margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+  .cost-row { display:flex; gap:20px; flex-wrap:wrap; }
+  .cost-card { flex:1; min-width:150px; background:rgba(0,0,0,0.2); border-radius:10px; padding:14px 16px; text-align:center; }
+  .cost-card .c-label { font-size:0.68rem; opacity:0.5; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px; }
+  .cost-card .c-value { font-size:1.3rem; font-weight:700; }
+  .cost-card .c-sub { font-size:0.68rem; opacity:0.45; margin-top:2px; }
+  .cost-card.editable { border:1px dashed rgba(245,158,11,0.3); cursor:pointer; transition:all 0.15s; }
+  .cost-card.editable:hover { background:rgba(245,158,11,0.06); border-color:rgba(245,158,11,0.5); }
+  .cost-edit-row { display:flex; align-items:center; gap:8px; margin-top:14px; flex-wrap:wrap; }
+  .cost-edit-row input { background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.15); color:#fff; padding:7px 12px; border-radius:7px; font-size:0.85rem; font-family:inherit; width:180px; }
+  .cost-edit-row input:focus { outline:none; border-color:#f59e0b; }
+  .cost-edit-row button { padding:7px 16px; border-radius:7px; font-size:0.78rem; cursor:pointer; border:none; font-family:inherit; font-weight:600; transition:0.15s; }
+  .cost-btn-save { background:linear-gradient(135deg,#f59e0b,#d97706); color:#fff; }
+  .cost-btn-save:hover { background:linear-gradient(135deg,#d97706,#b45309); }
+  .cost-btn-reset { background:rgba(255,255,255,0.08); color:#ccc; border:1px solid rgba(255,255,255,0.12); }
+  .cost-btn-reset:hover { background:rgba(255,255,255,0.14); }
+  .cost-history { margin-top:16px; font-size:0.7rem; opacity:0.4; }
+  .cost-history span { margin-right:16px; }
+
+  /* ── Pie Chart ── */
+  .pie-wrap { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; min-height:260px; }
+  .pie-wrap canvas { max-width:280px; max-height:280px; }
+  .pie-legend { display:grid; grid-template-columns:1fr 1fr; gap:4px 16px; font-size:0.68rem; width:100%; max-width:400px; }
+  .pie-legend-item { display:flex; align-items:center; gap:4px; cursor:pointer; padding:2px 4px; border-radius:4px; transition:0.1s; }
+  .pie-legend-item:hover { background:rgba(255,255,255,0.05); }
+  .pie-dot { width:8px; height:8px; border-radius:2px; flex-shrink:0; }
+  .pie-name { opacity:0.7; } .pie-pct { margin-left:auto; opacity:0.5; font-size:0.64rem; }
+  .pie-empty { text-align:center; padding:40px; opacity:0.4; font-size:0.82rem; }
+
+  /* ── Value History Chart ── */
+  .history-panel { background:rgba(255,255,255,0.05); border-radius:12px; padding:18px 20px; border:1px solid rgba(255,255,255,0.08); }
+  .history-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; flex-wrap:wrap; gap:8px; }
+  .history-top h4 { font-size:0.88rem; margin:0; display:flex; align-items:center; gap:8px; }
+  .val-history-wrap { position:relative; }
+  .val-history-wrap canvas { display:block; width:100%; }
+  .val-history-tooltip { position:absolute; background:rgba(0,0,0,0.85); color:#e0e6ed; padding:6px 10px; border-radius:6px; font-size:0.7rem; pointer-events:none; display:none; border:1px solid rgba(255,255,255,0.1); white-space:nowrap; z-index:5; }
+  .val-history-empty { text-align:center; padding:30px; opacity:0.4; font-size:0.78rem; }
+</style>
+</head>
+<body>
+
+<!-- ====== HERO ====== -->
+<div class="top-nav">
+  <span class="nav-label">📊 我的持仓：</span>
+  <a href="AI-portfolio-us.html" class="nav-us">🇺🇸 美股持仓管理</a>
+  <a href="AI-portfolio-cn.html" class="nav-cn">🇨🇳 A股持仓管理</a>
+  <a href="AI-portfolio-hk.html" class="nav-hk">🇭🇰 港股持仓管理</a>
+</div>
+
+<div class="hero">
+  <h1>⚡ AI 基础设施投资机会全景图 <span style="font-size:1rem; font-weight:400; opacity:0.7;">v3 扩展版</span></h1>
+  <div class="subtitle">基于「3大项 + 3小项」框架，覆盖 A 股 + 美股全产业链，共纳入 <strong>120+</strong> 只标的<br>
+  核心洞察：瓶颈在不断下移 — 从算力 → 内存 → 网络 → 电力，每一轮迁移都创造新超额窗口；云计算厂商是AI基础设施的终极买单方；物理AI是下一波万亿级浪潮</div>
+  <div class="date-badge">📅 2026年6月12日 · 综合自东方财富、新浪财经、TECHi、Morningstar、CNN、StockAnalysis 等</div>
+  <div class="stats">
+    <div class="stat-item">覆盖标的 <strong>210+</strong></div>
+    <div class="stat-item">美股 <strong>100+</strong></div>
+    <div class="stat-item">A股 <strong>100+</strong></div>
+    <div class="stat-item">11大板块</div>
+    <div class="stat-item">新增 <strong>EDA/量子/企业AI/ETF</strong></div>
+  </div>
+</div>
+
+<!-- ====== TOC ====== -->
+<div class="toc">
+  <h3>📑 快速导航</h3>
+  <div class="toc-grid">
+    <a class="toc-item" href="#sec-compute">① 算 — 芯片·设备·PCB·服务器·EDA·量子 (39只)</a>
+    <a class="toc-item" href="#sec-memory">② 存 — HBM·DRAM·NAND (13只)</a>
+    <a class="toc-item" href="#sec-power">③ 电 — 核电·电网·电气设备·AI数据中心 (25只)</a>
+    <a class="toc-item" href="#sec-cooling">④ 散热 — 液冷·温控 (12只)</a>
+    <a class="toc-item" href="#sec-interconnect">⑤ 互联 — CPO·光纤·交换机 (24只)</a>
+    <a class="toc-item" href="#sec-cloud">⑥ 云 — 云计算·AI云服务·企业AI软件 (27只)</a>
+    <a class="toc-item" href="#sec-physical">⑦ 物理AI — 机器人·自动驾驶·具身智能 (13只)</a>
+    <a class="toc-item" href="#sec-etf">📈 ETF — 指数·行业·杠杆 (42只)</a>
+    <a class="toc-item" href="#sec-upstream">⑩ 上游 — 金属·矿产·锂电·储能 (45只)</a>
+    <a class="toc-item" href="#sec-other">⑧ 其他 — 消费·金融·互联网 (15只)</a>
+    <a class="toc-item" href="#sec-cash">⑨ 现金 — 现金及等价物</a>
+    <a class="toc-item" href="#sec-strategy">🎯 综合配置</a>
+  </div>
+</div>
+
+<!-- ====== OVERVIEW ====== -->
+<div class="overview">
+  <div class="ov-card major">
+    <div class="cat-num">大项 ①</div>    <div class="cat-name">算</div>
+    <div class="cat-tagline">芯片/设备/服务器/PCB/EDA/量子</div><div class="cat-count">39只标的</div>
+  </div>
+  <div class="ov-card major">
+    <div class="cat-num">大项 ②</div><div class="cat-name">存</div>
+    <div class="cat-tagline">HBM/DRAM/NAND</div><div class="cat-count">13只标的</div>
+  </div>
+  <div class="ov-card major">
+    <div class="cat-num">大项 ③</div><div class="cat-name">电</div>
+    <div class="cat-tagline">核电/电网/电气/数据中心</div><div class="cat-count">25只标的</div>
+  </div>
+  <div class="ov-card minor">
+    <div class="cat-num">小项 ①</div><div class="cat-name">散热</div>
+    <div class="cat-tagline">液冷/温控</div><div class="cat-count">12只标的</div>
+  </div>
+  <div class="ov-card minor">
+    <div class="cat-num">小项 ②</div>    <div class="cat-name">互联</div>
+    <div class="cat-tagline">CPO/光纤/连接器</div><div class="cat-count">24只标的</div>
+  </div>
+  <div class="ov-card minor">
+    <div class="cat-num">小项 ③</div>    <div class="cat-name">云</div>
+    <div class="cat-tagline">云计算/企业AI软件</div><div class="cat-count">27只标的</div>
+  </div>
+  <div class="ov-card" style="border-top-color:#14b8a6;">
+    <div class="cat-num">新增 ⑩</div>    <div class="cat-name">上游</div>
+    <div class="cat-tagline">金属/矿产/锂电/储能</div><div class="cat-count">45只标的</div>
+  </div>
+  <div class="ov-card" style="border-top-color:#f97316;">
+    <div class="cat-num">新增 ⑦</div>    <div class="cat-name">物理AI</div>
+    <div class="cat-tagline">机器人/自动驾驶/具身智能</div><div class="cat-count">13只标的</div>
+  </div>
+  <div class="ov-card" style="border-top-color:#eab308;">
+    <div class="cat-num">新增 📈</div>    <div class="cat-name">ETF</div>
+    <div class="cat-tagline">指数/行业/杠杆/主题</div><div class="cat-count">42只标的</div>
+  </div>
+  <div class="ov-card" style="border-top-color:#6b7280;">
+    <div class="cat-num">新增 ⑧</div>    <div class="cat-name">其他</div>
+    <div class="cat-tagline">消费/金融/互联网/特殊</div><div class="cat-count">20只标的</div>
+  </div>
+  <div class="ov-card" style="border-top-color:#94a3b8;">
+    <div class="cat-num">新增 ⑨</div>    <div class="cat-name">现金</div>
+    <div class="cat-tagline">现金及等价物</div><div class="cat-count">灵活配置</div>
+  </div>
+</div>
+
+<!-- ================================================================== -->
+<!-- ① 算 -->
+<!-- ================================================================== -->
+<div class="section" id="sec-compute">
+  <div class="section-header">
+    <div class="section-icon" style="background:linear-gradient(135deg,#e74c3c,#c0392b)">🧠</div>
+    <div>
+      <h2>① 算 — GPU / ASIC / 设备 / 代工 / EDA / 量子 <span class="badge" style="background:#fef2f2;color:#dc2626;">大项</span></h2>
+      <div class="sub-info">最显眼的一层，但真正的胜负手已不在FLOPS — 而被内存墙 + 互联墙卡脖子</div>
+    </div>
+  </div>
+
+  <div class="logic">
+    <strong>📐 投资逻辑：</strong> 英伟达仍是AI算力确定性最高的锚，但涨幅边际递减。<strong>ASIC 定制化</strong>（博通AVGO、Marvell MRVL）和<strong>半导体设备</strong>（AMAT、LRCX、ASML）可能是2026下半年更大的超额来源。A股侧，寒武纪/海光处于国产替代叙事高峰。<br>
+    新增关注：<strong>AMAT/LRCX/KLAC</strong>（半导体设备三巨头）——无论谁做芯片，买设备的一定赚钱。
+  </div>
+
+  <!-- SUB-SECTION: 芯片设计 -->
+  <h3 style="font-size:0.9rem; color:#888; margin:16px 0 10px 0;">▸ 子板块 A：AI 芯片设计</h3>
+  <div class="dual-tables">
+    <div class="market-block">
+      <h3><span class="flag">🇨🇳</span> A 股<span class="stock-count">6只</span></h3>
+      <table>
+        <tr><th style="width:26%">标的</th><th>代码</th><th>≈股价</th><th>≈市值</th><th style="width:32%">核心逻辑</th></tr>
+        <tr><td><strong>寒武纪</strong></td><td class="code">688256</td><td class="price">¥1,231</td><td class="mcap">7,734亿</td><td class="rationale">AI训练芯片国产替代标杆，千元股</td></tr>
+        <tr><td><strong>海光信息</strong></td><td class="code">688041</td><td class="price">¥284.8</td><td class="mcap">6,620亿</td><td class="rationale">CPU+DCU双线，信创+AI</td></tr>
+        <tr><td><strong>景嘉微</strong></td><td class="code">300474</td><td class="price">—</td><td class="mcap">~800亿</td><td class="rationale">GPU对标，军用+民用双市场</td></tr>
+        <tr><td><strong>韦尔股份</strong></td><td class="code">603501</td><td class="price">—</td><td class="mcap">~1,500亿</td><td class="rationale">CIS图像传感器，AI视觉入口</td></tr>
+        <tr><td><strong>复旦微电</strong></td><td class="code">688385</td><td class="price">—</td><td class="mcap">~500亿</td><td class="rationale">FPGA+安全芯片，AI边缘推理</td></tr>
+        <tr><td><strong>翱捷科技</strong></td><td class="code">688220</td><td class="price">—</td><td class="mcap">~400亿</td><td class="rationale">蜂窝基带+AIoT SoC</td></tr>
+      </table>
+    </div>
+    <div class="market-block">
+      <h3><span class="flag">🇺🇸</span> 美股<span class="stock-count">5只</span></h3>
+      <table>
+        <tr><th style="width:26%">标的</th><th>代码</th><th>≈股价</th><th>≈市值</th><th style="width:32%">核心逻辑</th></tr>
+        <tr><td><strong>NVIDIA</strong></td><td class="code">NVDA</td><td class="price">~$205</td><td class="mcap">5.04万亿</td><td class="rationale">GPU绝对霸主，CUDA生态</td></tr>
+        <tr><td><strong>AMD</strong></td><td class="code">AMD</td><td class="price">—</td><td class="mcap">~2,500亿</td><td class="rationale">MI系列追赶NVDA，GPU第二极</td></tr>
+        <tr><td><strong>Broadcom</strong></td><td class="code">AVGO</td><td class="price">—</td><td class="mcap">~1万亿+</td><td class="rationale">ASIC定制之王，Google TPU核心</td></tr>
+        <tr><td><strong>Marvell</strong></td><td class="code">MRVL</td><td class="price">—</td><td class="mcap">~1,000亿+</td><td class="rationale">定制ASIC+DPU，AWS合作</td></tr>
+        <tr><td><strong>Intel</strong></td><td class="code">INTC</td><td class="price">—</td><td class="mcap">~1,000亿</td><td class="rationale">18A制程翻身+代工故事</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- SUB-SECTION: 制造与设备 -->
+  <h3 style="font-size:0.9rem; color:#888; margin:16px 0 10px 0;">▸ 子板块 B：制造 / 设备 / 封装</h3>
+  <div class="dual-tables">
+    <div class="market-block">
+      <h3><span class="flag">🇨🇳</span> A 股<span class="stock-count">7只</span></h3>
+      <table>
+        <tr><th style="width:26%">标的</th><th>代码</th><th>≈股价</th><th>≈市值</th><th style="width:32%">核心逻辑</th></tr>
+        <tr><td><strong>中芯国际</strong></td><td class="code">688981</td><td class="price">¥125.3</td><td class="mcap">11,717亿</td><td class="rationale">大陆最先进晶圆代工，万亿市值</td></tr>
+        <tr><td><strong>北方华创</strong></td><td class="code">002371</td><td class="price">—</td><td class="mcap">~3,000亿+</td><td class="rationale">半导体设备龙头，先进封装受益</td></tr>
+        <tr><td><strong>中微公司</strong></td><td class="code">688012</td><td class="price">—</td><td class="mcap">~2,000亿</td><td class="rationale">刻蚀设备，3D NAND/HBM扩产</td></tr>
+        <tr><td><strong>华大九天</strong></td><td class="code">301269</td><td class="price">—</td><td class="mcap">~800亿</td><td class="rationale">EDA工具，芯片设计"卖铲人"</td></tr>
+        <tr><td><strong>工业富联</strong></td><td class="code">601138</td><td class="price">—</td><td class="mcap">13,907亿</td><td class="rationale">AI服务器代工龙头，涨幅284%</td></tr>
+        <tr><td><strong>长电科技</strong></td><td class="code">600584</td><td class="price">—</td><td class="mcap">~800亿</td><td class="rationale">先进封装（Chiplet），CoWoS链</td></tr>
+        <tr><td><strong>通富微电</strong></td><td class="code">002156</td><td class="price">—</td><td class="mcap">~500亿</td><td class="rationale">封装测试，AMD合作链</td></tr>
+      </table>
+    </div>
+    <div class="market-block">
+      <h3><span class="flag">🇺🇸</span> 美股<span class="stock-count">7只</span></h3>
+      <table>
+        <tr><th style="width:26%">标的</th><th>代码</th><th>≈股价</th><th>≈市值</th><th style="width:32%">核心逻辑</th></tr>
+        <tr><td><strong>台积电</strong></td><td class="code">TSM</td><td class="price">—</td><td class="mcap">~1万亿+</td><td class="rationale">先进制程+CoWoS产能，全球咽喉</td></tr>
+        <tr><td><strong>ASML</strong></td><td class="code">ASML</td><td class="price">—</td><td class="mcap">~3,500亿</td><td class="rationale">EUV光刻机唯一供应商，绝对垄断</td></tr>
+        <tr><td><strong>Applied Materials</strong> <span class="tag-new">NEW</span></td><td class="code">AMAT</td><td class="price">—</td><td class="mcap">~1,500亿</td><td class="rationale">半导体设备最全产品线，沉积/刻蚀/检测全覆盖</td></tr>
+        <tr><td><strong>Lam Research</strong> <span class="tag-new">NEW</span></td><td class="code">LRCX</td><td class="price">—</td><td class="mcap">~1,200亿</td><td class="rationale">刻蚀之王，连续3季营收创纪录，"美版ASML"</td></tr>
+        <tr><td><strong>KLA</strong> <span class="tag-new">NEW</span></td><td class="code">KLAC</td><td class="price">—</td><td class="mcap">~1,100亿</td><td class="rationale">量测/检测设备垄断，良率守护者</td></tr>
+        <tr><td><strong>Qualcomm</strong></td><td class="code">QCOM</td><td class="price">—</td><td class="mcap">~2,000亿</td><td class="rationale">端侧AI推理芯片，AI PC/手机</td></tr>
+        <tr><td><strong>ARM</strong></td><td class="code">ARM</td><td class="price">—</td><td class="mcap">~1,500亿</td><td class="rationale">AI芯片设计IP，几乎所有AI芯片的底层架构</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="insight">
+    <strong>💡 算力板块核心判断：</strong><br>
+    ① <strong>半导体设备是"铲子中的铲子"</strong>——无论最终谁能做出更好的AI芯片，AMAT/LRCX/KLAC/ASML 都是确定性受益者。LRCX已连续三个季度刷新营收纪录。<br>
+    ② <strong>台积电的CoWoS产能</strong>是整个AI算力产业链的真正瓶颈，2026年扩产计划直接决定全行业供给节奏。<br>
+    ③ A股寒武纪/海光 PE 200-300x vs 英伟达 PE 32x，估值鸿沟反映的是国产替代信仰而非基本面——需区别对待。<br>
+    ④ <strong>工业富联</strong>（A股AI服务器代工龙头，市值近1.4万亿，涨幅284%）是对标美股的SMCI，但确定性反而更高。
+  </div>
+
+  <!-- SUB-SECTION: AI服务器整机 -->
+  <h3 style="font-size:0.9rem; color:#888; margin:16px 0 10px 0;">▸ 子板块 C：AI服务器整机 <span class="tag-new" style="font-size:0.78rem;">NEW</span></h3>
+  <div class="dual-tables">
+    <div class="market-block">
+      <h3><span class="flag">🇨🇳</span> A 股 · 服务器整机<span class="stock-count">4只</span></h3>
+      <table>
+        <tr><th style="width:26%">标的</th><th>代码</th><th>≈股价</th><th>≈市值</th><th style="width:32%">核心逻辑</th></tr>
+        <tr><td><strong>浪潮信息</strong> <span class="tag-new">NEW</span></td><td class="code">000977</td><td class="price">—</td><td class="mcap">~1,500亿+</td><td class="rationale">AI服务器国内市占率52.3%，连续8年第1，全球第2</td></tr>
+        <tr><td><strong>工业富联</strong></td><td class="code">601138</td><td class="price">—</td><td class="mcap">13,907亿</td><td class="rationale">全球最大AI服务器代工厂，涨幅284%</td></tr>
+        <tr><td><strong>中科曙光</strong> <span class="tag-new">NEW</span></td><td class="code">603019</td><td class="price">¥80.40</td><td class="mcap">~1,000亿+</td><td class="rationale">AI服务器+液冷+超算，承建国家级智算中心</td></tr>
+        <tr><td><strong>紫光股份</strong> <span class="tag-new">NEW</span></td><td class="code">000938</td><td class="price">—</td><td class="mcap">~1,000亿+</td><td class="rationale">新华三，政企AI服务器前三，交换机+服务器双龙头</td></tr>
+      </table>
+    </div>
+    <div class="market-block">
+      <h3><span class="flag">🇺🇸</span> 美股 · 服务器整机<span class="stock-count">3只</span></h3>
+      <table>
+        <tr><th style="width:26%">标的</th><th>代码</th><th>≈股价</th><th>≈市值</th><th style="width:32%">核心逻辑</th></tr>
+        <tr><td><strong>SMCI (超微电脑)</strong></td><td class="code">SMCI</td><td class="price">—</td><td class="mcap">—</td><td class="rationale">AI服务器+液冷整机方案，NVDA核心ODM</td></tr>
+        <tr><td><strong>Dell Technologies</strong> <span class="tag-new">NEW</span></td><td class="code">DELL</td><td class="price">—</td><td class="mcap">~800亿+</td><td class="rationale">企业级AI服务器，PowerEdge XE系列</td></tr>
+        <tr><td><strong>HPE (慧与)</strong> <span class="tag-new">NEW</span></td><td class="code">HPE</td><td class="price">—</td><td class="mcap">~300亿+</td><td class="rationale">GreenLake AI服务器+超算</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- SUB-SECTION: AI服务器PCB -->
+  <h3 style="font-size:0.9rem; color:#888; margin:16px 0 10px 0;">▸ 子板块 D：AI服务器PCB/载板 <span class="tag-new" style="font-size:0.78rem;">NEW</span></h3>
+  <div class="dual-tables">
+    <div class="market-block">
+      <h3><span class="flag">🇨🇳</span> A 股 · PCB/CCL<span class="stock-count">5只</span></h3>
+      <table>
+        <tr><th style="width:26%">标的</th><th>代码</th><th>≈股价</th><th>≈市值</th><th style="width:32%">核心逻辑</th></tr>
+        <tr><td><strong>沪电股份</strong> <span class="tag-new">NEW</span></td><td class="code">002463</td><td class="price">—</td><td class="mcap">~953亿</td><td class="rationale">AI服务器PCB全球龙头，深度绑定NVDA，PE 59x</td></tr>
+        <tr><td><strong>深南电路</strong> <span class="tag-new">NEW</span></td><td class="code">002916</td><td class="price">—</td><td class="mcap">~800亿+</td><td class="rationale">AI服务器PCB+封装基板，20-30层高多层板</td></tr>
+        <tr><td><strong>胜宏科技</strong> <span class="tag-new">NEW</span></td><td class="code">300476</td><td class="price">—</td><td class="mcap">~1,342亿</td><td class="rationale">AI GPU加速卡PCB核心供应商，弹性领跑</td></tr>
+        <tr><td><strong>生益科技</strong> <span class="tag-new">NEW</span></td><td class="code">600183</td><td class="price">—</td><td class="mcap">~600亿+</td><td class="rationale">CCL覆铜板龙头，PCB上游材料，AI高端板材核心</td></tr>
+        <tr><td><strong>鹏鼎控股</strong> <span class="tag-new">NEW</span></td><td class="code">002938</td><td class="price">—</td><td class="mcap">~500亿+</td><td class="rationale">全球PCB产值第一，AI服务器+消费电子双轮</td></tr>
+      </table>
+    </div>
+    <div class="market-block">
+      <h3><span class="flag">🇺🇸</span> 美股 · PCB<span class="stock-count">1只</span></h3>
+      <table>
+        <tr><th style="width:26%">标的</th><th>代码</th><th>≈股价</th><th>≈市值</th><th style="width:32%">核心逻辑</th></tr>
+        <tr><td><strong>TTM Technologies</strong> <span class="tag-new">NEW</span></td><td class="code">TTMI</td><td class="price">—</td><td class="mcap">~30亿+</td><td class="rationale">美国PCB龙头，航空航天+数据中心高端PCB</td></tr>
+      </table>
+    </div>
+  </div>
+  <hr class="divider">
+
+  <!-- SUB-SECTION: EDA + 量子计算 -->
+  <h3 style="font-size:0.9rem; color:#888; margin:16px 0 10px 0;">▸ 子板块 E：EDA工具 + 量子计算 <span class="tag-new" style="font-size:0.78rem;">NEW</span></h3>
+  <div class="dual-tables">
+    <div class="market-block">
+      <h3><span class="flag">🇺🇸</span> 美股 · EDA/量子<span class="stock-count">5只</span></h3>
+      <table>
+        <tr><th style="width:26%">标的</th><th>代码</th><th>≈股价</th><th>≈市值</th><th style="width:32%">核心逻辑</th></tr>
+        <tr><td><strong>Synopsys</strong> <span class="tag-new">NEW</span></td><td class="code">SNPS</td><td class="price">—</td><td class="mcap">~900亿+</td><td class="rationale">EDA工具全球双寡头之一，AI辅助芯片设计+IP核授权，芯片复杂度提升驱动EDA需求刚性增长，AI定制芯片浪潮核心受益</td></tr>
+        <tr><td><strong>Cadence</strong> <span class="tag-new">NEW</span></td><td class="code">CDNS</td><td class="price">—</td><td class="mcap">~800亿+</td><td class="rationale">EDA工具+系统仿真全球双寡头，AI加速芯片设计验证+多物理场仿真，与SNPS共同垄断AI芯片设计工具链，确定性极高</td></tr>
+        <tr><td><strong>Rigetti Computing</strong> <span class="tag-new">NEW</span></td><td class="code">RGTI</td><td class="price">—</td><td class="mcap">~30亿+</td><td class="rationale">超导量子计算芯片+量子云平台，小市值纯量子标的，NISQ时代量子计算商用化先行者，但离实用化仍有较大距离</td></tr>
+        <tr><td><strong>IonQ</strong> <span class="tag-new">NEW</span></td><td class="code">IONQ</td><td class="price">—</td><td class="mcap">~80亿+</td><td class="rationale">离子阱量子计算路线龙头，已上市唯一实现量子体积持续翻倍的纯量子公司，与AWS/Azure/Google Cloud合作提供量子云服务</td></tr>
+        <tr><td><strong>D-Wave Quantum</strong> <span class="tag-new">NEW</span></td><td class="code">QBTS</td><td class="price">—</td><td class="mcap">~30亿+</td><td class="rationale">量子退火商业应用先驱，已实现量子计算商业收入，物流优化/金融建模等垂直场景落地，路线与通用量子计算差异化竞争</td></tr>
+      </table>
+    </div>
+    <div class="market-block">
+      <h3><span class="flag">🇨🇳</span> A 股 · EDA (已在芯片设计板块)</h3>
+      <table>
+        <tr><th style="width:26%">标的</th><th>代码</th><th>≈股价</th><th>≈市值</th><th style="width:32%">核心逻辑</th></tr>
+        <tr><td><strong>华大九天</strong></td><td class="code">301269</td><td class="price">—</td><td class="mcap">~800亿</td><td class="rationale">国产EDA龙头，全流程EDA平台，国产替代核心标的</td></tr>
+        <tr><td colspan="5" style="color:#888;font-size:0.76rem;text-align:center;padding:10px;">⚠️ A股暂无纯正量子计算上市标的，华大九天为EDA工具唯一A股映射</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="insight">
+    <strong>💡 EDA/量子板块核心判断：</strong><br>
+    ① <strong>EDA工具是"芯片设计界的ASML"</strong>——Synopsys和Cadence垄断全球EDA市场，无论AI芯片是GPU、ASIC还是FPGA架构，设计环节都离不开EDA工具，确定性媲美半导体设备。<br>
+    ② <strong>量子计算仍处于"登月阶段"</strong>——IONQ（离子阱）和RGTI/QBTS（超导/退火）代表不同技术路线，2026年量子计算仍处于NISQ（含噪中等规模量子）阶段，商业化至少还需3-5年，属于高风险高回报的"彩票型"配置。<br>
+    ③ <strong>A股量子计算标的极度稀缺</strong>——目前无纯正量子计算A股上市标的，最接近的映射是国盾量子（未纳入本数据库），建议通过美股IONQ/QBTS参与量子赛道。
+  </div>
+
+</div>
+
+<!-- ================================================================== -->
+<!-- ② 存 -->
+<!-- ================================================================== -->
+<div class="section" id="sec-memory">
+  <div class="section-header">
+    <div class="section-icon" style="background:linear-gradient(135deg,#f39c12,#e67e22)">💾</div>
+    <div>
+      <h2>② 存 — HBM / DRAM / NAND <span class="badge" style="background:#fff7ed;color:#ea580c;">大项</span></h2>
+      <div class="sub-info">隐形胜负手 — 价值量从逻辑芯片向存储迁移，AI重写半导体周期规则</div>
+    </div>
+  </div>
+
+  <div class="logic">
+    <strong>📐 投资逻辑：</strong> "内存墙"不是比喻。一台AI服务器对DRAM需求是普通服务器的<strong>8倍</strong>，对NAND是<strong>3倍</strong>。HBM产能极度紧缺，SK海力士近乎垄断HBM3E。<br>
+    存储三巨头（三星、SK海力士、美光）已全部晋级万亿美元俱乐部。但周期属性并未消失，只是被AI需求压制了。
+  </div>
+
+  <div class="dual-tables">
+    <div class="market-block">
+      <h3><span class="flag">🇨🇳</span> A 股<span class="stock-count">8只</span></h3>
+      <table>
+        <tr><th style="width:26%">标的</th><th>代码</th><th>≈股价</th><th>≈市值</th><th style="width:32%">核心逻辑</th></tr>
+        <tr><td><strong>兆易创新</strong></td><td class="code">603986</td><td class="price">—</td><td class="mcap">~800亿+</td><td class="rationale">NOR Flash+MCU双龙头</td></tr>
+        <tr><td><strong>澜起科技</strong></td><td class="code">688008</td><td class="price">—</td><td class="mcap">~1,500亿</td><td class="rationale">内存接口芯片，DDR5渗透核心受益</td></tr>
+        <tr><td><strong>北京君正</strong></td><td class="code">300223</td><td class="price">—</td><td class="mcap">~500亿</td><td class="rationale">嵌入式存储+车载存储</td></tr>
+        <tr><td><strong>江波龙</strong></td><td class="code">301308</td><td class="price">—</td><td class="mcap">~400亿</td><td class="rationale">存储模组+消费品牌雷克沙</td></tr>
+        <tr><td><strong>佰维存储</strong> <span class="tag-new">NEW</span></td><td class="code">688525</td><td class="price">—</td><td class="mcap">~300亿</td><td class="rationale">嵌入式存储+消费级SSD模组</td></tr>
+        <tr><td><strong>德明利</strong> <span class="tag-new">NEW</span></td><td class="code">301309</td><td class="price">—</td><td class="mcap">~150亿</td><td class="rationale">存储控制芯片+模组，自研主控</td></tr>
+        <tr><td><strong>深科技</strong></td><td class="code">000021</td><td class="price">—</td><td class="mcap">~300亿</td><td class="rationale">存储封测，HBM封装布局</td></tr>
+        <tr><td><strong>太极实业</strong> <span class="tag-new">NEW</span></td><td class="code">600667</td><td class="price">—</td><td class="mcap">~200亿</td><td class="rationale">SK海力士合作，存储封测</td></tr>
+      </table>
+    </div>
+    <div class="market-block">
+      <h3><span class="flag">🇺🇸</span> 美股<span class="stock-count">5只</span></h3>
+      <table>
+        <tr><th style="width:26%">标的</th><th>代码</th><th>≈股价</th><th>≈市值</th><th style="width:32%">核心逻辑</th></tr>
+        <tr><td><strong>美光科技</strong></td><td class="code">MU</td><td class="price">~$795</td><td class="mcap">~1万亿+</td><td class="rationale">HBM3E量产，12月暴涨8倍+</td></tr>
+        <tr><td><strong>西部数据</strong></td><td class="code">WDC</td><td class="price">—</td><td class="mcap">大幅上涨</td><td class="rationale">NAND+HDD，AI数据中心存储</td></tr>
+        <tr><td><strong>希捷科技</strong></td><td class="code">STX</td><td class="price">—</td><td class="mcap">大幅上涨</td><td class="rationale">HDD龙头，AI近线大容量存储</td></tr>
+        <tr><td colspan="5" style="color:#888;font-size:0.78rem;text-align:center;padding:10px;">
+          ⚠️ <strong>SK海力士</strong>和<strong>三星电子</strong>是HBM最大受益者，<br>但仅可通过韩国市场参与，不在A股/美股范围
+        </td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="insight">
+    <strong>💡 存储板块核心判断：</strong><br>
+    ① 美光12个月暴涨8倍+，存储已从"周期股"被AI重估为"成长股"，但周期反转是最大尾部风险。<br>
+    ② A股缺乏纯HBM标的，最接近的映射是<strong>澜起科技</strong>（DDR5内存接口芯片）和<strong>通富微电/太极实业</strong>（存储封测）。<br>
+    ③ <strong>佰维存储</strong>和<strong>德明利</strong>是A股存储板块中弹性最大的两个中小市值标的，受益于国产替代+AI存储需求放量。
+  </div>
+</div>
+
+<!-- ================================================================== -->
+<!-- ③ 电 -->
+<!-- ================================================================== -->
+<div class="section" id="sec-power">
+  <div class="section-header">
+    <div class="section-icon" style="background:linear-gradient(135deg,#27ae60,#1e8449)">⚡</div>
+    <div>
+      <h2>③ 电 — 核电 / 电网 / 电气设备 <span class="badge" style="background:#ecfdf5;color:#059669;">大项</span></h2>
+      <div class="sub-info">AI 的「隐形税」——谁能拿到稳定、廉价、可扩张的电力，谁就掌握了行业天花板</div>
+    </div>
+  </div>
+
+  <div class="logic">
+    <strong>📐 投资逻辑：</strong> 一座1GW数据中心年耗电量相当于小型城市。Meta签下超6GW核电协议，AWS/Google押注SMR（小型模块化反应堆）。<br>
+    2026年电力板块经历价值重估：从防御性公用事业 → AI核心基础设施资产。竞争已从芯片打到变电站。<br>
+    <strong>新增重点：</strong>GE Vernova（GEV）— GE分拆后的能源独立公司，燃气轮机+电网设备+SMR核电全覆盖，AI电力需求最大受益者之一。
+  </div>
+
+  <div class="dual-tables">
+    <div class="market-block">
+      <h3><span class="flag">🇨🇳</span> A 股 · 电力/电网链<span class="stock-count">11只</span></h3>
+      <table>
+        <tr><th style="width:26%">标的</th><th>代码</th><th>≈股价</th><th>≈市值</th><th style="width:32%">核心逻辑</th></tr>
+        <tr><td><strong>中国核电</strong></td><td class="code">601985</td><td class="price">—</td><td class="mcap">~2,000亿+</td><td class="rationale">核电运营龙头，数据中心绿电直供</td></tr>
+        <tr><td><strong>长江电力</strong></td><td class="code">600900</td><td class="price">—</td><td class="mcap">~6,000亿+</td><td class="rationale">水电印钞机，稳定现金流防御</td></tr>
+        <tr><td><strong>华能国际</strong></td><td class="code">600011</td><td class="price">—</td><td class="mcap">~1,000亿+</td><td class="rationale">火电转型，调峰+绿电双逻辑</td></tr>
+        <tr><td><strong>国电南瑞</strong></td><td class="code">600406</td><td class="price">¥23.45</td><td class="mcap">1,883亿</td><td class="rationale">电网二次设备龙头，PE 22.6x被错杀</td></tr>
+        <tr><td><strong>特变电工</strong></td><td class="code">600089</td><td class="price">—</td><td class="mcap">~900亿</td><td class="rationale">变压器+特高压，数据中心电力设备</td></tr>
+        <tr><td><strong>中天科技</strong></td><td class="code">600522</td><td class="price">—</td><td class="mcap">~600亿</td><td class="rationale">海缆+光纤，数据中心电力传输</td></tr>
+        <tr><td><strong>东方电气</strong> <span class="tag-new">NEW</span></td><td class="code">600875</td><td class="price">—</td><td class="mcap">~500亿</td><td class="rationale">汽轮机+核电主设备，备用电站</td></tr>
+        <tr><td><strong>阳光电源</strong> <span class="tag-new">NEW</span></td><td class="code">300274</td><td class="price">~¥178</td><td class="mcap">~2,600亿</td><td class="rationale">逆变器+储能全球龙头，数据中心光储</td></tr>
+        <tr><td><strong>许继电气</strong> <span class="tag-new">NEW</span></td><td class="code">000400</td><td class="price">—</td><td class="mcap">~300亿</td><td class="rationale">直流输电+智能电网，特高压受益</td></tr>
+        <tr><td><strong>思源电气</strong> <span class="tag-new">NEW</span></td><td class="code">002028</td><td class="price">—</td><td class="mcap">~500亿</td><td class="rationale">电力电子设备，SVG/STATCOM</td></tr>
+        <tr><td><strong>金盘科技</strong> <span class="tag-new">NEW</span></td><td class="code">688676</td><td class="price">—</td><td class="mcap">~200亿</td><td class="rationale">干式变压器，数据中心配电</td></tr>
+      </table>
+    </div>
+    <div class="market-block">
+      <h3><span class="flag">🇺🇸</span> 美股 · 电力/电网链<span class="stock-count">12只</span></h3>
+      <table>
+        <tr><th style="width:26%">标的</th><th>代码</th><th>≈股价</th><th>≈市值</th><th style="width:32%">核心逻辑</th></tr>
+        <tr><td><strong>GE Vernova</strong> <span class="tag-new">NEW</span></td><td class="code">GEV</td><td class="price">—</td><td class="mcap">~900亿</td><td class="rationale">燃机+电网+SMR核电全覆盖，AI电力终极标的</td></tr>
+        <tr><td><strong>Constellation Energy</strong></td><td class="code">CEG</td><td class="price">—</td><td class="mcap">~900亿</td><td class="rationale">美国最大核电运营商，AI数据中心绿电首选</td></tr>
+        <tr><td><strong>Vistra Corp</strong></td><td class="code">VST</td><td class="price">—</td><td class="mcap">~500亿+</td><td class="rationale">核电+天然气，Meta/AWS签约方</td></tr>
+        <tr><td><strong>Talen Energy</strong> <span class="tag-new">NEW</span></td><td class="code">TLN</td><td class="price">—</td><td class="mcap">~100亿+</td><td class="rationale">核电+数据中心园区直供，AWS合作</td></tr>
+        <tr><td><strong>NextEra Energy</strong></td><td class="code">NEE</td><td class="price">—</td><td class="mcap">~1,500亿+</td><td class="rationale">全球最大风能/太阳能+核电</td></tr>
+        <tr><td><strong>杜克能源</strong></td><td class="code">DUK</td><td class="price">—</td><td class="mcap">~900亿+</td><td class="rationale">东南部电力垄断，数据中心密集</td></tr>
+        <tr><td><strong>BWX Technologies</strong> <span class="tag-new">NEW</span></td><td class="code">BWXT</td><td class="price">—</td><td class="mcap">~120亿+</td><td class="rationale">核反应堆组件+SMR供应链核心</td></tr>
+        <tr><td><strong>Oklo</strong> <span class="tag-new">NEW</span></td><td class="code">OKLO</td><td class="price">—</td><td class="mcap">~40亿+</td><td class="rationale">SMR纯正标的，Sam Altman加持</td></tr>
+        <tr><td><strong>NuScale Power</strong> <span class="tag-new">NEW</span></td><td class="code">SMR</td><td class="price">—</td><td class="mcap">~30亿+</td><td class="rationale">唯一获NRC认证SMR设计</td></tr>
+        <tr><td><strong>Eaton</strong> <span class="tag-new">NEW</span></td><td class="code">ETN</td><td class="price">—</td><td class="mcap">~1,300亿+</td><td class="rationale">电力管理全球龙头，数据中心配电全链条</td></tr>
+        <tr><td><strong>Hubbell</strong> <span class="tag-new">NEW</span></td><td class="code">HUBB</td><td class="price">—</td><td class="mcap">~250亿+</td><td class="rationale">电气连接+电力设备，数据中心电气化受益</td></tr>
+        <tr><td><strong>Amphenol</strong> <span class="tag-new">NEW</span></td><td class="code">APH</td><td class="price">—</td><td class="mcap">~900亿+</td><td class="rationale">连接器全球巨头，AI服务器/电源连接</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="insight">
+    <strong>💡 电力板块核心判断：</strong><br>
+    ① <strong>GE Vernova (GEV) 是最全面的AI电力标的</strong>——大型燃气轮机（满足数据中心紧急电力需求）+ 电网设备 + SMR核电，三条线全吃。<br>
+    ② <strong>SMR核电是小市值高弹性方向</strong>：OKLO（Sam Altman背书）、SMR（NuScale，唯一获批设计）、BWXT（核反应堆组件），但技术成熟度和审批是最大不确定性。<br>
+    ③ <strong>Eaton (ETN) 是电力管理"闷声发财"标的</strong>——数据中心需要大量配电柜、UPS、电源管理，ETN全链条受益，市值已过1,300亿。<br>
+    ④ A股方面，<strong>国电南瑞 PE 22.6x</strong>在AI电力标的中属于严重低估，<strong>阳光电源</strong>的储能业务是最直接的AI数据中心受益方向。
+  </div>
+
+  <!-- SUB-SECTION: 服务器电源与UPS -->
+  <h3 style="font-size:0.9rem; color:#888; margin:16px 0 10px 0;">▸ 子板块 B：服务器电源与UPS <span class="tag-new" style="font-size:0.78rem;">NEW</span></h3>
+  <div class="dual-tables">
+    <div class="market-block">
+      <h3><span class="flag">🇨🇳</span> A 股 · 服务器电源/UPS<span class="stock-count">5只</span></h3>
+      <table>
+        <tr><th style="width:26%">标的</th><th>代码</th><th>≈股价</th><th>≈市值</th><th style="width:32%">核心逻辑</th></tr>
+        <tr><td><strong>麦格米特</strong> <span class="tag-new">NEW</span></td><td class="code">002851</td><td class="price">—</td><td class="mcap">~400亿+</td><td class="rationale">AI服务器电源龙头，NVDA供应链核心供血者</td></tr>
+        <tr><td><strong>欧陆通</strong> <span class="tag-new">NEW</span></td><td class="code">300870</td><td class="price">—</td><td class="mcap">~200亿+</td><td class="rationale">服务器电源模块，深度受益AI功率密度提升</td></tr>
+        <tr><td><strong>科士达</strong> <span class="tag-new">NEW</span></td><td class="code">002518</td><td class="price">—</td><td class="mcap">~200亿+</td><td class="rationale">数据中心UPS电源龙头，模块化UPS+储能</td></tr>
+        <tr><td><strong>科华数据</strong></td><td class="code">002335</td><td class="price">—</td><td class="mcap">~200亿</td><td class="rationale">UPS+数据中心温控+储能，双赛道受益</td></tr>
+        <tr><td><strong>易事特</strong> <span class="tag-new">NEW</span></td><td class="code">300376</td><td class="price">—</td><td class="mcap">~100亿</td><td class="rationale">UPS+充电桩，钠电池UPS方案降本</td></tr>
+      </table>
+    </div>
+    <div class="market-block">
+      <h3><span class="flag">🇺🇸</span> 美股 · 服务器电源/UPS<span class="stock-count">2只</span></h3>
+      <table>
+        <tr><th style="width:26%">标的</th><th>代码</th><th>≈股价</th><th>≈市值</th><th style="width:32%">核心逻辑</th></tr>
+        <tr><td><strong>Vertiv</strong></td><td class="code">VRT</td><td class="price">—</td><td class="mcap">~500亿+</td><td class="rationale">电力管理+温控+UPS全链条龙头（已在散热板块）</td></tr>
+        <tr><td><strong>Eaton</strong></td><td class="code">ETN</td><td class="price">—</td><td class="mcap">~1,300亿+</td><td class="rationale">全球最大UPS/配电供应商（已在电力板块）</td></tr>
+        <tr><td colspan="5" style="color:#888;font-size:0.76rem;text-align:center;padding:10px;">⚠️ 美股服务器电源/UPS主要由 VRT 和 ETN 覆盖</td></tr>
+      </table>
+    </div>
+  </div>
+  <hr class="divider">
+
+  <!-- SUB-SECTION: AI数据中心托管 -->
+  <h3 style="font-size:0.9rem; color:#888; margin:16px 0 10px 0;">▸ 子板块 C：AI数据中心托管与基建 <span class="tag-new" style="font-size:0.78rem;">NEW</span></h3>
+  <div class="dual-tables">
+    <div class="market-block">
+      <h3><span class="flag">🇺🇸</span> 美股 · AI数据中心<span class="stock-count">2只</span></h3>
+      <table>
+        <tr><th style="width:26%">标的</th><th>代码</th><th>≈股价</th><th>≈市值</th><th style="width:32%">核心逻辑</th></tr>
+        <tr><td><strong>Core Scientific</strong> <span class="tag-new">NEW</span></td><td class="code">CORZ</td><td class="price">—</td><td class="mcap">~50亿+</td><td class="rationale">原比特币矿商成功转型AI数据中心托管，为CoreWeave等AI云厂商提供高密度GPU托管服务，矿场改建数据中心成本优势显著</td></tr>
+        <tr><td><strong>Applied Digital</strong> <span class="tag-new">NEW</span></td><td class="code">APLD</td><td class="price">—</td><td class="mcap">~30亿+</td><td class="rationale">AI数据中心开发商+GPU云服务，专注高密度液冷AI数据中心建设，NVDA H100/B200集群部署合作伙伴</td></tr>
+      </table>
+    </div>
+    <div class="market-block">
+      <h3><span class="flag">🇨🇳</span> A 股 · AI数据中心</h3>
+      <table>
+        <tr><th style="width:26%">标的</th><th>代码</th><th>≈股价</th><th>≈市值</th><th style="width:32%">核心逻辑</th></tr>
+        <tr><td colspan="5" style="color:#888;font-size:0.76rem;text-align:center;padding:10px;">⚠️ A股AI数据中心托管标的分散在云计算板块（光环新网/数据港/首都在线），请参见 <a href="#sec-cloud" style="color:#6366f1;">⑥ 云板块</a></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="insight">
+    <strong>💡 AI数据中心托管核心判断：</strong><br>
+    ① <strong>矿场→AI数据中心是2024-2026年最成功的转型故事</strong>——Core Scientific从比特币矿商转型为CoreWeave的GPU托管服务商，现有电力基础设施+冷却系统直接复用，转型成本远低于新建。<br>
+    ② <strong>AI数据中心托管需求爆发式增长</strong>——GPU集群功率密度远超传统数据中心（单机柜40kW→100kW+），专业托管服务供不应求，CORZ/APLD订单积压到2027年。
+  </div>
+
+</div>
+
+<!-- ================================================================== -->
+<!-- ④ 散热 -->
+<!-- ================================================================== -->
+<div class="section" id="sec-cooling">
+  <div class="section-header">
+    <div class="section-icon" style="background:linear-gradient(135deg,#3498db,#2980b9)">❄️</div>
+    <div>
+      <h2>④ 散热 — 液冷（冷板 → 浸没）<span class="badge" style="background:#eff6ff;color:#2563eb;">小项</span></h2>
+      <div class="sub-info">不性感，却卡着机柜密度——液冷从选配变刚需</div>
+    </div>
+  </div>
+
+  <div class="logic">
+    <strong>📐 投资逻辑：</strong> 单机柜功率密度从10kW→40kW→100kW+，风冷物理极限被突破。液冷渗透率从2023年不到10%快速提升。<br>
+    冷板式液冷是当前主流方案，浸没式液冷是下一代方向。中国三大运营商2025年后新建数据中心10%试点液冷。<br>
+    美股新增 Modine Manufacturing (MOD) — 2024-2026年涨幅超10倍，AI服务器液冷纯正标的。
+  </div>
+
+  <div class="dual-tables">
+    <div class="market-block">
+      <h3><span class="flag">🇨🇳</span> A 股<span class="stock-count">8只</span></h3>
+      <table>
+        <tr><th style="width:26%">标的</th><th>代码</th><th>≈股价</th><th>≈市值</th><th style="width:32%">核心逻辑</th></tr>
+        <tr><td><strong>英维克</strong></td><td class="code">002837</td><td class="price">—</td><td class="mcap">~1,000亿+</td><td class="rationale">精密温控龙头，海外链+CSP绑定最深</td></tr>
+        <tr><td><strong>曙光数创</strong></td><td class="code">872808</td><td class="price">—</td><td class="mcap">~149亿</td><td class="rationale">液冷市占率超50%，浸没相变液冷全球领先</td></tr>
+        <tr><td><strong>高澜股份</strong></td><td class="code">300499</td><td class="price">—</td><td class="mcap">~150亿</td><td class="rationale">液冷冷板+CDU，数据中心+电力双主线</td></tr>
+        <tr><td><strong>申菱环境</strong></td><td class="code">301018</td><td class="price">—</td><td class="mcap">~200亿+</td><td class="rationale">智算中心机房级液冷总包，华为链</td></tr>
+        <tr><td><strong>佳力图</strong></td><td class="code">603912</td><td class="price">—</td><td class="mcap">~100亿</td><td class="rationale">机房精密空调，三大运营商供应商</td></tr>
+        <tr><td><strong>科华数据</strong> <span class="tag-new">NEW</span></td><td class="code">002335</td><td class="price">—</td><td class="mcap">~200亿</td><td class="rationale">UPS+数据中心温控+储能</td></tr>
+        <tr><td><strong>依米康</strong> <span class="tag-new">NEW</span></td><td class="code">300249</td><td class="price">—</td><td class="mcap">~60亿</td><td class="rationale">精密空调+液冷，小市值高弹性</td></tr>
+        <tr><td><strong>飞荣达</strong> <span class="tag-new">NEW</span></td><td class="code">300602</td><td class="price">—</td><td class="mcap">~100亿</td><td class="rationale">散热材料+液冷组件，华为供应商</td></tr>
+      </table>
+    </div>
+    <div class="market-block">
+      <h3><span class="flag">🇺🇸</span> 美股<span class="stock-count">4只</span></h3>
+      <table>
+        <tr><th style="width:26%">标的</th><th>代码</th><th>≈股价</th><th>≈市值</th><th style="width:32%">核心逻辑</th></tr>
+        <tr><td><strong>Vertiv</strong></td><td class="code">VRT</td><td class="price">—</td><td class="mcap">~500亿+</td><td class="rationale">数据中心电力+温控全球龙头</td></tr>
+        <tr><td><strong>SMCI (超微电脑)</strong></td><td class="code">SMCI</td><td class="price">—</td><td class="mcap">—</td><td class="rationale">AI服务器+液冷整机方案，NVDA核心伙伴</td></tr>
+        <tr><td><strong>Modine</strong> <span class="tag-new">NEW</span></td><td class="code">MOD</td><td class="price">—</td><td class="mcap">~100亿+</td><td class="rationale">AI服务器液冷纯正标的，2024-26涨超10倍</td></tr>
+        <tr><td><strong>AAON</strong> <span class="tag-new">NEW</span></td><td class="code">AAON</td><td class="price">—</td><td class="mcap">~80亿+</td><td class="rationale">商用HVAC+数据中心空调系统</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="insight">
+    <strong>💡 散热板块核心判断：</strong><br>
+    ① <strong>曙光数创</strong>是报告中最明显的"市值-竞争力错配"——液冷市占率超50%、浸没相变全球无第二家商用对手，市值仅149亿。<br>
+    ② 美股<strong>Modine (MOD)</strong>涨幅已超10倍，说明液冷赛道的高弹性已在美国被充分定价，A股存在映射机会。<br>
+    ③ 液冷产业链最关键的三个环节：<strong>冷板</strong>（高澜/飞荣达）、<strong>CDU</strong>（高澜/申菱）、<strong>冷源</strong>（英维克/曙光数创）。
+  </div>
+</div>
+
+<!-- ================================================================== -->
+<!-- ⑤ 互联 -->
+<!-- ================================================================== -->
+<div class="section" id="sec-interconnect">
+  <div class="section-header">
+    <div class="section-icon" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9)">🔗</div>
+    <div>
+      <h2>⑤ 互联 — CPO / 交换机 / 光纤 / 连接器 <span class="badge" style="background:#f5f3ff;color:#7c3aed;">小项</span></h2>
+      <div class="sub-info">The Network is the Computer — 带宽正在取代算力成为新瓶颈 | 光纤是AI数据中心的"毛细血管"</div>
+    </div>
+  </div>
+
+  <div class="logic">
+    <strong>📐 投资逻辑：</strong> Scale-up（NVLink）+ Scale-out（InfiniBand/以太网）。带宽增速年化~2x 远远落后算力增速年化~4x。<br>
+    <strong>CPO</strong>是2026年最大的新技术变量——英伟达GTC 2026 Feynman芯片首次将光通信引入芯片间互联，机构预测CPO市场规模达260亿。<br>
+    <strong>光纤光缆</strong>是AI互联中被严重低估的基础设施层——每建一个数据中心，光纤用量堪比一座城市。<br>
+    空芯光纤（HCF）是下一代革命性技术：比传统光纤延迟降低47%，AI训练效率直接提升。<br>
+    A股光纤四巨头（长飞/亨通/中天/烽火）合计市值已逼近万亿，长飞光纤一年涨超<strong>10倍</strong>！
+  </div>
+
+  <div class="dual-tables">
+    <div class="market-block">
+      <h3><span class="flag">🇨🇳</span> A 股 · 光互联链<span class="stock-count">10只</span></h3>
+      <table>
+        <tr><th style="width:26%">标的</th><th>代码</th><th>≈股价</th><th>≈市值</th><th style="width:32%">核心逻辑</th></tr>
+        <tr><td><strong>中际旭创</strong></td><td class="code">300308</td><td class="price">¥1,149</td><td class="mcap">~万亿</td><td class="rationale">全球光模块龙头，800G/1.6T，"易中天"之首</td></tr>
+        <tr><td><strong>天孚通信</strong></td><td class="code">300394</td><td class="price">—</td><td class="mcap">~2,500亿+</td><td class="rationale">光器件龙头，CPO核心受益</td></tr>
+        <tr><td><strong>新易盛</strong></td><td class="code">300502</td><td class="price">—</td><td class="mcap">~3,000亿+</td><td class="rationale">光模块第二极，800G放量</td></tr>
+        <tr><td><strong>光迅科技</strong></td><td class="code">002281</td><td class="price">—</td><td class="mcap">~600亿</td><td class="rationale">光芯片+光模块一体化</td></tr>
+        <tr><td><strong>源杰科技</strong></td><td class="code">688498</td><td class="price">—</td><td class="mcap">~千亿</td><td class="rationale">光芯片（EML/CW），CPO光源核心，千元股</td></tr>
+        <tr><td><strong>太辰光</strong></td><td class="code">300570</td><td class="price">—</td><td class="mcap">~200亿</td><td class="rationale">MPO连接器，光纤互联基础设施</td></tr>
+        <tr><td><strong>长光华芯</strong> <span class="tag-new">NEW</span></td><td class="code">688048</td><td class="price">—</td><td class="mcap">~300亿</td><td class="rationale">激光芯片，CPO光源+光通信</td></tr>
+        <tr><td><strong>德科立</strong> <span class="tag-new">NEW</span></td><td class="code">688205</td><td class="price">—</td><td class="mcap">~80亿</td><td class="rationale">光放大器+光传输子系统</td></tr>
+        <tr><td><strong>腾景科技</strong> <span class="tag-new">NEW</span></td><td class="code">688195</td><td class="price">—</td><td class="mcap">~60亿</td><td class="rationale">精密光学元件，光模块上游</td></tr>
+        <tr><td><strong>联特科技</strong> <span class="tag-new">NEW</span></td><td class="code">301205</td><td class="price">—</td><td class="mcap">~100亿</td><td class="rationale">光模块新锐，800G/1.6T布局</td></tr>
+      </table>
+    </div>
+    <div class="market-block">
+      <h3><span class="flag">🇺🇸</span> 美股 · 互联链<span class="stock-count">8只</span></h3>
+      <table>
+        <tr><th style="width:26%">标的</th><th>代码</th><th>≈股价</th><th>≈市值</th><th style="width:32%">核心逻辑</th></tr>
+        <tr><td><strong>Arista Networks</strong></td><td class="code">ANET</td><td class="price">—</td><td class="mcap">~1,500亿+</td><td class="rationale">数据中心交换机之王</td></tr>
+        <tr><td><strong>Credo</strong> <span class="tag-new">NEW</span></td><td class="code">CRDO</td><td class="price">—</td><td class="mcap">~100亿+</td><td class="rationale">AEC有源电缆，机箱外高速互联，接入层王者</td></tr>
+        <tr><td><strong>Astera Labs</strong> <span class="tag-new">NEW</span></td><td class="code">ALAB</td><td class="price">—</td><td class="mcap">~200亿+</td><td class="rationale">PCIe Retimer，"AI血管"，机箱内互联标杆</td></tr>
+        <tr><td><strong>Ciena</strong></td><td class="code">CIEN</td><td class="price">—</td><td class="mcap">~150亿+</td><td class="rationale">光传输系统，DCI数据中心互联</td></tr>
+        <tr><td><strong>Lumentum</strong></td><td class="code">LITE</td><td class="price">—</td><td class="mcap">~80亿</td><td class="rationale">光器件+激光器，CPO供应链</td></tr>
+        <tr><td><strong>Coherent</strong></td><td class="code">COHR</td><td class="price">—</td><td class="mcap">~200亿</td><td class="rationale">光模块+激光器，800G/1.6T</td></tr>
+        <tr><td><strong>Amphenol</strong></td><td class="code">APH</td><td class="price">—</td><td class="mcap">~900亿+</td><td class="rationale">连接器巨头，AI服务器/网络连接全链条</td></tr>
+        <tr><td><strong>NVIDIA</strong></td><td class="code">NVDA</td><td class="price">—</td><td class="mcap">—</td><td class="rationale">NVLink+NVSwitch+InfiniBand，互联全栈</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- SUB-SECTION: 光纤光缆 -->
+  <h3 style="font-size:0.9rem; color:#888; margin:16px 0 10px 0;">▸ 子板块 C：光纤光缆 — AI数据中心的"毛细血管" <span class="tag-new" style="font-size:0.78rem;">NEW</span></h3>
+  <div class="dual-tables">
+    <div class="market-block">
+      <h3><span class="flag">🇨🇳</span> A 股 · 光纤光缆<span class="stock-count">5只</span></h3>
+      <table>
+        <tr><th style="width:26%">标的</th><th>代码</th><th>≈股价</th><th>≈市值</th><th style="width:32%">核心逻辑</th></tr>
+        <tr><td><strong>长飞光纤</strong> <span class="tag-new">NEW</span></td><td class="code">601869</td><td class="price up">¥484.33</td><td class="mcap">3,988亿</td><td class="rationale">全球光纤龙头，空芯光纤量产，一年涨超<strong>10倍</strong>！</td></tr>
+        <tr><td><strong>亨通光电</strong> <span class="tag-new">NEW</span></td><td class="code">600487</td><td class="price up">—</td><td class="mcap">2,500亿+</td><td class="rationale">光纤+海缆双龙头，6天3板创新高，空芯光纤放量</td></tr>
+        <tr><td><strong>中天科技</strong> <span class="tag-new">NEW</span></td><td class="code">600522</td><td class="price up">—</td><td class="mcap">1,300亿+</td><td class="rationale">光纤+海缆+电力传输，三重AI受益（电力/互联/散热）</td></tr>
+        <tr><td><strong>烽火通信</strong> <span class="tag-new">NEW</span></td><td class="code">600498</td><td class="price up">—</td><td class="mcap">~800亿+</td><td class="rationale">光纤通信设备+光传输系统，三大运营商核心供应商</td></tr>
+        <tr><td><strong>永鼎股份</strong> <span class="tag-new">NEW</span></td><td class="code">600105</td><td class="price">—</td><td class="mcap">~200亿</td><td class="rationale">超导+光纤+空芯光纤布局，小市值弹性标的</td></tr>
+      </table>
+    </div>
+    <div class="market-block">
+      <h3><span class="flag">🇺🇸</span> 美股 · 光纤光缆<span class="stock-count">1只</span></h3>
+      <table>
+        <tr><th style="width:26%">标的</th><th>代码</th><th>≈股价</th><th>≈市值</th><th style="width:32%">核心逻辑</th></tr>
+        <tr><td><strong>Corning (康宁)</strong> <span class="tag-new">NEW</span></td><td class="code">GLW</td><td class="price up">—</td><td class="mcap">~400亿+</td><td class="rationale">光纤玻璃全球龙头，Q1 2026核心销售+18%YoY，YTD涨50%+。OFC 2026发布多芯光纤+扩束插芯</td></tr>
+        <tr><td colspan="5" style="color:#888;font-size:0.76rem;text-align:center;padding:10px;">
+          ⚠️ <strong>住友电工</strong>（日本）和<strong>Prysmian</strong>（意大利）也是全球光纤巨头，但不在美股/A股范围
+        </td></tr>
+      </table>
+    </div>
+  </div>
+  <hr class="divider">
+
+  <!-- SUB-SECTION: 交换机与交换芯片 -->
+  <h3 style="font-size:0.9rem; color:#888; margin:16px 0 10px 0;">▸ 子板块 D：交换机与交换芯片 <span class="tag-new" style="font-size:0.78rem;">NEW</span></h3>
+  <div class="dual-tables">
+    <div class="market-block">
+      <h3><span class="flag">🇨🇳</span> A 股 · 交换机/交换芯片<span class="stock-count">5只</span></h3>
+      <table>
+        <tr><th style="width:26%">标的</th><th>代码</th><th>≈股价</th><th>≈市值</th><th style="width:32%">核心逻辑</th></tr>
+        <tr><td><strong>紫光股份</strong> <span class="tag-new">NEW</span></td><td class="code">000938</td><td class="price">—</td><td class="mcap">~1,000亿+</td><td class="rationale">新华三，国内企业级交换机龙头，800G交换机出货</td></tr>
+        <tr><td><strong>盛科通信</strong> <span class="tag-new">NEW</span></td><td class="code">688702</td><td class="price">—</td><td class="mcap">~300亿+</td><td class="rationale">国产交换芯片龙头，51.2T高速芯片量产打破垄断</td></tr>
+        <tr><td><strong>锐捷网络</strong> <span class="tag-new">NEW</span></td><td class="code">301165</td><td class="price">—</td><td class="mcap">~300亿+</td><td class="rationale">数据中心专用交换机，白盒化趋势受益</td></tr>
+        <tr><td><strong>菲菱科思</strong> <span class="tag-new">NEW</span></td><td class="code">301191</td><td class="price">—</td><td class="mcap">~80亿</td><td class="rationale">交换机ODM/OEM主力，订单持续放量</td></tr>
+        <tr><td><strong>中兴通讯</strong> <span class="tag-new">NEW</span></td><td class="code">000063</td><td class="price">—</td><td class="mcap">~2,000亿+</td><td class="rationale">核心芯片自研，400G交换机全场景，ICT全产业链</td></tr>
+      </table>
+    </div>
+    <div class="market-block">
+      <h3><span class="flag">🇺🇸</span> 美股 · 交换机<span class="stock-count">2只</span></h3>
+      <table>
+        <tr><th style="width:26%">标的</th><th>代码</th><th>≈股价</th><th>≈市值</th><th style="width:32%">核心逻辑</th></tr>
+        <tr><td><strong>Cisco</strong> <span class="tag-new">NEW</span></td><td class="code">CSCO</td><td class="price">—</td><td class="mcap">~2,500亿+</td><td class="rationale">全球网络设备龙头，AI数据中心交换机+Silicon One芯片</td></tr>
+        <tr><td><strong>Juniper Networks</strong> <span class="tag-new">NEW</span></td><td class="code">JNPR</td><td class="price">—</td><td class="mcap">~150亿+</td><td class="rationale">数据中心交换机+AI网络自动化</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- SUB-SECTION: 高速铜缆 -->
+  <h3 style="font-size:0.9rem; color:#888; margin:16px 0 10px 0;">▸ 子板块 E：高速铜缆（DAC/AEC） <span class="tag-new" style="font-size:0.78rem;">NEW</span></h3>
+  <div class="dual-tables">
+    <div class="market-block">
+      <h3><span class="flag">🇨🇳</span> A 股 · 高速铜缆<span class="stock-count">4只</span></h3>
+      <table>
+        <tr><th style="width:26%">标的</th><th>代码</th><th>≈股价</th><th>≈市值</th><th style="width:32%">核心逻辑</th></tr>
+        <tr><td><strong>沃尔核材</strong> <span class="tag-new">NEW</span></td><td class="code">002130</td><td class="price">—</td><td class="mcap">~500亿+</td><td class="rationale">全球第2/中国最大高速铜缆厂，国内唯一量产224G PAM4铜缆，间接供货NVDA</td></tr>
+        <tr><td><strong>立讯精密</strong> <span class="tag-new">NEW</span></td><td class="code">002475</td><td class="price">—</td><td class="mcap">~3,000亿+</td><td class="rationale">连接器+高速铜缆综合龙头，AI服务器内外部连接全方案</td></tr>
+        <tr><td><strong>兆龙互连</strong> <span class="tag-new">NEW</span></td><td class="code">300913</td><td class="price">—</td><td class="mcap">~100亿</td><td class="rationale">高速铜缆+光纤跳线，800G DAC布局，小市值高弹性</td></tr>
+        <tr><td><strong>博威合金</strong> <span class="tag-new">NEW</span></td><td class="code">601137</td><td class="price">—</td><td class="mcap">~200亿</td><td class="rationale">铜合金材料龙头，高速铜缆上游关键材料供应商</td></tr>
+      </table>
+    </div>
+    <div class="market-block">
+      <h3><span class="flag">🇺🇸</span> 美股 · 高速铜缆<span class="stock-count">3只</span></h3>
+      <table>
+        <tr><th style="width:26%">标的</th><th>代码</th><th>≈股价</th><th>≈市值</th><th style="width:32%">核心逻辑</th></tr>
+        <tr><td><strong>Credo</strong></td><td class="code">CRDO</td><td class="price">—</td><td class="mcap">~100亿+</td><td class="rationale">AEC有源电缆，机箱外高速互联（已在上方覆盖）</td></tr>
+        <tr><td><strong>Amphenol</strong></td><td class="code">APH</td><td class="price">—</td><td class="mcap">~900亿+</td><td class="rationale">连接器巨头，高速铜缆+DAC全覆盖（已在电力板块覆盖）</td></tr>
+        <tr><td><strong>TE Connectivity</strong> <span class="tag-new">NEW</span></td><td class="code">TEL</td><td class="price">—</td><td class="mcap">~500亿+</td><td class="rationale">全球连接器龙头，AI数据中心高速互连全方案</td></tr>
+      </table>
+    </div>
+  </div>
+  <hr class="divider">
+
+  <div class="insight">
+    <strong>💡 互联板块核心判断：</strong><br>
+    ① <strong>中际旭创/天孚/新易盛</strong>（"易中天"）是A股AI板块中业绩兑现度最高的赛道，中际旭创2025年净利已超百亿。<br>
+    ② <strong>CRDO和ALAB</strong>是美股高速互联"双子星"——CRDO专精AEC有源电缆（机箱外），ALAB专精PCIe Retimer（机箱内），两者业务互补而非竞争。<br>
+    ③ <strong>CPO是2026最大催化剂</strong>——源杰科技（CW激光器芯片）、长光华芯（激光芯片）是最直接受益的A股映射标的。<br>
+    ④ <strong>Amphenol (APH)</strong> 虽然市值已近900亿+，但它是连接器领域无可替代的"卖铲人"——每增加一个AI服务器机柜，APH的连接器用量就多一分。<br>
+    ⑤ <strong>光纤光缆是2026年A股AI板块最大黑马！</strong>长飞光纤一年涨超10倍，光纤四巨头合计市值逼近万亿。驱动逻辑有两层：a) AI数据中心光纤用量是传统数据中心的3-5倍；b) 空芯光纤（HCF）技术突破，延迟降低47%。美股方面，Corning (GLW) YTD涨50%+。<br>
+    ⑥ <strong>交换机与高速铜缆是互联的"两端"：</strong>交换机定义数据流向（紫光/盛科/锐捷/CSCO/ANET），铜缆决定物理传输速率（沃尔核材/立讯精密/兆龙互连/CRDO）。盛科通信的51.2T交换芯片量产是国内AI网络自主化的里程碑事件。沃尔核材是国内唯一量产224G PAM4铜缆的企业，全球份额24.9%，是NVDA供应链中少数被低估的A股标的。
+  </div>
+</div>
+
+
+<!-- ================================================================== -->
+<!-- ⑥ 云计算厂商 -->
+<!-- ================================================================== -->
+<div class="section" id="sec-cloud">
+  <div class="section-header">
+    <div class="section-icon" style="background:linear-gradient(135deg,#06b6d4,#0891b2)">☁️</div>
+    <div>
+      <h2>⑥ 云 — 云计算 / AI云服务 <span class="badge" style="background:#ecfeff;color:#0891b2;">小项</span></h2>
+      <div class="sub-info">AI基础设施的终极买单方——云计算厂商是算力→存储→网络→电力全链条的需求源头</div>
+    </div>
+  </div>
+
+  <div class="logic">
+    <strong>📐 投资逻辑：</strong> 每一轮AI基础设施投资的最终买家都是云计算厂商。AWS/Azure/GCP三巨头2026年资本开支合计超<strong>2,500亿美元</strong>，其中AI相关占比超60%。<br>
+    云计算厂商的价值不仅是"卖水人"——它们控制着AI模型的部署、推理和分发，是AI商业化变现的关键卡口。<br>
+    A股云计算标的以<strong>IDC+云服务</strong>为主，美股则以<strong>超大规模云平台</strong>为锚。GPU云服务（首都在线）是A股稀缺的AI算力云标的。
+  </div>
+
+  <div class="dual-tables">
+    <div class="market-block">
+      <h3><span class="flag">🇨🇳</span> A 股 · 云计算<span class="stock-count">8只</span></h3>
+      <table>
+        <tr><th style="width:26%">标的</th><th>代码</th><th>≈股价</th><th>≈市值</th><th style="width:32%">核心逻辑</th></tr>
+        <tr><td><strong>优刻得</strong> <span class="tag-new">NEW</span></td><td class="code">688158</td><td class="price">—</td><td class="mcap">~150亿</td><td class="rationale">科创板云计算第一股，IaaS+PaaS+AI算力平台</td></tr>
+        <tr><td><strong>青云科技</strong> <span class="tag-new">NEW</span></td><td class="code">688316</td><td class="price">—</td><td class="mcap">~50亿</td><td class="rationale">混合云+AI算力调度，小市值高弹性云标的</td></tr>
+        <tr><td><strong>光环新网</strong> <span class="tag-new">NEW</span></td><td class="code">300383</td><td class="price">—</td><td class="mcap">~200亿+</td><td class="rationale">AWS中国区核心合作伙伴，IDC+云计算双轮驱动</td></tr>
+        <tr><td><strong>首都在线</strong> <span class="tag-new">NEW</span></td><td class="code">300846</td><td class="price">—</td><td class="mcap">~120亿</td><td class="rationale">GPU云服务稀缺标的，AI算力即服务</td></tr>
+        <tr><td><strong>数据港</strong> <span class="tag-new">NEW</span></td><td class="code">603881</td><td class="price">—</td><td class="mcap">~150亿</td><td class="rationale">阿里云核心IDC服务商，AI数据中心受益</td></tr>
+        <tr><td><strong>深信服</strong> <span class="tag-new">NEW</span></td><td class="code">300454</td><td class="price">—</td><td class="mcap">~500亿+</td><td class="rationale">云安全+超融合，企业云化安全龙头</td></tr>
+        <tr><td><strong>用友网络</strong> <span class="tag-new">NEW</span></td><td class="code">600588</td><td class="price">—</td><td class="mcap">~600亿+</td><td class="rationale">企业云SaaS龙头，ERP云化+AI Agent</td></tr>
+        <tr><td><strong>广联达</strong> <span class="tag-new">NEW</span></td><td class="code">002410</td><td class="price">—</td><td class="mcap">~500亿+</td><td class="rationale">建筑行业云SaaS，AI+数字建造</td></tr>
+      </table>
+    </div>
+    <div class="market-block">
+      <h3><span class="flag">🇺🇸</span> 美股 · 云计算<span class="stock-count">7只</span></h3>
+      <table>
+        <tr><th style="width:26%">标的</th><th>代码</th><th>≈股价</th><th>≈市值</th><th style="width:32%">核心逻辑</th></tr>
+        <tr><td><strong>Amazon</strong> <span class="tag-new">NEW</span></td><td class="code">AMZN</td><td class="price">—</td><td class="mcap">~2.3万亿+</td><td class="rationale">AWS全球云市场第一(33%)，AI推理+训练双场景覆盖</td></tr>
+        <tr><td><strong>Microsoft</strong> <span class="tag-new">NEW</span></td><td class="code">MSFT</td><td class="price">—</td><td class="mcap">~3.3万亿+</td><td class="rationale">Azure+OpenAI独家云伙伴，Copilot生态</td></tr>
+        <tr><td><strong>Google</strong> <span class="tag-new">NEW</span></td><td class="code">GOOGL</td><td class="price">—</td><td class="mcap">~2.2万亿+</td><td class="rationale">GCP+TPU v5自研AI芯片，Gemini生态</td></tr>
+        <tr><td><strong>Oracle</strong> <span class="tag-new">NEW</span></td><td class="code">ORCL</td><td class="price">—</td><td class="mcap">~5,000亿+</td><td class="rationale">OCI AI训练云，RDMA超算网络，快速追赶</td></tr>
+        <tr><td><strong>IBM</strong> <span class="tag-new">NEW</span></td><td class="code">IBM</td><td class="price">—</td><td class="mcap">~2,000亿+</td><td class="rationale">混合云+watsonx AI平台，企业AI落地</td></tr>
+        <tr><td><strong>Cloudflare</strong> <span class="tag-new">NEW</span></td><td class="code">NET</td><td class="price">—</td><td class="mcap">~400亿+</td><td class="rationale">AI边缘推理云，Workers AI全球部署</td></tr>
+        <tr><td><strong>Snowflake</strong> <span class="tag-new">NEW</span></td><td class="code">SNOW</td><td class="price">—</td><td class="mcap">~600亿+</td><td class="rationale">数据云+AI分析，Cortex AI平台</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="insight">
+    <strong>💡 云计算板块核心判断：</strong><br>
+    ① <strong>云计算厂商是AI基础设施的"终极需求方"</strong>——无论GPU、HBM、光模块还是液冷，最终都是云厂商买单。AWS+Azure+GCP三家2026年AI相关资本开支占全行业60%+，是产业链最上游的需求驱动器。<br>
+    ② <strong>A股缺乏纯正超大规模云平台标的</strong>——阿里云/腾讯云/华为云均非A股上市。最接近的映射是<strong>优刻得（科创板云第一股）</strong>和<strong>首都在线（GPU云服务）</strong>，以及云基础设施层的<strong>光环新网/数据港</strong>。<br>
+    ③ <strong>Oracle (ORCL) 是云计算板块最大黑马</strong>——OCI凭借RDMA超算网络在AI训练云赛道快速崛起，2026年OCI营收增速远超三大云巨头，市值突破5,000亿。<br>
+    ④ <strong>边缘AI推理云是下一个增长极</strong>——Cloudflare (NET) 的Workers AI将AI推理部署到全球300+城市边缘节点，代表AI云从集中式→分布式的范式转移。
+  </div>
+
+  <!-- SUB-SECTION: 企业AI软件与服务 -->
+  <h3 style="font-size:0.9rem; color:#888; margin:16px 0 10px 0;">▸ 子板块 B：企业AI软件与平台 <span class="tag-new" style="font-size:0.78rem;">NEW</span></h3>
+  <div class="logic">
+    <strong>📐 投资逻辑：</strong> 云计算提供AI算力基础，企业AI软件则是AI商业化的"最后一公里"。从Palantir的AI决策平台到Salesforce的AI Agent，企业级AI正在从"概念验证"进入"大规模部署"阶段。<br>
+    2026年企业AI开支同比增长<strong>40-60%</strong>，AI软件是继AI芯片之后最大的确定性增长市场。网络安全AI（CRWD/PANW/ZS）受益于AI攻击面扩大，可观测性AI（DDOG）受益于AI应用监控复杂度指数级增长。
+  </div>
+  <div class="dual-tables">
+    <div class="market-block">
+      <h3><span class="flag">🇺🇸</span> 美股 · 企业AI软件<span class="stock-count">12只</span></h3>
+      <table>
+        <tr><th style="width:26%">标的</th><th>代码</th><th>≈股价</th><th>≈市值</th><th style="width:32%">核心逻辑</th></tr>
+        <tr><td><strong>Palantir</strong> <span class="tag-new">NEW</span></td><td class="code">PLTR</td><td class="price">—</td><td class="mcap">~3,000亿+</td><td class="rationale">AI大数据分析平台，AIP（AI Platform）驱动政府+国防+商业全场景AI决策，2026营收增速60%+，AI商业化教科书级案例</td></tr>
+        <tr><td><strong>Meta Platforms</strong> <span class="tag-new">NEW</span></td><td class="code">META</td><td class="price">—</td><td class="mcap">~2万亿+</td><td class="rationale">开源大模型Llama生态领导者+社交广告AI化，AI基础设施资本开支超500亿美元，开源路线挑战闭源阵营，社交+AI双引擎</td></tr>
+        <tr><td><strong>Salesforce</strong> <span class="tag-new">NEW</span></td><td class="code">CRM</td><td class="price">—</td><td class="mcap">~3,500亿+</td><td class="rationale">全球CRM SaaS龙头，Einstein AI+Agentforce自主AI代理定义"企业AI员工"新范式，企业AI应用落地最佳实践</td></tr>
+        <tr><td><strong>Adobe</strong> <span class="tag-new">NEW</span></td><td class="code">ADBE</td><td class="price">—</td><td class="mcap">~2,500亿+</td><td class="rationale">创意软件SaaS龙头，Firefly生成式AI+AI视频编辑工具重塑创意产业，AI赋能创意工作流全链条</td></tr>
+        <tr><td><strong>ServiceNow</strong> <span class="tag-new">NEW</span></td><td class="code">NOW</td><td class="price">—</td><td class="mcap">~2,500亿+</td><td class="rationale">IT工作流自动化全球龙头，Now Platform+AI Agent实现企业流程端到端AI自动化，数字化转型+AI双轮驱动</td></tr>
+        <tr><td><strong>CrowdStrike</strong> <span class="tag-new">NEW</span></td><td class="code">CRWD</td><td class="price">—</td><td class="mcap">~1,200亿+</td><td class="rationale">网络安全SaaS龙头，Charlotte AI安全分析师实现AI驱动威胁检测，AI+安全是最确定的长期增长赛道</td></tr>
+        <tr><td><strong>Palo Alto Networks</strong> <span class="tag-new">NEW</span></td><td class="code">PANW</td><td class="price">—</td><td class="mcap">~1,500亿+</td><td class="rationale">网络安全平台化龙头，XSIAM AI安全运营平台实现SOC自动化，AI攻击面扩大驱动安全需求刚性增长</td></tr>
+        <tr><td><strong>Datadog</strong> <span class="tag-new">NEW</span></td><td class="code">DDOG</td><td class="price">—</td><td class="mcap">~500亿+</td><td class="rationale">云原生可观测性SaaS龙头，Bits AI+LLM驱动的智能监控，AI应用爆发使监控复杂度指数增长，Datadog是"AI时代的哨兵"</td></tr>
+        <tr><td><strong>MongoDB</strong> <span class="tag-new">NEW</span></td><td class="code">MDB</td><td class="price">—</td><td class="mcap">~300亿+</td><td class="rationale">现代NoSQL数据库龙头+AI应用数据层基础设施，向量搜索+AI工作负载原生支持，AI应用数据存储非结构化化趋势核心受益</td></tr>
+        <tr><td><strong>Zscaler</strong> <span class="tag-new">NEW</span></td><td class="code">ZS</td><td class="price">—</td><td class="mcap">~350亿+</td><td class="rationale">零信任安全SaaS龙头，AI驱动的安全服务边缘(SSE)，远程办公+多云时代的安全架构标杆</td></tr>
+        <tr><td><strong>SoundHound AI</strong> <span class="tag-new">NEW</span></td><td class="code">SOUN</td><td class="price">—</td><td class="mcap">~80亿+</td><td class="rationale">语音AI+对话式AI专业公司，车载语音助手+餐饮AI订餐垂直场景落地，小市值高弹性AI应用标的</td></tr>
+        <tr><td><strong>Nebius Group</strong> <span class="tag-new">NEW</span></td><td class="code">NBIS</td><td class="price">—</td><td class="mcap">~150亿+</td><td class="rationale">欧洲AI云基础设施新贵，专注GPU集群租赁+AI训练即服务，脱胎于Yandex的欧洲AI基础设施独立玩家</td></tr>
+      </table>
+    </div>
+    <div class="market-block">
+      <h3><span class="flag">🇨🇳</span> A 股 · 企业AI软件</h3>
+      <table>
+        <tr><th style="width:26%">标的</th><th>代码</th><th>≈股价</th><th>≈市值</th><th style="width:32%">核心逻辑</th></tr>
+        <tr><td colspan="5" style="color:#888;font-size:0.76rem;text-align:center;padding:10px;">⚠️ A股缺乏纯正企业级AI SaaS对标标的，<strong>用友网络（600588）、深信服（300454）</strong> 为最接近的企业AI软件映射，已在云计算板块上方覆盖</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="insight">
+    <strong>💡 企业AI软件板块核心判断：</strong><br>
+    ① <strong>Palantir (PLTR) 是AI商业化的"样板间"</strong>——AIP平台将LLM与客户私有数据深度结合，政府/国防/医疗/制造四大垂直场景全面开花，营收增速60%+证明AI软件的巨大变现潜力。<br>
+    ② <strong>Salesforce的"Agentforce"定义下一代企业软件范式</strong>——从"人在回路"的SaaS工具→"AI自主代理"，Agentforce可自主完成客户服务、销售跟进、数据分析，代表了企业软件AI化的终极方向。<br>
+    ③ <strong>网络安全AI是确定性最高的企业AI赛道</strong>——AI攻击面扩大（AI生成的钓鱼邮件、AI辅助漏洞挖掘）导致安全需求刚性增长，CRWD/PANW/ZS三家合计市值超3,000亿。<br>
+    ④ <strong>Meta是"最被低估的AI基础设施投资方"</strong>——2026年资本开支超500亿美元，开源Llama模型生态挑战OpenAI/Google闭源阵营，社交广告AI化提升变现效率，AI+社交双引擎逻辑清晰。
+  </div>
+
+</div>
+
+
+<!-- ================================================================== -->
+<!-- ⑦ 物理AI -->
+<!-- ================================================================== -->
+<div class="section" id="sec-physical">
+  <div class="section-header">
+    <div class="section-icon" style="background:linear-gradient(135deg,#f97316,#ea580c)">🤖</div>
+    <div>
+      <h2>⑦ 物理AI — 机器人 / 自动驾驶 / 具身智能 <span class="badge" style="background:#fff7ed;color:#ea580c;">新增</span></h2>
+      <div class="sub-info">AI从数字世界走向物理世界——人形机器人+自动驾驶是继大模型之后的下一个万亿级战场</div>
+    </div>
+  </div>
+
+  <div class="logic">
+    <strong>📐 投资逻辑：</strong> 黄仁勋在GTC 2026明确提出"物理AI是下一波AI浪潮"。人形机器人市场2030年预计达<strong>380亿美元</strong>，自动驾驶市场超<strong>4,000亿美元</strong>。<br>
+    物理AI需要三类核心能力：<strong>感知</strong>（视觉/激光雷达/传感器）、<strong>决策</strong>（AI芯片+算法）、<strong>执行</strong>（电机/减速器/伺服）。<br>
+    特斯拉Optimus、Figure AI、NVIDIA Isaac是当前物理AI的三大技术锚点。A股机器人板块2026年经历爆发式重估。
+  </div>
+
+  <div class="dual-tables">
+    <div class="market-block">
+      <h3><span class="flag">🇨🇳</span> A 股 · 物理AI<span class="stock-count">7只</span></h3>
+      <table>
+        <tr><th style="width:26%">标的</th><th>代码</th><th>≈股价</th><th>≈市值</th><th style="width:32%">核心逻辑</th></tr>
+        <tr><td><strong>绿的谐波</strong> <span class="tag-new">NEW</span></td><td class="code">688017</td><td class="price">—</td><td class="mcap">~400亿+</td><td class="rationale">谐波减速器龙头，人形机器人关节核心部件，国产替代先锋</td></tr>
+        <tr><td><strong>汇川技术</strong> <span class="tag-new">NEW</span></td><td class="code">300124</td><td class="price">—</td><td class="mcap">~2,000亿+</td><td class="rationale">伺服系统+工业机器人，自动化全链条</td></tr>
+        <tr><td><strong>埃斯顿</strong> <span class="tag-new">NEW</span></td><td class="code">002747</td><td class="price">—</td><td class="mcap">~400亿+</td><td class="rationale">国产工业机器人龙头，人形机器人布局</td></tr>
+        <tr><td><strong>机器人</strong> <span class="tag-new">NEW</span></td><td class="code">300024</td><td class="price">—</td><td class="mcap">~500亿+</td><td class="rationale">新松机器人，中国工业机器人国家队</td></tr>
+        <tr><td><strong>德赛西威</strong> <span class="tag-new">NEW</span></td><td class="code">002920</td><td class="price">—</td><td class="mcap">~800亿+</td><td class="rationale">自动驾驶域控制器龙头，英伟达Orin/Thor核心Tier-1</td></tr>
+        <tr><td><strong>拓普集团</strong> <span class="tag-new">NEW</span></td><td class="code">601689</td><td class="price">—</td><td class="mcap">~1,000亿+</td><td class="rationale">电驱系统+轻量化底盘，机器人执行器</td></tr>
+        <tr><td><strong>禾川科技</strong> <span class="tag-new">NEW</span></td><td class="code">688320</td><td class="price">—</td><td class="mcap">~120亿</td><td class="rationale">伺服驱动器+控制器，小市值机器人弹性标的</td></tr>
+      </table>
+    </div>
+    <div class="market-block">
+      <h3><span class="flag">🇺🇸</span> 美股 · 物理AI<span class="stock-count">6只</span></h3>
+      <table>
+        <tr><th style="width:26%">标的</th><th>代码</th><th>≈股价</th><th>≈市值</th><th style="width:32%">核心逻辑</th></tr>
+        <tr><td><strong>Tesla</strong> <span class="tag-new">NEW</span></td><td class="code">TSLA</td><td class="price">—</td><td class="mcap">~8,000亿+</td><td class="rationale">Optimus人形机器人+FSD自动驾驶，物理AI最大叙事标的</td></tr>
+        <tr><td><strong>NVIDIA</strong></td><td class="code">NVDA</td><td class="price">—</td><td class="mcap">~5万亿</td><td class="rationale">Jetson+Isaac平台，机器人"大脑"核心供应商</td></tr>
+        <tr><td><strong>Intuitive Surgical</strong> <span class="tag-new">NEW</span></td><td class="code">ISRG</td><td class="price">—</td><td class="mcap">~2,000亿+</td><td class="rationale">达芬奇手术机器人，AI+精准医疗</td></tr>
+        <tr><td><strong>Mobileye</strong> <span class="tag-new">NEW</span></td><td class="code">MBLY</td><td class="price">—</td><td class="mcap">~200亿+</td><td class="rationale">自动驾驶视觉芯片+算法，ADAS全球龙头</td></tr>
+        <tr><td><strong>Aurora Innovation</strong> <span class="tag-new">NEW</span></td><td class="code">AUR</td><td class="price">—</td><td class="mcap">~100亿+</td><td class="rationale">自动驾驶卡车，2026年商业化运营</td></tr>
+        <tr><td><strong>NIO (蔚来)</strong> <span class="tag-new">NEW</span></td><td class="code">NIO</td><td class="price">—</td><td class="mcap">~150亿+</td><td class="rationale">中国高端智能电动汽车+换电模式先驱，NIO Pilot自动驾驶+NAD全栈自研，AI驱动的智能座舱+自动驾驶双线布局</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="insight">
+    <strong>💡 物理AI板块核心判断：</strong><br>
+    ① <strong>人形机器人是最性感的AI下游应用</strong>——继大模型之后，这是唯一一个潜在市场规模可与智能手机媲美的新品类。Tesla Optimus是最大催化剂。<br>
+    ② <strong>A股机器人板块关注"关节三件套"：</strong>谐波减速器（绿的谐波）、伺服电机（汇川/禾川）、控制器（埃斯顿/机器人）构成人形机器人BOM成本最高的三大部件。<br>
+    ③ <strong>自动驾驶是"已经发生的物理AI"</strong>——德赛西威（英伟达Orin/Thor域控核心Tier-1）和Mobileye（视觉ADAS芯片）是A股/美股各自最纯正的自动驾驶标的。<br>
+    ④ <strong>NVIDIA在物理AI领域的地位不亚于大模型</strong>——Jetson/Isaac/Groot三大平台构成机器人全栈生态，NVDA也因此成为物理AI的"基础设施卖铲人"。
+  </div>
+</div>
+
+<!-- ================================================================== -->
+<!-- ⑩ 上游 — 金属·矿产·锂电·储能 -->
+<!-- ================================================================== -->
+<div class="section" id="sec-upstream">
+  <div class="section-header">
+    <div class="section-icon" style="background:linear-gradient(135deg,#14b8a6,#0d9488)">⛏️</div>
+    <div>
+      <h2>⑩ 上游 — 金属 / 矿产 / 锂电 / 储能 <span class="badge" style="background:#ecfdf5;color:#0d9488;">新增</span></h2>
+      <div class="sub-info">AI 基础设施的物理根基 — 没有铜、锂、稀土，就没有芯片、线缆和电池</div>
+    </div>
+  </div>
+
+  <div class="logic">
+    <strong>📐 投资逻辑：</strong> AI 数据中心是「电老虎」+「铜老虎」— 一座 1GW 数据中心耗铜量是传统建筑的 <strong>5-8 倍</strong>（电缆/母线/连接器/散热器全部用铜），储能系统对锂的需求同样暴增。<br>
+    铜是 AI 时代最关键的大宗商品 — 导电性不可替代，AI 服务器 PCB/互联线缆/电力传输全链路吃铜。稀土是永磁电机/散热风扇/传感器的核心材料。<br>
+    这条产业链在 AI 叙事中严重被低估，但物理定律决定了它们的刚性需求。
+  </div>
+
+  <h3 style="font-size:0.9rem; color:#888; margin:16px 0 10px 0;">▸ 子板块 A：铜 / 有色金属 / 稀土</h3>
+  <div class="dual-tables">
+    <div class="market-block">
+      <h3><span class="flag">🇨🇳</span> A 股 · 金属矿产<span class="stock-count">10只</span></h3>
+      <table>
+        <tr><th>标的</th><th>代码</th><th>核心逻辑</th></tr>
+        <tr><td><strong>紫金矿业</strong></td><td class="code">601899</td><td class="rationale">中国最大铜企+金企，全球前十铜矿商，AI 铜需求最大受益者</td></tr>
+        <tr><td><strong>洛阳钼业</strong></td><td class="code">603993</td><td class="rationale">铜+钴双龙头，钴是AI电池/散热关键材料</td></tr>
+        <tr><td><strong>江西铜业</strong></td><td class="code">600362</td><td class="rationale">国内最大铜冶炼商，铜价上涨弹性最大</td></tr>
+        <tr><td><strong>铜陵有色</strong></td><td class="code">000630</td><td class="rationale">铜产业链一体化，铜箔是 PCB 核心原料</td></tr>
+        <tr><td><strong>西部矿业</strong></td><td class="code">601168</td><td class="rationale">西部最大铜铅锌矿企，铜矿自给率高</td></tr>
+        <tr><td><strong>云南铜业</strong></td><td class="code">000878</td><td class="rationale">铜冶炼龙头，西南铜资源整合</td></tr>
+        <tr><td><strong>北方稀土</strong></td><td class="code">600111</td><td class="rationale">全球最大稀土供应商，永磁电机/散热风扇核心材料</td></tr>
+        <tr><td><strong>中国稀土</strong></td><td class="code">000831</td><td class="rationale">稀土整合平台，重稀土垄断</td></tr>
+        <tr><td><strong>厦门钨业</strong></td><td class="code">600549</td><td class="rationale">钨+稀土+锂电正极材料三线布局</td></tr>
+        <tr><td><strong>广晟有色</strong></td><td class="code">600259</td><td class="rationale">广东稀土龙头，中重稀土资源优势</td></tr>
+      </table>
+    </div>
+    <div class="market-block">
+      <h3><span class="flag">🇺🇸</span> 美股 · 金属矿产<span class="stock-count">7只</span></h3>
+      <table>
+        <tr><th>标的</th><th>代码</th><th>核心逻辑</th></tr>
+        <tr><td><strong>Freeport-McMoRan</strong></td><td class="code">FCX</td><td class="rationale">全球最大铜矿商之一，AI铜需求核心标的</td></tr>
+        <tr><td><strong>BHP Group</strong></td><td class="code">BHP</td><td class="rationale">全球最大矿业公司，铜+镍+铁矿石全覆盖</td></tr>
+        <tr><td><strong>Rio Tinto</strong></td><td class="code">RIO</td><td class="rationale">全球矿业巨头，铜+铝+锂全面布局</td></tr>
+        <tr><td><strong>Southern Copper</strong></td><td class="code">SCCO</td><td class="rationale">全球成本最低的铜矿商，利润弹性最大</td></tr>
+        <tr><td><strong>MP Materials</strong></td><td class="code">MP</td><td class="rationale">美国唯一稀土矿商，西方稀土自主核心标的</td></tr>
+        <tr><td><strong>Vale</strong></td><td class="code">VALE</td><td class="rationale">全球最大镍/铁矿石商，镍是不锈钢+电池核心</td></tr>
+        <tr><td><strong>Newmont</strong></td><td class="code">NEM</td><td class="rationale">全球最大金矿商，副产品铜，避险+铜双重属性</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h3 style="font-size:0.9rem; color:#888; margin:16px 0 10px 0;">▸ 子板块 B：锂电 / 电池材料</h3>
+  <div class="dual-tables">
+    <div class="market-block">
+      <h3><span class="flag">🇨🇳</span> A 股 · 锂电材料<span class="stock-count">13只</span></h3>
+      <table>
+        <tr><th>标的</th><th>代码</th><th>核心逻辑</th></tr>
+        <tr><td><strong>宁德时代</strong></td><td class="code">300750</td><td class="rationale">全球动力电池霸主，数据中心储能+备电核心供应商</td></tr>
+        <tr><td><strong>赣锋锂业</strong></td><td class="code">002460</td><td class="rationale">全球最大锂化合物生产商，锂资源全产业链</td></tr>
+        <tr><td><strong>天齐锂业</strong></td><td class="code">002466</td><td class="rationale">全球最优质锂矿股权（SQM+Greenbushes）</td></tr>
+        <tr><td><strong>亿纬锂能</strong></td><td class="code">300014</td><td class="rationale">锂原电池+储能电池双龙头，数据中心备电新势力</td></tr>
+        <tr><td><strong>华友钴业</strong></td><td class="code">603799</td><td class="rationale">钴+镍+锂一体化，三元前驱体全球龙头</td></tr>
+        <tr><td><strong>格林美</strong></td><td class="code">002340</td><td class="rationale">电池回收+三元前驱体，城市矿山模式</td></tr>
+        <tr><td><strong>恩捷股份</strong></td><td class="code">002812</td><td class="rationale">全球最大锂电池隔膜供应商，市占率超50%</td></tr>
+        <tr><td><strong>天赐材料</strong></td><td class="code">002709</td><td class="rationale">全球电解液龙头，一体化成本优势</td></tr>
+        <tr><td><strong>璞泰来</strong></td><td class="code">603659</td><td class="rationale">负极材料+隔膜涂覆，锂电材料平台</td></tr>
+        <tr><td><strong>中伟股份</strong></td><td class="code">300919</td><td class="rationale">全球最大三元前驱体生产商</td></tr>
+        <tr><td><strong>当升科技</strong></td><td class="code">300073</td><td class="rationale">高镍正极材料龙头，海外客户占比高</td></tr>
+        <tr><td><strong>容百科技</strong></td><td class="code">688005</td><td class="rationale">高镍正极龙头，宁德时代核心供应商</td></tr>
+        <tr><td><strong>德方纳米</strong></td><td class="code">300769</td><td class="rationale">磷酸铁锂正极龙头，储能电池主流路线</td></tr>
+      </table>
+    </div>
+    <div class="market-block">
+      <h3><span class="flag">🇺🇸</span> 美股 · 锂矿<span class="stock-count">4只</span></h3>
+      <table>
+        <tr><th>标的</th><th>代码</th><th>核心逻辑</th></tr>
+        <tr><td><strong>Albemarle</strong></td><td class="code">ALB</td><td class="rationale">全球最大锂生产商，锂矿+加工一体化</td></tr>
+        <tr><td><strong>SQM</strong></td><td class="code">SQM</td><td class="rationale">智利锂矿巨头，全球成本最低的锂源之一</td></tr>
+        <tr><td><strong>Lithium Americas</strong></td><td class="code">LAC</td><td class="rationale">北美最大锂矿开发商，Thacker Pass项目</td></tr>
+        <tr><td><strong>Livent</strong></td><td class="code">LTHM</td><td class="rationale">高性能锂化合物，储能+电动车双重受益</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h3 style="font-size:0.9rem; color:#888; margin:16px 0 10px 0;">▸ 子板块 C：储能 / 能源管理</h3>
+  <div class="dual-tables">
+    <div class="market-block">
+      <h3><span class="flag">🇨🇳</span> A 股 · 储能<span class="stock-count">4只</span></h3>
+      <table>
+        <tr><th>标的</th><th>代码</th><th>核心逻辑</th></tr>
+        <tr><td><strong>派能科技</strong></td><td class="code">688063</td><td class="rationale">家用储能龙头，数据中心备电+分布式储能</td></tr>
+        <tr><td><strong>南都电源</strong></td><td class="code">300068</td><td class="rationale">通信基站+数据中心储能老兵，铅酸→锂电转型</td></tr>
+        <tr><td><strong>鹏辉能源</strong></td><td class="code">300438</td><td class="rationale">储能电池+消费锂电，钠电池储能布局</td></tr>
+        <tr><td><strong>国轩高科</strong></td><td class="code">002074</td><td class="rationale">大众入股，储能+动力电池双线，磷酸铁锂路线</td></tr>
+      </table>
+    </div>
+    <div class="market-block">
+      <h3><span class="flag">🇺🇸</span> 美股 · 储能<span class="stock-count">4只</span></h3>
+      <table>
+        <tr><th>标的</th><th>代码</th><th>核心逻辑</th></tr>
+        <tr><td><strong>Fluence Energy</strong></td><td class="code">FLNC</td><td class="rationale">全球最大储能系统集成商，AI数据中心储能核心标的</td></tr>
+        <tr><td><strong>Enphase Energy</strong></td><td class="code">ENPH</td><td class="rationale">微逆+储能，分布式能源管理龙头</td></tr>
+        <tr><td><strong>Stem Inc</strong></td><td class="code">STEM</td><td class="rationale">AI 驱动的储能管理平台，软件+储能闭环</td></tr>
+        <tr><td><strong>Bloom Energy</strong></td><td class="code">BE</td><td class="rationale">固体氧化物燃料电池，数据中心清洁备电方案</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="insight">
+    <strong>💡 上游板块核心判断：</strong><br>
+    ① <strong>铜是 AI 时代最被低估的大宗商品</strong>——AI 数据中心每 MW 耗铜量是传统商业建筑的 5-8 倍（高压电缆、母线槽、连接器、散热器、接地系统全部用铜），且铜的导电性无可替代。一座 1GW 数据中心园区耗铜量可达 <strong>3-5 万吨</strong>，相当于一座大型铜矿的年产出的 10-15%。<br>
+    ② <strong>稀土是 AI 硬件的"味精"</strong>——每台 AI 服务器需要数十个永磁风扇（含钕铁硼），数据中心需要稀土永磁发电机/变压器。中国控制全球 90% 以上稀土加工产能，北方稀土/中国稀土是产业链咽喉。<br>
+    ③ <strong>锂电储能是 AI 数据中心的"稳定器"</strong>——AI 训练对供电稳定性要求极高，储能系统提供毫秒级响应，锂电+钠电混合储能方案正在成为新建数据中心的标配。<br>
+    ④ <strong>上游是 AI 产业链中估值最低、确定性最高的环节</strong>——无论 AI 芯片架构如何演变、无论哪家云厂商胜出，铜/锂/稀土的物理需求只增不减，属于"AI 卖铲人中的卖铲人"。
+  </div>
+</div>
+
+<!-- ================================================================== -->
+<!-- 📈 ETF — 指数·行业·杠杆·主题 -->
+<!-- ================================================================== -->
+<div class="section" id="sec-etf">
+  <div class="section-header">
+    <div class="section-icon" style="background:linear-gradient(135deg,#eab308,#ca8a04)">📈</div>
+    <div>
+      <h2>📈 ETF — 指数 / 行业 / 杠杆 / 主题 <span class="badge" style="background:#fefce8;color:#a16207;">新增</span></h2>
+      <div class="sub-info">一键布局AI全产业链——从宽基指数到半导体杠杆，42只ETF覆盖全部风险偏好</div>
+    </div>
+  </div>
+
+  <div class="logic">
+    <strong>📐 投资逻辑：</strong> ETF是参与AI基础设施浪潮最灵活的工具。牛市用<strong>杠杆ETF</strong>放大收益（SOXL/TQQQ/NVDL），震荡市用<strong>行业ETF</strong>分散风险（SMH/SOXX/芯片ETF），熊市用<strong>反向ETF</strong>对冲（SOXS/SQQQ）。<br>
+    <strong>核心策略：</strong>① 宽基调仓（QQQ/SPY/VOO/沪深300）；② 行业超配（SMH/SOXX/科创50/芯片ETF）；③ 杠杆狙击（NVDL→NVDA 2x，TSLL→TSLA 2x，SOXL→半导体3x）；④ 反向对冲（SOXS/SQQQ）。
+  </div>
+
+  <!-- US ETFs -->
+  <h3 style="font-size:0.9rem; color:#888; margin:16px 0 10px 0;">▸ 子板块 A：宽基指数 ETF</h3>
+  <div class="dual-tables">
+    <div class="market-block">
+      <h3><span class="flag">🇺🇸</span> 美股 · 宽基 ETF<span class="stock-count">6只</span></h3>
+      <table>
+        <tr><th style="width:20%">标的</th><th>代码</th><th style="width:44%">核心逻辑</th></tr>
+        <tr><td><strong>Invesco QQQ</strong></td><td class="code">QQQ</td><td class="rationale">纳斯达克100指数，AI/科技股权重超50%，AI牛市核心宽基工具</td></tr>
+        <tr><td><strong>SPDR S&P 500</strong></td><td class="code">SPY</td><td class="rationale">标普500指数，全球最大ETF，流动性之王，AI蓝筹核心配置</td></tr>
+        <tr><td><strong>Vanguard S&P 500</strong></td><td class="code">VOO</td><td class="rationale">标普500低成本指数基金，费率0.03%，长期定投最佳工具</td></tr>
+        <tr><td><strong>TQQQ (3倍纳指)</strong></td><td class="code">TQQQ</td><td class="rationale">纳指3倍做多，AI牛市最强杠杆工具，单日波动放大，需严格风控</td></tr>
+        <tr><td><strong>UPRO (3倍标普)</strong></td><td class="code">UPRO</td><td class="rationale">标普500 3倍做多，AI牛市中大票杠杆首选</td></tr>
+        <tr><td><strong>SPXL (3倍标普)</strong></td><td class="code">SPXL</td><td class="rationale">标普500 3倍做多(另类)，与UPRO类似，费用结构略有差异</td></tr>
+      </table>
+    </div>
+    <div class="market-block">
+      <h3><span class="flag">🇨🇳</span> A 股 · 宽基 ETF<span class="stock-count">5只</span></h3>
+      <table>
+        <tr><th style="width:20%">标的</th><th>代码</th><th style="width:44%">核心逻辑</th></tr>
+        <tr><td><strong>易方达创业板ETF</strong></td><td class="code">159915</td><td class="rationale">创业板指数，科技/新能源/AI权重较高，A股成长风格核心工具</td></tr>
+        <tr><td><strong>华夏上证50ETF</strong></td><td class="code">510050</td><td class="rationale">上证50蓝筹指数，金融+消费+能源，防御型配置</td></tr>
+        <tr><td><strong>华泰柏瑞沪深300ETF</strong></td><td class="code">510300</td><td class="rationale">沪深300指数，A股最核心宽基，代表中国大盘蓝筹</td></tr>
+        <tr><td><strong>南方中证500ETF</strong></td><td class="code">510500</td><td class="rationale">中证500中盘指数，科技+制造业权重较高，AI产业链映射广</td></tr>
+        <tr><td><strong>华夏科创50ETF</strong></td><td class="code">588000</td><td class="rationale">科创板50指数，硬科技/AI/半导体权重超70%，A股AI纯度最高宽基</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 行业ETF -->
+  <h3 style="font-size:0.9rem; color:#888; margin:16px 0 10px 0;">▸ 子板块 B：行业 / 主题 ETF</h3>
+  <div class="dual-tables">
+    <div class="market-block">
+      <h3><span class="flag">🇺🇸</span> 美股 · 行业ETF<span class="stock-count">7只</span></h3>
+      <table>
+        <tr><th style="width:20%">标的</th><th>代码</th><th style="width:44%">核心逻辑</th></tr>
+        <tr><td><strong>VanEck 半导体ETF</strong></td><td class="code">SMH</td><td class="rationale">全球半导体产业链核心ETF，NVDA+TSM+ASML权重超40%，AI算力最直接映射</td></tr>
+        <tr><td><strong>iShares 半导体ETF</strong></td><td class="code">SOXX</td><td class="rationale">全球半导体设备+设计ETF，与SMH互补，AMAT/LRCX/AVGO权重更高</td></tr>
+        <tr><td><strong>iShares 科技软件ETF</strong></td><td class="code">IGV</td><td class="rationale">企业软件/SaaS ETF，MSFT+CRM+ADBE+ORCL，AI软件赛道核心工具</td></tr>
+        <tr><td><strong>Technology Select ETF</strong></td><td class="code">XLK</td><td class="rationale">标普500科技板块ETF，AAPL+MSFT+NVDA三巨头超配</td></tr>
+        <tr><td><strong>ARK Innovation ETF</strong></td><td class="code">ARKK</td><td class="rationale">颠覆性创新ETF，TSLA+AI+基因编辑+航天，高风险高回报主动管理</td></tr>
+        <tr><td><strong>Global X 机器人&AI</strong></td><td class="code">BOTZ</td><td class="rationale">机器人与AI主题ETF，NVDA+ISRG+直觉外科，物理AI赛道工具</td></tr>
+        <tr><td><strong>Global X AI&科技ETF</strong></td><td class="code">AIQ</td><td class="rationale">AI全产业链主题ETF，芯片+云+软件+数据，AI一站式配置</td></tr>
+      </table>
+    </div>
+    <div class="market-block">
+      <h3><span class="flag">🇨🇳</span> A 股 · 行业/主题 ETF<span class="stock-count">10只</span></h3>
+      <table>
+        <tr><th style="width:20%">标的</th><th>代码</th><th style="width:44%">核心逻辑</th></tr>
+        <tr><td><strong>华夏芯片ETF</strong></td><td class="code">159995</td><td class="rationale">A股芯片产业链最全ETF，中芯/北方华创/寒武纪等核心持仓</td></tr>
+        <tr><td><strong>国联安半导体ETF</strong></td><td class="code">512480</td><td class="rationale">A股半导体设备+设计+封测全链条，与159995互补</td></tr>
+        <tr><td><strong>华夏新能源汽车ETF</strong></td><td class="code">515030</td><td class="rationale">新能源车全产业链ETF，宁德时代+比亚迪核心持仓，锂电+AI储能双受益</td></tr>
+        <tr><td><strong>易方达人工智能ETF</strong></td><td class="code">159819</td><td class="rationale">A股AI主题ETF，覆盖AI芯片+算法+应用，纯度最高的A股AI指数工具</td></tr>
+        <tr><td><strong>国泰半导体芯片ETF</strong></td><td class="code">512760</td><td class="rationale">中华半导体芯片指数，与512480/159995构成A股芯片ETF三剑客</td></tr>
+        <tr><td><strong>易方达云计算ETF</strong></td><td class="code">516510</td><td class="rationale">A股云计算主题ETF，IDC+云服务+服务器，AI云计算直接映射</td></tr>
+        <tr><td><strong>嘉实科创芯片ETF</strong></td><td class="code">588200</td><td class="rationale">科创板芯片专用ETF，AI芯片+半导体纯度最高，寒武纪/海光/中芯权重高</td></tr>
+        <tr><td><strong>华夏游戏ETF</strong></td><td class="code">159869</td><td class="rationale">A股游戏/传媒ETF，AI+游戏/影视内容生成，AIGC下游应用映射</td></tr>
+        <tr><td><strong>华安恒生科技ETF</strong></td><td class="code">513180</td><td class="rationale">恒生科技指数ETF，腾讯/阿里/美团/小米，中国互联网+AI一站式配置</td></tr>
+        <tr><td><strong>富国港股通互联网ETF</strong></td><td class="code">159792</td><td class="rationale">港股通互联网ETF，覆盖港股AI/云计算核心标的，港股AI配置入口</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 杠杆ETF -->
+  <h3 style="font-size:0.9rem; color:#888; margin:16px 0 10px 0;">▸ 子板块 C：杠杆 / 反向 ETF <span style="color:#ef4444;font-size:0.72rem;">⚠ 高风险</span></h3>
+  <div class="dual-tables">
+    <div class="market-block">
+      <h3><span class="flag">🇺🇸</span> 美股 · 杠杆做多 ETF<span class="stock-count">12只</span></h3>
+      <table>
+        <tr><th style="width:20%">标的</th><th>代码</th><th style="width:44%">核心逻辑</th></tr>
+        <tr><td><strong>Direxion 半导体3倍做多</strong></td><td class="code">SOXL</td><td class="rationale">ICE半导体指数3倍做多，AI芯片牛市最强杠杆放大器，波动剧烈需严格纪律</td></tr>
+        <tr><td><strong>GraniteShares 2x NVDA</strong></td><td class="code">NVDL</td><td class="rationale">英伟达单票2倍做多，NVDA牛市最直接放大利器，AI信仰最高纯度杠杆</td></tr>
+        <tr><td><strong>Direxion NVDA Bull 2X</strong></td><td class="code">NVDU</td><td class="rationale">英伟达2倍做多(另类)，与NVDL类似，跟踪误差和费率略有差异</td></tr>
+        <tr><td><strong>Direxion TSLA Bull 2X</strong></td><td class="code">TSLL</td><td class="rationale">特斯拉2倍做多，TSLA AI机器人+FSD叙事杠杆工具</td></tr>
+        <tr><td><strong>GraniteShares 2x AMD</strong></td><td class="code">AMDL</td><td class="rationale">AMD单票2倍做多，AMD MI系列GPU追赶NVDA叙事的杠杆表达</td></tr>
+        <tr><td><strong>Direxion 科技3倍做多</strong></td><td class="code">TECL</td><td class="rationale">标普科技板块3倍做多，科技股全面牛市杠杆工具</td></tr>
+        <tr><td><strong>MicroSectors FANG+ 3X</strong></td><td class="code">FNGU</td><td class="rationale">FANG+指数3倍做多，NVDA/MSFT/AAPL/GOOGL/META/AMZN/TSLA七巨头杠杆</td></tr>
+        <tr><td><strong>Direxion MSFT Bull 2X</strong></td><td class="code">MSFU</td><td class="rationale">微软2倍做多，Azure AI云+OpenAI生态的杠杆表达</td></tr>
+        <tr><td><strong>Direxion GOOGL Bull 2X</strong></td><td class="code">GGLL</td><td class="rationale">谷歌2倍做多，GCP+Gemini+TPU AI全栈的杠杆表达</td></tr>
+        <tr><td><strong>Direxion 半导体3倍做空</strong></td><td class="code">SOXS</td><td class="rationale">半导体3倍做空，AI芯片回调时对冲/做空工具，与SOXL完全反向</td></tr>
+        <tr><td><strong>ProShares 纳指3倍做空</strong></td><td class="code">SQQQ</td><td class="rationale">纳指3倍做空，AI科技股系统性下跌时对冲工具，与TQQQ完全反向</td></tr>
+        <tr><td><strong>First Trust AI&机器人</strong></td><td class="code">ROBT</td><td class="rationale">AI与机器人主题ETF，全球AI+自动化标的，物理AI赛道低门槛配置</td></tr>
+      </table>
+    </div>
+    <div class="market-block">
+      <h3><span class="flag">⚠️</span> 杠杆ETF风险提示</h3>
+      <table>
+        <tr><td colspan="2" style="color:#ef4444;font-size:0.82rem;padding:12px;line-height:1.8;">
+          <strong>⚠️ 杠杆ETF为单日目标倍数，持有超过1天将产生路径依赖损耗（波动率衰减）。</strong><br><br>
+          • <strong>SOXL</strong>: 2024-2026年AI牛市中涨幅惊人，但2026年3月单日曾跌18%+，波动极大<br>
+          • <strong>NVDL/NVDU</strong>: 单票2倍杠杆，NVDA回调10%即亏损20%+<br>
+          • <strong>TQQQ/SQQQ</strong>: 3倍纳指正反向，适合短期交易而非长期持有<br>
+          • <strong>SOXS/SQQQ</strong>: 熊市对冲工具，长期持有损耗极大（反向ETF同样面临波动率衰减）<br>
+          • <strong>建议:</strong> 杠杆ETF仓位不超过总资产10-15%，严格设置止损，不建议隔夜持有3倍杠杆品种<br>
+          • <strong>FNGU</strong>: FANG+ 3x，七大科技巨头集中度极高，需关注反垄断+AI监管政策风险
+        </td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="insight">
+    <strong>💡 ETF板块核心判断：</strong><br>
+    ① <strong>半导体ETF（SMH/SOXX/科创50/芯片ETF）是AI投资组合的"压舱石"</strong>——相比押注单只AI芯片股，行业ETF通过分散化降低个股风险的同时保留了AI算力赛道的高Beta。<br>
+    ② <strong>杠杆ETF是牛市放大器而非长期投资</strong>——SOXL在2024-2026年的涨幅远超任何单只AI芯片股，但单日波动可达15-20%，仅适合有经验的短线交易者。<br>
+    ③ <strong>A股AI ETF生态日趋完善</strong>——从宽基（科创50/创业板）到行业（芯片/云/AI）再到主题（恒生科技/港股通互联网），基本覆盖了AI全产业链。其中<strong>588200（科创芯片）</strong>和<strong>159819（人工智能）</strong>AI纯度最高。
+  </div>
+</div>
+
+<!-- ================================================================== -->
+<!-- ⑧ 其他 -->
+<!-- ================================================================== -->
+<div class="section" id="sec-other">
+  <div class="section-header">
+    <div class="section-icon" style="background:linear-gradient(135deg,#6b7280,#4b5563)">📦</div>
+    <div>
+      <h2>⑧ 其他 — 消费 / 金融 / 互联网 / 特殊标的 <span class="badge" style="background:#f3f4f6;color:#6b7280;">灵活配置</span></h2>
+      <div class="sub-info">不属于上述AI基础设施核心板块，但具有独立投资价值的标的：消费科技、金融科技、互联网平台、特殊股权等</div>
+    </div>
+  </div>
+
+  <div class="logic">
+    <strong>📐 说明：</strong> 此板块涵盖不属于AI基础设施核心产业链但具有独立投资价值的标的，主要包括：<br>
+    • <strong>消费科技</strong> — Apple、Roblox等消费+科技交叉标的<br>
+    • <strong>金融科技</strong> — Coinbase、Robinhood、Block、Interactive Brokers等<br>
+    • <strong>互联网平台</strong> — Uber、Shopify、Reddit等<br>
+    • <strong>特殊股权</strong> — SpaceX（私人股权基金）、Circle（稳定币）、内存ETF等
+  </div>
+
+  <div class="dual-tables">
+    <div class="market-block">
+      <h3><span class="flag">🇺🇸</span> 美股 · 其他标的<span class="stock-count">15只</span></h3>
+      <table>
+        <tr><th style="width:22%">标的</th><th>代码</th><th style="width:47%">核心逻辑</th></tr>
+        <tr><td><strong>Apple</strong> <span class="tag-new">NEW</span></td><td class="code">AAPL</td><td class="rationale">全球最大消费科技公司，Apple Intelligence+AI iPhone超级换代周期，端侧AI最大受益者，3万亿+市值压舱石</td></tr>
+        <tr><td><strong>Uber</strong> <span class="tag-new">NEW</span></td><td class="code">UBER</td><td class="rationale">全球出行+外卖平台龙头，AI动态定价+路径优化+自动驾驶Robotaxi布局，出行即服务(MaaS)核心标的</td></tr>
+        <tr><td><strong>Shopify</strong> <span class="tag-new">NEW</span></td><td class="code">SHOP</td><td class="rationale">全球电商SaaS平台龙头，AI驱动电商个性化+AI客服+智能物流，中小商家AI赋能首选平台</td></tr>
+        <tr><td><strong>Coinbase</strong> <span class="tag-new">NEW</span></td><td class="code">COIN</td><td class="rationale">全球最大合规加密货币交易所，AI+加密交叉叙事，比特币ETF托管+Base L2区块链双引擎</td></tr>
+        <tr><td><strong>Block (Square)</strong> <span class="tag-new">NEW</span></td><td class="code">SQ</td><td class="rationale">支付+银行+加密货币三位一体金融科技平台，AI驱动的Cash App+Square商户生态，比特币战略储备独特叙事</td></tr>
+        <tr><td><strong>Reddit</strong> <span class="tag-new">NEW</span></td><td class="code">RDDT</td><td class="rationale">全球最大社区内容平台，AI训练数据授权（Google $60M/年）+AI驱动广告精准投放，数据资产货币化独特路径</td></tr>
+        <tr><td><strong>Roblox</strong> <span class="tag-new">NEW</span></td><td class="code">RBLX</td><td class="rationale">全球最大UGC游戏/元宇宙平台，AI生成3D内容+AI NPC+AI语音，AI驱动的UGC创作工具降低门槛</td></tr>
+        <tr><td><strong>Robinhood</strong> <span class="tag-new">NEW</span></td><td class="code">HOOD</td><td class="rationale">零佣金券商+加密货币交易平台，AI投顾+AI交易辅助，年轻一代首选投资平台，加密交易收入占比持续提升</td></tr>
+        <tr><td><strong>SpaceX (私人股权)</strong></td><td class="code">SPCX</td><td class="rationale">全球最大私人航天公司，Starlink卫星互联网+Starship超重型火箭，AI+航天交叉叙事，非公开交易标的</td></tr>
+        <tr><td><strong>Circle (USDC)</strong></td><td class="code">CRCL</td><td class="rationale">全球第二大稳定币USDC发行商，AI代理支付基础设施+合规稳定币，AI经济支付层核心标的</td></tr>
+        <tr><td><strong>内存ETF</strong></td><td class="code">DRAM</td><td class="rationale">存储芯片主题ETF，MU+WDC+STX+三星+SK海力士全覆盖，AI存储周期一站式配置工具</td></tr>
+        <tr><td><strong>航天ETF</strong></td><td class="code">NASA</td><td class="rationale">航天/国防主题ETF，卫星+火箭+太空探索，AI+航天交叉赛道配置工具</td></tr>
+        <tr><td><strong>应用光电 (AOI)</strong> <span class="tag-new">NEW</span></td><td class="code">AAOI</td><td class="rationale">光通信器件供应商，数据中心光收发模块+CATV光器件，AI数据中心光互联需求爆发受益，小市值弹性标的</td></tr>
+        <tr><td><strong>Interactive Brokers</strong> <span class="tag-new">NEW</span></td><td class="code">IBKR</td><td class="rationale">全球最大电子经纪商，AI量化交易API+全球多市场接入，专业交易者首选平台，利率上行周期净利息收入大增</td></tr>
+        <tr><td><strong>蔚来 (NIO)</strong></td><td class="code">NIO</td><td class="rationale">中国高端智能电动汽车+换电模式先驱（已在物理AI板块覆盖）</td></tr>
+      </table>
+    </div>
+    <div class="market-block">
+      <h3><span class="flag">🇨🇳</span> A 股 · 用户自选标的<span class="stock-count">5只</span></h3>
+      <table>
+        <tr><th style="width:22%">标的</th><th>代码</th><th style="width:47%">核心逻辑</th></tr>
+        <tr><td><strong>中材科技</strong> <span class="tag-new">NEW</span></td><td class="code">002080</td><td class="rationale">风电叶片+玻纤+锂膜三大新材料平台，AI数据中心储能隔膜材料供应商，风电+锂电+AI三题材交叉</td></tr>
+        <tr><td><strong>三花智控</strong> <span class="tag-new">NEW</span></td><td class="code">002050</td><td class="rationale">全球制冷控制元器件龙头，AI数据中心液冷/热管理核心阀件供应商，人形机器人热管理潜在延伸，热管理赛道隐形冠军</td></tr>
+        <tr><td><strong>卧龙电驱</strong> <span class="tag-new">NEW</span></td><td class="code">600580</td><td class="rationale">全球电机龙头，AI数据中心冷却电机+人形机器人伺服电机，EV电机+工业电机+机器人电机三线驱动</td></tr>
+        <tr><td><strong>京东方A</strong> <span class="tag-new">NEW</span></td><td class="code">000725</td><td class="rationale">全球显示面板龙头，AI PC/手机/车载显示面板核心供应商，LCD+OLED双线领先，AI终端换机潮最大面板受益者</td></tr>
+        <tr><td><strong>东山精密</strong> <span class="tag-new">NEW</span></td><td class="code">002384</td><td class="rationale">精密制造+PCB+FPC多元化平台，AI服务器PCB+新能源汽车精密件+LED封装，苹果链+特斯拉链双绑定</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="insight">
+    <strong>💡 其他板块核心判断：</strong><br>
+    ① <strong>Apple (AAPL) 是端侧AI最大受益者</strong>——AI iPhone超级换代周期预计驱动2026-2027年iPhone出货量增长15-20%，端侧AI推理芯片+AI Siri+AI照片编辑重新定义智能手机。<br>
+    ② <strong>Coinbase (COIN) 和Robinhood (HOOD) 代表"AI+加密"交叉叙事</strong>——AI代理经济需要加密支付轨道（稳定币），Coinbase的Base L2和Circle的USDC是AI代理经济的基础设施。<br>
+    ③ <strong>Reddit (RDDT) 的数据授权模式是AI时代的独特变现路径</strong>——Google每年支付$60M获取Reddit数据训练AI，这种"数据税"模式可能成为UGC平台的标配。<br>
+    ④ <strong>A股用户自选5标的各有特色：</strong>三花智控（热管理隐形冠军，AI+机器人双受益）、京东方A（AI终端换机潮面板刚需）、东山精密（AI服务器PCB+特斯拉链）、中材科技（锂膜新材料）、卧龙电驱（电机龙头，机器人+AI双驱动）。
+  </div>
+</div>
+
+<!-- ================================================================== -->
+<!-- ⑨ 现金 -->
+<!-- ================================================================== -->
+<div class="section" id="sec-cash">
+  <div class="section-header">
+    <div class="section-icon" style="background:linear-gradient(135deg,#94a3b8,#64748b)">💵</div>
+    <div>
+      <h2>⑨ 现金 — 现金及等价物 <span class="badge" style="background:#f1f5f9;color:#64748b;">灵活配置</span></h2>
+      <div class="sub-info">现金、货币基金、短期理财等流动性资产</div>
+    </div>
+  </div>
+
+  <div class="logic">
+    <strong>📐 说明：</strong> 现金类资产是投资组合的重要组成部分。在AI板块估值高企的阶段（如寒武纪PE 284x），保持适当现金比例可提供：<br>
+    • <strong>防御缓冲</strong> — 市场回调时有弹药补仓<br>
+    • <strong>机会成本管理</strong> — 等待更好的买入时机<br>
+    • <strong>流动性储备</strong> — 应对突发资金需求<br>
+    💡 建议在<strong>持仓管理页面</strong>中将现金及货币基金归类到此板块，以准确计算整体资产配置比例。
+  </div>
+</div>
+<!-- ================================================================== -->
+<!-- 综合投资策略 -->
+<!-- ================================================================== -->
+<div class="dossier" id="sec-strategy">
+  <h2>🎯 综合配置建议</h2>
+
+  <table style="margin-top:8px;">
+    <tr style="background:#f0f1f5;">
+      <th style="width:10%">风格</th><th style="width:18%">策略</th><th style="width:40%">推荐组合（精选核心+新增标的）</th><th style="width:32%">逻辑</th>
+    </tr>
+    <tr>
+      <td><strong>🔴 进攻型</strong></td>
+      <td>押注瓶颈迁移，高弹性</td>
+      <td>
+        <span class="tag">AVGO</span> <span class="tag">MRVL</span> <span class="tag">CRDO</span> <span class="tag">ALAB</span>
+        <span class="tag">MOD</span> <span class="tag">OKLO</span>
+        <span class="tag">中际旭创</span> <span class="tag">源杰科技</span>
+        <span class="tag">长飞光纤</span>
+      </td>
+      <td class="rationale">博通/Marvell = ASIC定制；CRDO/ALAB = 高速互联新贵；MOD = 液冷10倍股；OKLO = SMR彩票票；中际旭创/源杰 = CPO+光互联；长飞光纤 = 光纤10倍股</td>
+    </tr>
+    <tr>
+      <td><strong>🟡 核心型</strong></td>
+      <td>产业链核心资产，确定性优先</td>
+      <td>
+        <span class="tag">NVDA</span> <span class="tag">TSM</span> <span class="tag">AMAT</span> <span class="tag">LRCX</span>
+        <span class="tag">MU</span> <span class="tag">VRT</span>
+        <span class="tag">GEV</span> <span class="tag">ANET</span>
+      </td>
+      <td class="rationale">NVDA+TSM = 算力+代工双核；AMAT/LRCX = 设备双保险；MU = 存储核心；VRT = 电力温控；GEV = AI电力全能标的；ANET = 网络交换机之王</td>
+    </tr>
+    <tr>
+      <td><strong>🟢 防御型</strong></td>
+      <td>低估值+股息，AI非对称期权</td>
+      <td>
+        <span class="tag">国电南瑞</span> <span class="tag">长江电力</span> <span class="tag">中国核电</span>
+        <span class="tag">中天科技</span> <span class="tag">ETN</span> <span class="tag">DUK</span>
+        <span class="tag">曙光数创</span>
+      </td>
+      <td class="rationale">国电南瑞 PE 22.6x被错杀；长江电力股息稳定；中国核电 = AI绿电期权；ETN/DUK = 稳定电力管理龙头；曙光数创149亿 vs 50%液冷市占率，严重低估</td>
+    </tr>
+    <tr>
+      <td><strong>⚪ 题材型</strong></td>
+      <td>A股国产替代+小市值弹性</td>
+      <td>
+        <span class="tag">寒武纪</span> <span class="tag">海光信息</span>
+        <span class="tag">英维克</span> <span class="tag">德科立</span>
+        <span class="tag">佰维存储</span> <span class="tag">依米康</span>
+        <span class="tag">腾景科技</span>
+      </td>
+      <td class="rationale">寒武纪/海光 = 国产算力信仰标的（PE 200-300x）；英维克 = 液冷龙头；德科立/腾景 = 小市值光互联；佰维存储 = A股存储弹性标的</td>
+    </tr>
+    <tr>
+      <td><strong>🔵 设备型</strong><span class="tag-new"> NEW</span></td>
+      <td>芯片"卖铲人"，什么架构都受益</td>
+      <td>
+        <span class="tag">ASML</span> <span class="tag">AMAT</span> <span class="tag">LRCX</span>
+        <span class="tag">KLAC</span> <span class="tag">APH</span>
+        <span class="tag">北方华创</span> <span class="tag">中微公司</span>
+      </td>
+      <td class="rationale">无论AI芯片架构如何演变，设备+连接器的需求只增不减。ASML（光刻）、AMAT/LRCX（沉积刻蚀）、KLAC（检测）、APH（连接器）构成"永不缺订单"组合</td>
+    </tr>
+    <tr>
+      <td><strong>☁️ 云服务型</strong><span class="tag-new"> NEW</span></td>
+      <td>AI基础设施终极买单方</td>
+      <td>
+        <span class="tag">AMZN</span> <span class="tag">MSFT</span> <span class="tag">GOOGL</span>
+        <span class="tag">ORCL</span> <span class="tag">NET</span>
+        <span class="tag">优刻得</span> <span class="tag">首都在线</span>
+      </td>
+      <td class="rationale">AMZN/MSFT/GOOGL = 云三巨头，AI资本开支最大受益方；ORCL = AI训练云黑马；NET = 边缘AI推理云；优刻得/首都在线 = A股稀缺云标的</td>
+    </tr>
+  </table>
+
+  <div class="insight" style="margin-top:18px; background:linear-gradient(135deg,#eff6ff,#f0f9ff); border-color:#93c5fd; color:#1e40af;">
+    <strong>🎯 六大核心结论：</strong><br><br>
+    ① <strong>美股看「瓶颈迁移」主线：</strong>ASIC（AVGO/MRVL）→ 网络（ANET/CRDO/ALAB）→ 存储（MU）→ 电力（GEV/CEG/ETN）→ 设备（AMAT/LRCX/ASML）。2026下半年最大的alpha很可能来自设备复苏+ASIC放量。<br><br>
+    ② <strong>A股看「光互联 + 国产替代」双主线：</strong>中际旭创/天孚/新易盛是业绩票（净利百亿级），寒武纪/海光是信仰票（PE 200-300x），源杰科技/长光华芯/曙光数创是彩票票（市值小但技术壁垒极高）。<br><br>
+    ③ <strong>"卖铲人策略"最适合不确定环境：</strong>AMAT、LRCX、ASML、APH这类设备/连接器公司，无论AI芯片是GPU架构还是ASIC架构、是训练还是推理，需求都在增长。这组组合2026年以来平均涨幅显著跑赢纯芯片股。<br><br>
+    ④ <strong>电力是2026年最被低估的AI板块：</strong>GE Vernova (GEV) 从GE分拆后独立估值，覆盖燃机+电网+SMR三条AI电力受益链，是对标A股"特变电工+东方电气+中国核电"三合一的美股标的。ETN、HUBB等电力设备股也值得关注。<br><br>
+    ⑤ <strong>最大风险警示：</strong>A股算力芯片估值泡沫（寒武纪PE 284x vs NVDA PE 32x）；存储周期反转（美光12月涨8倍后回调风险）；AI资本开支不及预期（若GPT-5等大模型进展不及预期，全链条将面临戴维斯双杀）。
+  </div>
+</div>
+
+
+
+<!-- ================================================================== -->
+<!-- 💰 投资组合综合分析 -->
+<!-- ================================================================== -->
+<div class="dashboard" id="dashboard">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+    <h2>💰 我的 AI 投资组合综合分析 <span style="font-size:0.75rem;opacity:0.6;font-weight:400;">（全口径 · 人民币计价）</span></h2>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <span class="dash-status" id="dashStatus">等待加载...</span>
+      <button class="dash-btn" onclick="refreshDashboard()">🔄 一键更新</button>
+      <a href="AI-signals.html" class="signal-btn signal-btn-primary" style="text-decoration:none;" title="对全部持仓进行买卖点信号分析">📊 买卖点分析</a>
+	      <a href="AI-catalog-signals.html" class="signal-btn" style="background:linear-gradient(135deg,#06b6d4,#0891b2);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding:8px 20px;border-radius:8px;font-size:0.82rem;font-weight:600;border:none;transition:all 0.15s;" onmouseover="this.style.transform='translateY(-1px)';this.style.boxShadow='0 4px 16px rgba(6,182,212,0.35)'" onmouseout="this.style.transform='';this.style.boxShadow=''" title="扫描 database 全部 ~210 只标的">📡 全景扫描</a>
+    </div>
+  </div>
+
+  <!-- SUMMARY CARDS -->
+  <div class="dash-summary">
+    <div class="dash-card neutral"><div class="d-label">💼 持仓总市值</div><div class="d-value" id="dTotalValue">--</div><div class="d-sub">A股 + 美股折算</div></div>
+    <div class="dash-card neutral"><div class="d-label">📊 持仓总成本</div><div class="d-value" id="dTotalCost">--</div><div class="d-sub">含已实现成本</div></div>
+    <div class="dash-card gain" id="dPnlCard"><div class="d-label">📈 未实现盈亏</div><div class="d-value" id="dTotalPnL">--</div><div class="d-sub" id="dTotalPnLPct">--</div></div>
+    <div class="dash-card neutral"><div class="d-label">💵 现金占比</div><div class="d-value" id="dCash">--</div><div class="d-sub" id="dCashPct">--</div></div>
+    <div class="dash-card neutral"><div class="d-label">💱 参考汇率</div><div class="d-value" id="dFxRate">--</div><div class="d-sub" id="dFxTime">USD/CNY</div></div>
+  </div>
+
+  <!-- COST MANAGEMENT + PIE CHART -->
+  <div class="dash-row" style="margin-bottom:20px;">
+    <div class="cost-panel" style="flex:1.2;">
+      <h4>💰 我的成本管理 <span style="font-size:0.7rem;opacity:0.5;font-weight:400;">· 手动管理总投入</span></h4>
+      <div class="cost-row">
+        <div class="cost-card editable" onclick="editTotalCapital()" title="点击修改总投入">
+          <div class="c-label">💵 累计总投入</div>
+          <div class="c-value" style="color:#fbbf24;" id="cTotalCapital">--</div>
+          <div class="c-sub">✏️ 点击修改</div>
+        </div>
+        <div class="cost-card">
+          <div class="c-label">📊 当前总市值</div>
+          <div class="c-value" id="cMarketValue">--</div>
+          <div class="c-sub">全部持仓实时市值</div>
+        </div>
+        <div class="cost-card">
+          <div class="c-label">📋 持仓总成本</div>
+          <div class="c-value" style="opacity:0.7;" id="cCostBasis">--</div>
+          <div class="c-sub">含已实现部分</div>
+        </div>
+        <div class="cost-card" id="cTotalPnlCard">
+          <div class="c-label">📈 累计总盈亏</div>
+          <div class="c-value" id="cTotalPnl">--</div>
+          <div class="c-sub" id="cTotalPnlPct">vs 总投入</div>
+        </div>
+      </div>
+      <div class="cost-edit-row" id="costEditRow" style="display:none;">
+        <span style="font-size:0.78rem;opacity:0.6;">修改总投入 (RMB)：</span>
+        <input type="number" id="costInput" placeholder="输入累计总投入金额" step="0.01" min="0">
+        <button class="cost-btn-save" onclick="saveTotalCapital()">💾 保存</button>
+        <button class="cost-btn-reset" onclick="resetTotalCapital()">↩ 重置为持仓成本</button>
+        <button class="cost-btn-reset" onclick="document.getElementById('costEditRow').style.display='none'">✕ 取消</button>
+      </div>
+      <div class="cost-history" id="costHistory"></div>
+    </div>
+    <div class="cost-panel" style="flex:0.8; min-width:300px;">
+      <h4>🍩 投资分布</h4>
+      <div class="pie-wrap" id="pieWrap">
+        <div class="pie-empty" id="pieEmpty">暂无持仓数据</div>
+        <canvas id="pieCanvas" style="display:none;"></canvas>
+        <div class="pie-legend" id="pieLegend"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DETAIL ROW -->
+  <div class="dash-row">
+    <div class="dash-panel">
+      <h4>📊 板块配置比例 (全部折算 RMB)</h4>
+      <div id="dashAllocation"></div>
+    </div>
+    <div class="dash-panel">
+      <h4>🏆 前十大持仓</h4>
+      <div id="dashTopHoldings"></div>
+    </div>
+  </div>
+
+  <!-- MARKET SPLIT -->
+  <div class="dash-row" style="margin-top:14px;">
+    <div class="dash-panel">
+      <h4>🇨🇳🇺🇸 市场分布</h4>
+      <div id="dashMarketSplit"></div>
+    </div>
+    <div class="dash-panel">
+      <h4>📋 持仓概况</h4>
+      <div id="dashOverview"></div>
+    </div>
+  </div>
+
+  <!-- VALUE HISTORY CHART -->
+  <div class="dash-row" style="margin-top:14px;">
+    <div class="history-panel" style="flex:1;">
+      <div class="history-top">
+        <h4>📈 持仓总市值走势 <span style="font-size:0.7rem;opacity:0.5;font-weight:400;">· 每日自动落盘</span></h4>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div class="chart-toolbar" id="valHistoryToolbar">
+            <button class="chart-tb-btn" data-period="30" onclick="switchValPeriod(30,this)">1月</button>
+            <button class="chart-tb-btn" data-period="90" onclick="switchValPeriod(90,this)">3月</button>
+            <button class="chart-tb-btn" data-period="180" onclick="switchValPeriod(180,this)">6月</button>
+            <button class="chart-tb-btn active" data-period="365" onclick="switchValPeriod(365,this)">1年</button>
+            <button class="chart-tb-btn" data-period="730" onclick="switchValPeriod(730,this)">2年</button>
+            <button class="chart-tb-btn" data-period="0" onclick="switchValPeriod(0,this)">全部</button>
+          </div>
+          <span style="font-size:0.68rem;opacity:0.4;" id="valHistoryRange">—</span>
+        </div>
+      </div>
+      <div class="val-history-wrap" id="valHistoryWrap">
+        <div class="val-history-empty" id="valHistoryEmpty">📈 首次刷新后将开始记录每日市值<br><small>数据保存在本地浏览器中</small></div>
+        <canvas id="valHistoryCanvas" style="display:none;"></canvas>
+        <div class="val-history-tooltip" id="valHistoryTooltip"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="disclaimer">
+  <p>⚠️ <strong>免责声明：</strong>本报告仅供研究参考，不构成任何投资建议。所有标的价格、市值为近似值，实际数据请以交易所实时行情为准。投资有风险，入市需谨慎。</p>
+  <p>📊 数据来源：东方财富、新浪财经、TECHi、Morningstar、CNN Markets、StockAnalysis、雪球等公开渠道 | 数据截至 2026年6月12日</p>
+  <p>🏷️ <span class="tag-new">NEW</span> = v3版本新增标的 ｜ 覆盖范围从~130只扩展至 <strong>210+ 只</strong> | <strong>v3新增板块：EDA/量子计算(SNPS/CDNS/RGTI/IONQ/QBTS)、AI数据中心(CORZ/APLD)、企业AI软件(PLTR/META/CRM/ADBE/NOW/CRWD/PANW/DDOG/MDB/ZS/SOUN/NBIS)、ETF全系列(42只)、消费/金融科技(AAPL/UBER/COIN/HOOD/RDDT等)、A股自选5标的</strong></p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- K-line Chart Modal -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="chart-overlay" id="chartOverlay" onclick="if(event.target===this)closeChart()">
+  <div class="chart-modal" id="chartModal">
+    <div class="chart-top">
+      <div>
+        <div class="chart-title" id="chartTitle">—</div>
+        <div class="chart-sub" id="chartSub">点击任意标的行查看K线</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="chart-toolbar" id="chartToolbar">
+          <button class="chart-tb-btn active" data-period="250" onclick="switchPeriod(250,this)">1年</button>
+          <button class="chart-tb-btn" data-period="120" onclick="switchPeriod(120,this)">6月</button>
+          <button class="chart-tb-btn" data-period="60" onclick="switchPeriod(60,this)">3月</button>
+        </div>
+        <button class="chart-close" onclick="closeChart()" title="关闭">✕</button>
+      </div>
+    </div>
+    <div class="chart-canvas-wrap" id="chartCanvasWrap">
+      <canvas id="chartCanvas"></canvas>
+      <div class="chart-tooltip" id="chartTooltip"></div>
+    </div>
+    <div class="chart-legend">
+      <span><span class="up-dot"></span> 阳线 (收涨)</span>
+      <span><span class="dn-dot"></span> 阴线 (收跌)</span>
+      <span style="margin-left:8px;">📊 柱状 = 成交量</span>
+      <span style="margin-left:8px;">🖱 悬停查看OHLCV详情</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const API = 'http://127.0.0.1:8765';
+  let currentKlines = [], currentTicker = '', currentName = '', currentMarket = '', currentDays = 250;
+
+  // ── Attach data-ticker + data-market to all table rows ──
+  function attachRowAttrs() {
+    document.querySelectorAll('.section table tr').forEach(tr => {
+      if (tr.querySelector('th')) return; // skip header rows
+      const codeCell = tr.querySelector('.code');
+      if (!codeCell) return;
+      const ticker = codeCell.textContent.trim();
+      if (!ticker || ticker === '—') return;
+      // Determine market from parent table context
+      const table = tr.closest('table');
+      const marketBlock = tr.closest('.market-block');
+      if (!marketBlock) return;
+      const h3 = marketBlock.querySelector('h3');
+      const market = (h3 && h3.textContent.includes('美股')) ? 'us' :
+                     (h3 && (h3.textContent.includes('A 股') || h3.textContent.includes('A股'))) ? 'cn' : null;
+      if (!market) return;
+      tr.setAttribute('data-ticker', ticker);
+      tr.setAttribute('data-market', market);
+      // Extract stock name from first <strong> in row
+      const strong = tr.querySelector('td strong');
+      if (strong) tr.setAttribute('data-name', strong.textContent.trim());
+    });
+  }
+
+  // ── Click handler (delegated) ──
+  document.body.addEventListener('click', function(e) {
+    const tr = e.target.closest('tr[data-ticker]');
+    if (!tr) return;
+    const ticker = tr.getAttribute('data-ticker');
+    const market = tr.getAttribute('data-market');
+    const name = tr.getAttribute('data-name') || ticker;
+    if (!ticker || !market) return;
+    openChart(ticker, name, market);
+  });
+
+  // ── Open modal ──
+  async function openChart(ticker, name, market) {
+    currentTicker = ticker; currentName = name; currentMarket = market;
+    document.getElementById('chartOverlay').classList.add('show');
+    document.getElementById('chartTitle').textContent = name + ' (' + ticker + ')';
+    document.getElementById('chartSub').textContent = '⏳ 加载中...';
+    document.getElementById('chartTooltip').style.display = 'none';
+
+    await fetchAndDraw(ticker, market, currentDays);
+  }
+
+  window.closeChart = function() {
+    document.getElementById('chartOverlay').classList.remove('show');
+    currentKlines = [];
+  };
+
+  window.switchPeriod = function(days, btn) {
+    currentDays = days;
+    document.querySelectorAll('#chartToolbar .chart-tb-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    document.getElementById('chartSub').textContent = '⏳ 加载中...';
+    fetchAndDraw(currentTicker, currentMarket, days);
+  };
+
+  async function fetchAndDraw(ticker, market, days) {
+    try {
+      const resp = await fetch(API + '/api/kline?ticker=' + encodeURIComponent(ticker) + '&market=' + market + '&days=' + days);
+      if (!resp.ok) {
+        document.getElementById('chartSub').textContent = '❌ 加载失败: ' + resp.status;
+        return;
+      }
+      const data = await resp.json();
+      currentKlines = data.klines || [];
+      if (currentKlines.length < 2) {
+        document.getElementById('chartSub').textContent = '❌ K线数据不足';
+        return;
+      }
+      document.getElementById('chartSub').textContent =
+        '📅 ' + currentKlines[0].day + ' — ' + currentKlines[currentKlines.length-1].day +
+        ' · ' + currentKlines.length + ' 根K线';
+      drawChart(currentKlines);
+    } catch(e) {
+      document.getElementById('chartSub').textContent = '❌ 网络错误: ' + (e.message||'').substring(0,30);
+    }
+  }
+
+  // ── Canvas candlestick + volume chart ──
+  function drawChart(klines) {
+    const wrap = document.getElementById('chartCanvasWrap');
+    const canvas = document.getElementById('chartCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const dpr = window.devicePixelRatio || 1;
+    const W = wrap.clientWidth;
+    const H = Math.min(580, Math.max(400, window.innerHeight * 0.55));
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const n = klines.length;
+    const margin = { top: 15, right: 55, bottom: 45, left: 58 };
+    const volRatio = 0.22; // bottom 22% for volume
+    const volTop = H * (1 - volRatio) + 10;
+    const candleH = H - margin.bottom - (H * volRatio) - margin.top - 8;
+
+    // price range
+    let minP = Infinity, maxP = -Infinity;
+    klines.forEach(k => { if(k.low<minP) minP=k.low; if(k.high>maxP) maxP=k.high; });
+    const pRange = maxP - minP || 1;
+    const pMin = minP - pRange * 0.02;
+    const pMax = maxP + pRange * 0.02;
+
+    // volume range
+    let maxV = 0;
+    klines.forEach(k => { if(k.volume>maxV) maxV=k.volume; });
+    const vH = H - margin.bottom - volTop - 2;
+    const vMax = maxV || 1;
+
+    const candleW = Math.max(2, Math.min(12, (W - margin.left - margin.right) / n - 1.2));
+    const gap = (W - margin.left - margin.right - candleW * n) / (n + 1);
+
+    // Clear
+    ctx.clearRect(0, 0, W, H);
+
+    // Grid lines
+    ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+    ctx.lineWidth = 0.5;
+    for (let i = 0; i <= 4; i++) {
+      const y = margin.top + candleH * i / 4;
+      ctx.beginPath(); ctx.moveTo(margin.left, y); ctx.lineTo(W - margin.right, y); ctx.stroke();
+    }
+    // volume zero line
+    ctx.beginPath(); ctx.moveTo(margin.left, volTop + vH); ctx.lineTo(W - margin.right, volTop + vH); ctx.stroke();
+
+    // Price labels
+    ctx.fillStyle = '#888'; ctx.font = '10px Inter,Noto Sans SC,sans-serif'; ctx.textAlign = 'right';
+    for (let i = 0; i <= 4; i++) {
+      const val = pMax - (pMax - pMin) * i / 4;
+      const y = margin.top + candleH * i / 4;
+      ctx.fillText(val >= 100 ? val.toFixed(0) : val.toFixed(2), margin.left - 6, y + 3);
+    }
+    // Volume label
+    ctx.fillText(vMax >= 1e6 ? (vMax/1e6).toFixed(1)+'M' : vMax>=1e3 ? (vMax/1e3).toFixed(1)+'K' : vMax.toFixed(0), margin.left - 6, volTop + 12);
+
+    // Date labels (every ~20 candles)
+    ctx.textAlign = 'center';
+    const step = Math.max(1, Math.floor(n / 8));
+    for (let i = 0; i < n; i += step) {
+      const x = margin.left + gap * (i + 0.5) + candleW * i;
+      const day = klines[i].day || '';
+      const label = day.length > 5 ? day.substring(5) : day; // MM-DD
+      ctx.fillText(label, x + candleW/2, H - margin.bottom + 18);
+    }
+
+    // ── Draw candlesticks ──
+    klines.forEach((k, i) => {
+      const x = margin.left + gap * (i + 0.5) + candleW * i;
+      const isUp = k.close >= k.open;
+      const color = isUp ? '#22c55e' : '#ef4444';
+      const bodyTop = margin.top + (pMax - Math.max(k.open, k.close)) / (pMax - pMin) * candleH;
+      const bodyBot = margin.top + (pMax - Math.min(k.open, k.close)) / (pMax - pMin) * candleH;
+      const bodyH = Math.max(0.5, bodyBot - bodyTop);
+      const wickTop = margin.top + (pMax - k.high) / (pMax - pMin) * candleH;
+      const wickBot = margin.top + (pMax - k.low) / (pMax - pMin) * candleH;
+
+      // Wick
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x + candleW / 2, wickTop);
+      ctx.lineTo(x + candleW / 2, wickBot);
+      ctx.stroke();
+
+      // Body
+      ctx.fillStyle = color;
+      ctx.fillRect(x, bodyTop, candleW, bodyH);
+
+      // ── Volume bar ──
+      const vBarW = Math.max(1, candleW * 0.7);
+      const vBarH = (k.volume / vMax) * vH;
+      ctx.fillStyle = isUp ? 'rgba(34,197,94,0.4)' : 'rgba(239,68,68,0.35)';
+      ctx.fillRect(x + (candleW - vBarW) / 2, volTop + vH - vBarH, vBarW, vBarH);
+    });
+
+    // ── Hover tooltip ──
+    let lastHoverIdx = -1;
+    canvas.onmousemove = function(e) {
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      const tooltip = document.getElementById('chartTooltip');
+      const idx = Math.round((mx - margin.left - gap/2) / (candleW + gap));
+      if (idx < 0 || idx >= n) { tooltip.style.display = 'none'; lastHoverIdx = -1; return; }
+      if (idx === lastHoverIdx) return; // only redraw on candle change
+      lastHoverIdx = idx;
+      const k = klines[idx];
+      const cx = margin.left + gap * (idx + 0.5) + candleW * idx;
+      const isUp = k.close >= k.open;
+      const chg = k.open ? ((k.close - k.open) / k.open * 100) : 0;
+      tooltip.innerHTML =
+        '<strong>' + k.day + '</strong><br>' +
+        'O: <span style="color:#a5b4fc">' + (k.open||0).toFixed(2) + '</span> ' +
+        'H: <span style="color:#4ade80">' + (k.high||0).toFixed(2) + '</span> ' +
+        'L: <span style="color:#f87171">' + (k.low||0).toFixed(2) + '</span> ' +
+        'C: <span style="color:' + (isUp?'#4ade80':'#f87171') + '">' + (k.close||0).toFixed(2) + '</span><br>' +
+        'V: <span style="opacity:0.7">' + fmtVol(k.volume||0) + '</span> ' +
+        '涨跌: <span style="color:' + (chg>=0?'#4ade80':'#f87171') + '">' + (chg>=0?'+':'') + chg.toFixed(2) + '%</span>';
+      // Position tooltip
+      let tx = cx + candleW + 10, ty = my - 50;
+      if (tx + 160 > W) tx = cx - 165;
+      if (ty < 0) ty = 5;
+      tooltip.style.left = tx + 'px';
+      tooltip.style.top = ty + 'px';
+      tooltip.style.display = 'block';
+
+      // Crosshair
+      drawChart(klines); // redraw (brief flash but simple)
+      ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+      ctx.lineWidth = 0.5;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(cx + candleW/2, margin.top); ctx.lineTo(cx + candleW/2, H - margin.bottom); ctx.stroke();
+      ctx.setLineDash([]);
+      // Highlight candle
+      ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(cx - 0.5, margin.top, candleW + 1, candleH);
+    };
+
+    canvas.onmouseleave = function() {
+      document.getElementById('chartTooltip').style.display = 'none';
+      lastHoverIdx = -1;
+      drawChart(klines); // redraw without crosshair
+    };
+  }
+
+  function fmtVol(v) {
+    if (v >= 1e9) return (v/1e9).toFixed(2) + 'B';
+    if (v >= 1e6) return (v/1e6).toFixed(1) + 'M';
+    if (v >= 1e4) return (v/1e4).toFixed(1) + '万';
+    return v.toFixed(0);
+  }
+
+  // ── Init: attach row attributes after DOM ready ──
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', attachRowAttrs);
+  } else {
+    attachRowAttrs();
+  }
+  // Also re-attach after dashboard refresh (which may rebuild tables)
+  const origRefresh = window.refreshDashboard;
+  if (typeof origRefresh === 'function') {
+    window.refreshDashboard = function() {
+      const result = origRefresh.apply(this, arguments);
+      setTimeout(attachRowAttrs, 600);
+      return result;
+    };
+  }
+})();
+</script>
+
+</body>
+
+<script>
+// ==================== PORTFOLIO DASHBOARD ====================
+var API = window.API || 'http://127.0.0.1:8765';
+var CATS = [
+  { id:'compute', name:'算', color:'#e74c3c', icon:'🧠' },
+  { id:'memory', name:'存', color:'#f39c12', icon:'💾' },
+  { id:'power', name:'电', color:'#27ae60', icon:'⚡' },
+  { id:'cooling', name:'散热', color:'#3498db', icon:'❄️' },
+  { id:'interconnect', name:'互联', color:'#8b5cf6', icon:'🔗' },
+  { id:'cloud', name:'云', color:'#06b6d4', icon:'☁️' },
+  { id:'physical', name:'物理AI', color:'#f97316', icon:'🤖' },
+  { id:'upstream', name:'上游', color:'#14b8a6', icon:'⛏️' },
+  { id:'etf', name:'ETF', color:'#eab308', icon:'📈' },
+  { id:'other', name:'其他', color:'#6b7280', icon:'📦' },
+  { id:'cash', name:'现金', color:'#94a3b8', icon:'💵' },
+];
+
+function fmtRMB(n) { return '¥' + Math.abs(n).toLocaleString('zh-CN', {minimumFractionDigits:0, maximumFractionDigits:0}); }
+function fmtRMB2(n) { return '¥' + Math.abs(n).toLocaleString('zh-CN', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+
+async function refreshDashboard() {
+  const st = document.getElementById('dashStatus');
+  st.textContent = '⏳ 加载中...';
+
+  // 1) Load holdings from localStorage
+  const usHoldings = JSON.parse(localStorage.getItem('ai-portfolio-us') || '[]');
+  const cnHoldings = JSON.parse(localStorage.getItem('ai-portfolio-cn') || '[]');
+  const hkHoldings = JSON.parse(localStorage.getItem('ai-portfolio-hk') || '[]');
+
+  // 2) Get exchange rate
+  let fxRate = 7.25; // fallback
+  let fxSource = 'fallback';
+  try {
+    const r = await fetch(API + '/api/exchange-rate');
+    if (r.ok) {
+      const data = await r.json();
+      if (data.rate) { fxRate = data.rate; fxSource = 'sina'; }
+    }
+  } catch(e) { /* use fallback */ }
+  document.getElementById('dFxRate').textContent = fxRate.toFixed(4);
+  document.getElementById('dFxTime').textContent = 'USD/CNY · ' + fxSource;
+
+  // 2b) Get HKD/CNY exchange rate
+  let hkdCnyRate = 0.93; // fallback
+  let hkdFxSource = 'fallback';
+  try {
+    const r = await fetch(API + '/api/exchange-rate/hkd');
+    if (r.ok) {
+      const data = await r.json();
+      if (data.rate) { hkdCnyRate = data.rate; hkdFxSource = 'sina'; }
+    }
+  } catch(e) { /* use fallback */ }
+
+  // 3) Refresh US prices from API
+  if (usHoldings.length > 0) {
+    try {
+      const tickers = [...new Set(usHoldings.map(h => h.ticker))];
+      const r = await fetch(API + '/api/quotes/batch', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({tickers, market:'us'})
+      });
+      if (r.ok) {
+        const quotes = await r.json();
+        const qMap = {};
+        quotes.forEach(q => { if (q.price) qMap[q.ticker.toUpperCase()] = q.price; });
+        usHoldings.forEach(h => { if (qMap[h.ticker.toUpperCase()]) h.currentPrice = qMap[h.ticker.toUpperCase()]; });
+      }
+    } catch(e) { /* keep old prices */ }
+  }
+
+  // 4) Refresh CN prices
+  if (cnHoldings.length > 0) {
+    try {
+      const tickers = [...new Set(cnHoldings.map(h => h.ticker))];
+      const r = await fetch(API + '/api/quotes/batch', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({tickers, market:'cn'})
+      });
+      if (r.ok) {
+        const quotes = await r.json();
+        const qMap = {};
+        quotes.forEach(q => { if (q.price) qMap[q.ticker] = q.price; });
+        cnHoldings.forEach(h => { if (qMap[h.ticker]) h.currentPrice = qMap[h.ticker]; });
+      }
+    } catch(e) { /* keep old prices */ }
+  }
+
+  // 4c) Refresh HK prices
+  if (hkHoldings.length > 0) {
+    try {
+      const tickers = [...new Set(hkHoldings.map(h => h.ticker))];
+      const r = await fetch(API + '/api/quotes/batch', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({tickers, market:'hk'})
+      });
+      if (r.ok) {
+        const quotes = await r.json();
+        const qMap = {};
+        quotes.forEach(q => { if (q.price) qMap[q.ticker] = q.price; });
+        hkHoldings.forEach(h => { if (qMap[h.ticker]) h.currentPrice = qMap[h.ticker]; });
+      }
+    } catch(e) { /* keep old prices */ }
+  }
+
+  // 5) Compute metrics
+  const usCost = usHoldings.reduce((s,h) => s + h.shares * h.avgCost, 0);
+  const usValue = usHoldings.reduce((s,h) => s + h.shares * h.currentPrice, 0);
+  const cnCost = cnHoldings.reduce((s,h) => s + h.shares * h.avgCost, 0);
+  const cnValue = cnHoldings.reduce((s,h) => s + h.shares * h.currentPrice, 0);
+  const hkCost = hkHoldings.reduce((s,h) => s + h.shares * h.avgCost, 0);
+  const hkValue = hkHoldings.reduce((s,h) => s + h.shares * h.currentPrice, 0);
+
+  const totalCostRMB = cnCost + usCost * fxRate + hkCost * hkdCnyRate;
+  const totalValueRMB = cnValue + usValue * fxRate + hkValue * hkdCnyRate;
+  const totalPnL = totalValueRMB - totalCostRMB;
+  const pnlPct = totalCostRMB > 0 ? (totalPnL / totalCostRMB * 100) : 0;
+
+  // Save daily snapshot + draw value history chart
+  saveDailySnapshot(totalValueRMB);
+  setTimeout(function() { drawValueHistoryChart(); }, 100);
+
+  // Cash position
+  const cashUS = usHoldings.filter(h => h.category === 'cash').reduce((s,h) => s + h.shares * h.currentPrice, 0);
+  const cashCN = cnHoldings.filter(h => h.category === 'cash').reduce((s,h) => s + h.shares * h.currentPrice, 0);
+  const cashHK = hkHoldings.filter(h => h.category === 'cash').reduce((s,h) => s + h.shares * h.currentPrice, 0);
+  const cashTotal = cashCN + cashUS * fxRate + cashHK * hkdCnyRate;
+  const cashPct = totalValueRMB > 0 ? (cashTotal / totalValueRMB * 100) : 0;
+
+  // 6) Render summary
+  document.getElementById('dTotalValue').textContent = fmtRMB(totalValueRMB);
+  document.getElementById('dTotalCost').textContent = fmtRMB(totalCostRMB);
+  document.getElementById('dTotalPnL').textContent = (totalPnL >= 0 ? '+' : '') + fmtRMB(totalPnL);
+  document.getElementById('dTotalPnLPct').textContent = (totalPnL >= 0 ? '+' : '') + pnlPct.toFixed(2) + '%';
+  document.getElementById('dCash').textContent = fmtRMB(cashTotal);
+  document.getElementById('dCashPct').textContent = cashPct.toFixed(1) + '% of portfolio';
+  document.getElementById('dPnlCard').className = 'dash-card ' + (totalPnL >= 0 ? 'gain' : 'loss');
+
+  // 6b) Render cost management
+  let totalCapital = parseFloat(localStorage.getItem('ai-portfolio-total-capital'));
+  if (!totalCapital || totalCapital <= 0) {
+    totalCapital = totalCostRMB;
+    localStorage.setItem('ai-portfolio-total-capital', totalCapital.toFixed(2));
+  }
+  const capitalPnL = totalValueRMB - totalCapital;
+  const capitalPnlPct = totalCapital > 0 ? (capitalPnL / totalCapital * 100) : 0;
+  const estimatedRealized = totalCostRMB - totalCapital; // cost basis minus total投入 ≈ realized
+  document.getElementById('cTotalCapital').textContent = fmtRMB(totalCapital);
+  document.getElementById('cMarketValue').textContent = fmtRMB(totalValueRMB);
+  document.getElementById('cCostBasis').textContent = fmtRMB(totalCostRMB);
+  document.getElementById('cTotalPnl').textContent = (capitalPnL >= 0 ? '+' : '') + fmtRMB(capitalPnL);
+  document.getElementById('cTotalPnlPct').textContent = (capitalPnL >= 0 ? '+' : '') + capitalPnlPct.toFixed(2) + '% vs 总投入';
+  const pnlCard = document.getElementById('cTotalPnlCard');
+  pnlCard.style.borderLeft = '3px solid ' + (capitalPnL >= 0 ? '#22c55e' : '#ef4444');
+  document.getElementById('cTotalPnl').style.color = capitalPnL >= 0 ? '#4ade80' : '#f87171';
+  // History hint
+  const lastEdit = localStorage.getItem('ai-portfolio-total-capital-ts');
+  const initDefault = !localStorage.getItem('ai-portfolio-total-capital-initialized');
+  if (initDefault) localStorage.setItem('ai-portfolio-total-capital-initialized', '1');
+  document.getElementById('costHistory').innerHTML =
+    (lastEdit ? '<span>📝 上次修改: ' + new Date(parseInt(lastEdit)).toLocaleString('zh-CN') + '</span>' : '') +
+    '<span>💡 累计总盈亏 = 当前市值 − 累计总投入</span>' +
+    (Math.abs(estimatedRealized) > 10 ? '<span>📌 已实现/已提取 ≈ ' + (estimatedRealized >= 0 ? '+' : '') + fmtRMB(estimatedRealized) + '</span>' : '');
+
+  // 7) Render sector allocation
+  const catMap = {};
+  CATS.forEach(c => { catMap[c.id] = {name:c.name, color:c.color, icon:c.icon, value:0}; });
+  usHoldings.forEach(h => { if (catMap[h.category]) catMap[h.category].value += h.shares * h.currentPrice * fxRate; });
+  cnHoldings.forEach(h => { if (catMap[h.category]) catMap[h.category].value += h.shares * h.currentPrice; });
+  hkHoldings.forEach(h => { if (catMap[h.category]) catMap[h.category].value += h.shares * h.currentPrice * hkdCnyRate; });
+  const catsSorted = Object.values(catMap).filter(c => c.value > 0).sort((a,b) => b.value - a.value);
+
+  // Draw pie chart
+  drawPieChart(catsSorted, totalValueRMB);
+
+  let allocHTML = '';
+  if (catsSorted.length === 0) {
+    allocHTML = '<div class="dash-empty">暂无持仓数据<br><small>请先在持仓管理页面添加股票</small></div>';
+  } else {
+    catsSorted.forEach(c => {
+      const pct = totalValueRMB > 0 ? (c.value / totalValueRMB * 100) : 0;
+      allocHTML += `<div class="dash-bar-row">
+        <span class="d-name">${c.icon} ${c.name}</span>
+        <div class="dash-bar-wrap"><div class="dash-bar-fill" style="width:${pct}%;background:${c.color}"></div></div>
+        <span class="dash-pct">${pct.toFixed(1)}%</span>
+        <span class="dash-amount">${fmtRMB(c.value)}</span>
+      </div>`;
+    });
+  }
+  document.getElementById('dashAllocation').innerHTML = allocHTML;
+
+  // 8) Render top 10 holdings
+  const allHoldings = [
+    ...usHoldings.map(h => ({...h, valueRMB: h.shares * h.currentPrice * fxRate, market:'US'})),
+    ...cnHoldings.map(h => ({...h, valueRMB: h.shares * h.currentPrice, market:'CN'})),
+    ...hkHoldings.map(h => ({...h, valueRMB: h.shares * h.currentPrice * hkdCnyRate, market:'HK'})),
+  ].sort((a,b) => b.valueRMB - a.valueRMB).slice(0, 10);
+
+  let topHTML = '';
+  if (allHoldings.length === 0) {
+    topHTML = '<div class="dash-empty">暂无持仓</div>';
+  } else {
+    topHTML = '<table class="dash-table"><tr><th>#</th><th>标的</th><th>市场</th><th>市值(RMB)</th><th>占比</th></tr>';
+    allHoldings.forEach((h,i) => {
+      const pct = totalValueRMB > 0 ? (h.valueRMB / totalValueRMB * 100) : 0;
+      const cat = CATS.find(c => c.id === h.category);
+      topHTML += `<tr>
+        <td>${i+1}</td><td><strong>${esc(h.name)}</strong> <span style="opacity:0.5;font-size:0.7rem;">${esc(h.ticker)}</span></td>
+        <td>${{US:'🇺🇸',CN:'🇨🇳',HK:'🇭🇰'}[h.market]||h.market}</td>
+        <td>${fmtRMB(h.valueRMB)}</td><td>${pct.toFixed(1)}%</td>
+      </tr>`;
+    });
+    topHTML += '</table>';
+  }
+  document.getElementById('dashTopHoldings').innerHTML = topHTML;
+
+  // 9) Market split
+  const usValueRMB = usValue * fxRate;
+  const hkValueRMB = hkValue * hkdCnyRate;
+  const usPct = totalValueRMB > 0 ? (usValueRMB / totalValueRMB * 100) : 0;
+  const cnPct = totalValueRMB > 0 ? (cnValue / totalValueRMB * 100) : 0;
+  const hkPct = totalValueRMB > 0 ? (hkValueRMB / totalValueRMB * 100) : 0;
+  document.getElementById('dashMarketSplit').innerHTML = `
+    <div class="dash-bar-row">
+      <span class="d-name">🇺🇸 美股</span>
+      <div class="dash-bar-wrap"><div class="dash-bar-fill" style="width:${usPct}%;background:#6366f1"></div></div>
+      <span class="dash-pct">${usPct.toFixed(1)}%</span>
+      <span class="dash-amount">${fmtRMB(usValueRMB)}</span>
+    </div>
+    <div class="dash-bar-row">
+      <span class="d-name">🇨🇳 A股</span>
+      <div class="dash-bar-wrap"><div class="dash-bar-fill" style="width:${cnPct}%;background:#e74c3c"></div></div>
+      <span class="dash-pct">${cnPct.toFixed(1)}%</span>
+      <span class="dash-amount">${fmtRMB(cnValue)}</span>
+    </div>
+    <div class="dash-bar-row">
+      <span class="d-name">🇭🇰 港股</span>
+      <div class="dash-bar-wrap"><div class="dash-bar-fill" style="width:${hkPct}%;background:#de2910"></div></div>
+      <span class="dash-pct">${hkPct.toFixed(1)}%</span>
+      <span class="dash-amount">${fmtRMB(hkValueRMB)}</span>
+    </div>`;
+
+  // 10) Overview stats
+  const usCount = usHoldings.filter(h => h.category !== 'cash').length;
+  const cnCount = cnHoldings.filter(h => h.category !== 'cash').length;
+  const hkCount = hkHoldings.filter(h => h.category !== 'cash').length;
+  document.getElementById('dashOverview').innerHTML = `
+    <table class="dash-table">
+      <tr><td>美股持仓</td><td>${usHoldings.length} 条</td><td>USD ${(usValue).toLocaleString('en-US',{maximumFractionDigits:0})}</td></tr>
+      <tr><td>A股持仓</td><td>${cnHoldings.length} 条</td><td>${fmtRMB(cnValue)}</td></tr>
+      <tr><td>港股持仓</td><td>${hkHoldings.length} 条</td><td>HKD ${(hkValue).toLocaleString('en-US',{maximumFractionDigits:0})}</td></tr>
+      <tr><td>合计标的</td><td>${usCount + cnCount + hkCount} 只</td><td></td></tr>
+      <tr><td>盈亏状态</td><td colspan="2" class="${totalPnL >= 0 ? 'up' : 'down'}">${totalPnL >= 0 ? '🟢 盈利中' : '🔴 亏损中'} · 浮动${totalPnL >= 0 ? '+' : ''}${pnlPct.toFixed(2)}%</td></tr>
+      <tr><td>数据时间</td><td colspan="2">${new Date().toLocaleString('zh-CN')}</td></tr>
+    </table>`;
+
+  // Save updated prices back to localStorage
+  localStorage.setItem('ai-portfolio-us', JSON.stringify(usHoldings));
+  localStorage.setItem('ai-portfolio-cn', JSON.stringify(cnHoldings));
+  localStorage.setItem('ai-portfolio-hk', JSON.stringify(hkHoldings));
+
+  st.textContent = '✅ 已更新 · ' + new Date().toLocaleTimeString('zh-CN');
+  document.getElementById('dFxTime').textContent = 'USD/CNY · ' + fxSource + ' | HKD/CNY · ' + hkdFxSource;
+
+  // Store summary for AI analysis
+  _lastPortfolioSummary = {
+    totalValueRMB, totalCostRMB, totalPnL, pnlPct,
+    cashPct: cashTotal / totalValueRMB * 100 || 0,
+    usPct, cnPct, hkPct,
+    sectorAllocation: catsSorted.map(c => ({
+      icon: c.icon || '', name: c.name,
+      pct: totalValueRMB > 0 ? (c.value / totalValueRMB * 100) : 0,
+      value: c.value
+    })),
+    topHoldings: allHoldings.slice(0, 10).map(h => ({
+      name: h.name, ticker: h.ticker, market: h.market, valueRMB: h.valueRMB,
+      pct: totalValueRMB > 0 ? h.valueRMB / totalValueRMB * 100 : 0
+    }))
+  };
+  _lastHkHoldings = hkHoldings;
+  _lastHkdCnyRate = hkdCnyRate;
+}
+
+// ── Pie Chart ──
+function drawPieChart(catsSorted, totalValueRMB) {
+  const canvas = document.getElementById('pieCanvas');
+  const empty = document.getElementById('pieEmpty');
+  const legend = document.getElementById('pieLegend');
+
+  if (!catsSorted || catsSorted.length === 0 || totalValueRMB <= 0) {
+    canvas.style.display = 'none';
+    empty.style.display = 'block';
+    legend.innerHTML = '';
+    return;
+  }
+
+  empty.style.display = 'none';
+  canvas.style.display = 'block';
+
+  const dpr = window.devicePixelRatio || 1;
+  const size = 260;
+  canvas.width = size * dpr;
+  canvas.height = size * dpr;
+  canvas.style.width = size + 'px';
+  canvas.style.height = size + 'px';
+
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, size, size);
+
+  const cx = size / 2, cy = size / 2;
+  const outerR = 100, innerR = 55; // donut
+  let angle = -Math.PI / 2; // start from top
+
+  const filtered = catsSorted.filter(function(c) { return c.value > 0; });
+  if (filtered.length === 0) { canvas.style.display = 'none'; empty.style.display = 'block'; return; }
+
+  // Draw donut segments
+  filtered.forEach(function(c) {
+    const sliceAngle = (c.value / totalValueRMB) * Math.PI * 2;
+    if (sliceAngle < 0.005) { angle += sliceAngle; return; } // skip tiny slices
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, outerR, angle, angle + sliceAngle);
+    ctx.arc(cx, cy, innerR, angle + sliceAngle, angle, true);
+    ctx.closePath();
+    ctx.fillStyle = c.color;
+    ctx.fill();
+
+    // White gap between slices
+    ctx.strokeStyle = 'rgba(15,12,41,0.6)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Percentage label on larger slices (> 5%)
+    const midAngle = angle + sliceAngle / 2;
+    const pct = (c.value / totalValueRMB * 100);
+    if (pct > 5) {
+      const labelR = (outerR + innerR) / 2;
+      const lx = cx + Math.cos(midAngle) * labelR;
+      const ly = cy + Math.sin(midAngle) * labelR;
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 11px Inter,Noto Sans SC,sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(pct.toFixed(1) + '%', lx, ly);
+    }
+
+    angle += sliceAngle;
+  });
+
+  // Center circle (donut hole)
+  ctx.beginPath();
+  ctx.arc(cx, cy, innerR - 1, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(15,12,41,0.5)';
+  ctx.fill();
+  // Center text
+  ctx.fillStyle = '#fff';
+  ctx.font = 'bold 16px Inter,Noto Sans SC,sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(fmtRMB(totalValueRMB), cx, cy - 6);
+  ctx.font = '10px Inter,Noto Sans SC,sans-serif';
+  ctx.fillStyle = 'rgba(255,255,255,0.5)';
+  ctx.fillText('总市值', cx, cy + 12);
+
+  // Legend
+  legend.innerHTML = filtered.map(function(c) {
+    var pct = (c.value / totalValueRMB * 100);
+    return '<div class="pie-legend-item">' +
+      '<span class="pie-dot" style="background:' + c.color + ';"></span>' +
+      '<span class="pie-name">' + (c.icon||'') + ' ' + c.name + '</span>' +
+      '<span class="pie-pct">' + pct.toFixed(1) + '%</span>' +
+    '</div>';
+  }).join('');
+}
+
+// ── Daily Value History ──
+var VALUE_HISTORY_KEY = 'ai-portfolio-value-history';
+
+async function backfillValueHistory() {
+  // Only backfill if we have < 2 data points
+  var existing = [];
+  try { existing = JSON.parse(localStorage.getItem(VALUE_HISTORY_KEY) || '[]'); } catch(e) {}
+  if (existing.length >= 2) return existing;
+
+  console.log('📈 Backfilling portfolio value history...');
+  try {
+    var resp = await fetch(API + '/api/portfolio-history-backfill', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ days: 15 })
+    });
+    if (!resp.ok) { console.log('Backfill API failed: ' + resp.status); return existing; }
+    var data = await resp.json();
+    var snapshots = data.snapshots || [];
+    if (snapshots.length < 2) { console.log('Backfill returned insufficient data'); return existing; }
+    // Merge: keep all backfill dates, then any newer dates from existing
+    var merged = {};
+    snapshots.forEach(function(s) { merged[s.date] = s.value; });
+    existing.forEach(function(s) { merged[s.date] = s.value; }); // existing wins for same date
+    var result = Object.keys(merged).sort().map(function(d) {
+      return { date: d, value: Math.round(merged[d] * 100) / 100 };
+    });
+    localStorage.setItem(VALUE_HISTORY_KEY, JSON.stringify(result));
+    console.log('📈 Backfill complete: ' + result.length + ' days (' + result[0].date + ' → ' + result[result.length-1].date + ')');
+    return result;
+  } catch(e) {
+    console.log('Backfill error: ' + (e.message || 'network'));
+    return existing;
+  }
+}
+
+function saveDailySnapshot(totalValueRMB) {
+  if (!totalValueRMB || totalValueRMB <= 0) return;
+  var today = new Date().toISOString().substring(0, 10); // YYYY-MM-DD
+  var history = [];
+  try {
+    history = JSON.parse(localStorage.getItem(VALUE_HISTORY_KEY) || '[]');
+  } catch(e) { history = []; }
+  // Remove today's existing entry if any (latest wins)
+  history = history.filter(function(e) { return e.date !== today; });
+  history.push({ date: today, value: Math.round(totalValueRMB * 100) / 100 });
+  // Keep last 5 years (~1825 calendar days)
+  if (history.length > 1825) history = history.slice(history.length - 1825);
+  // Sort by date
+  history.sort(function(a, b) { return a.date < b.date ? -1 : 1; });
+  localStorage.setItem(VALUE_HISTORY_KEY, JSON.stringify(history));
+  return history;
+}
+
+var valHistoryPeriod = 365; // default: show last 1 year
+var valHistoryBackfilled = false; // only backfill once per page load
+
+function switchValPeriod(days, btn) {
+  valHistoryPeriod = days;
+  document.querySelectorAll('#valHistoryToolbar .chart-tb-btn').forEach(function(b) { b.classList.remove('active'); });
+  if (btn) btn.classList.add('active');
+  drawValueHistoryChart();
+}
+
+async function drawValueHistoryChart() {
+  var canvas = document.getElementById('valHistoryCanvas');
+  var empty = document.getElementById('valHistoryEmpty');
+  var wrap = document.getElementById('valHistoryWrap');
+  var rangeLabel = document.getElementById('valHistoryRange');
+  var tooltip = document.getElementById('valHistoryTooltip');
+
+  var history = [];
+  try {
+    history = JSON.parse(localStorage.getItem(VALUE_HISTORY_KEY) || '[]');
+  } catch(e) { history = []; }
+
+  // ── Self-healing: auto-backfill if data is too sparse ──
+  if (history.length < 2 && !valHistoryBackfilled) {
+    valHistoryBackfilled = true; // only try once
+    console.log('📈 Chart data sparse (' + history.length + ' pts), triggering backfill...');
+    try {
+      var resp = await fetch(API + '/api/portfolio-history-backfill', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ days: 15 })
+      });
+      if (resp.ok) {
+        var data = await resp.json();
+        var snapshots = data.snapshots || [];
+        if (snapshots.length >= 2) {
+          // Merge backfill + existing (existing wins for same date)
+          var merged = {};
+          snapshots.forEach(function(s) { merged[s.date] = s.value; });
+          history.forEach(function(s) { merged[s.date] = s.value; });
+          history = Object.keys(merged).sort().map(function(d) {
+            return { date: d, value: Math.round(merged[d] * 100) / 100 };
+          });
+          localStorage.setItem(VALUE_HISTORY_KEY, JSON.stringify(history));
+          console.log('📈 Backfill merged: ' + history.length + ' data points ready');
+        }
+      } else {
+        console.log('📈 Backfill API returned ' + resp.status);
+      }
+    } catch(e) {
+      console.log('📈 Backfill fetch error: ' + (e.message || 'network'));
+    }
+  }
+
+  // Filter by selected period (0 = all)
+  var displayHistory = history;
+  if (valHistoryPeriod > 0 && history.length > 1) {
+    var cutoff = new Date();
+    cutoff.setDate(cutoff.getDate() - valHistoryPeriod);
+    var cutoffStr = cutoff.toISOString().substring(0, 10);
+    displayHistory = history.filter(function(e) { return e.date >= cutoffStr; });
+  }
+
+  if (displayHistory.length < 2) {
+    canvas.style.display = 'none';
+    empty.style.display = 'block';
+    empty.innerHTML = history.length === 0 ?
+      '📈 首次刷新后将开始记录每日市值<br><small>请点击 🔄 一键更新 以记录首个数据点</small>' :
+      '📈 已记录 ' + history.length + ' 天数据<br><small>再等一天即可展示折线图 · ' + (history.length > 0 ? '最新: ' + history[history.length-1].date : '') + '</small>';
+    rangeLabel.textContent = history.length === 1 ? '1天' : (history.length + '天');
+    return;
+  }
+
+  // Swap history for the filtered display set
+  history = displayHistory;
+
+  empty.style.display = 'none';
+  canvas.style.display = 'block';
+  rangeLabel.textContent = history[0].date + ' → ' + history[history.length - 1].date + ' · ' + history.length + '天';
+
+  var dpr = window.devicePixelRatio || 1;
+  var W = wrap.clientWidth;
+  var H = 280;
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  canvas.style.width = W + 'px';
+  canvas.style.height = H + 'px';
+  var ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+
+  var values = history.map(function(e) { return e.value; });
+  var minV = Math.min.apply(null, values);
+  var maxV = Math.max.apply(null, values);
+  var vRange = (maxV - minV) || 1;
+  var vMin = minV - vRange * 0.08;
+  var vMax = maxV + vRange * 0.08;
+  var vSpan = vMax - vMin;
+
+  var margin = { top: 20, right: 20, bottom: 40, left: 62 };
+  var chartW = W - margin.left - margin.right;
+  var chartH = H - margin.top - margin.bottom;
+  var n = history.length;
+
+  // Gradient fill under line
+  var startVal = history[0].value;
+  var endVal = history[n-1].value;
+  var isUp = endVal >= startVal;
+  var grad = ctx.createLinearGradient(0, margin.top, 0, margin.top + chartH);
+  if (isUp) {
+    grad.addColorStop(0, 'rgba(34,197,94,0.18)');
+    grad.addColorStop(1, 'rgba(34,197,94,0.0)');
+  } else {
+    grad.addColorStop(0, 'rgba(239,68,68,0.18)');
+    grad.addColorStop(1, 'rgba(239,68,68,0.0)');
+  }
+
+  // Grid lines
+  ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+  ctx.lineWidth = 0.5;
+  for (var i = 0; i <= 4; i++) {
+    var gy = margin.top + chartH * i / 4;
+    ctx.beginPath(); ctx.moveTo(margin.left, gy); ctx.lineTo(W - margin.right, gy); ctx.stroke();
+  }
+
+  // Y-axis labels
+  ctx.fillStyle = '#888';
+  ctx.font = '10px Inter,Noto Sans SC,sans-serif';
+  ctx.textAlign = 'right';
+  for (var i = 0; i <= 4; i++) {
+    var val = vMax - vSpan * i / 4;
+    var gy = margin.top + chartH * i / 4;
+    ctx.fillText(fmtRMB(val), margin.left - 6, gy + 3);
+  }
+
+  // X-axis labels (every ~15 days)
+  ctx.textAlign = 'center';
+  var xStep = Math.max(1, Math.floor(n / 7));
+  for (var i = 0; i < n; i += xStep) {
+    var gx = margin.left + chartW * i / (n - 1);
+    var day = history[i].date || '';
+    var label = day.length > 5 ? day.substring(5) : day;
+    ctx.fillText(label, gx, H - margin.bottom + 16);
+  }
+
+  // Build path points
+  var points = [];
+  history.forEach(function(e, i) {
+    var x = margin.left + chartW * i / Math.max(1, n - 1);
+    var y = margin.top + chartH * (1 - (e.value - vMin) / vSpan);
+    points.push({ x: x, y: y, date: e.date, value: e.value });
+  });
+
+  // Fill area
+  ctx.beginPath();
+  ctx.moveTo(points[0].x, margin.top + chartH);
+  points.forEach(function(p) { ctx.lineTo(p.x, p.y); });
+  ctx.lineTo(points[n-1].x, margin.top + chartH);
+  ctx.closePath();
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  // Draw line
+  var lineColor = isUp ? '#4ade80' : '#f87171';
+  ctx.strokeStyle = lineColor;
+  ctx.lineWidth = 2;
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  points.forEach(function(p, i) { if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
+  ctx.stroke();
+
+  // Draw dots
+  points.forEach(function(p) {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+    ctx.fillStyle = lineColor;
+    ctx.fill();
+  });
+
+  // Hover
+  canvas.onmousemove = function(e) {
+    var rect = canvas.getBoundingClientRect();
+    var mx = e.clientX - rect.left;
+    var my = e.clientY - rect.top;
+    // Find closest point
+    var closest = null, minDist = Infinity;
+    points.forEach(function(p) {
+      var d = Math.abs(p.x - mx);
+      if (d < minDist && d < 30) { minDist = d; closest = p; }
+    });
+    if (!closest) { tooltip.style.display = 'none'; return; }
+    tooltip.innerHTML = '<strong>' + closest.date + '</strong><br>市值: ' + fmtRMB(closest.value);
+    var tx = closest.x + 12, ty = closest.y - 40;
+    if (tx + 180 > W) tx = closest.x - 170;
+    if (ty < 5) ty = 5;
+    tooltip.style.left = tx + 'px';
+    tooltip.style.top = ty + 'px';
+    tooltip.style.display = 'block';
+
+    // Highlight dot
+    drawValueHistoryChart();
+    ctx.beginPath();
+    ctx.arc(closest.x, closest.y, 5, 0, Math.PI * 2);
+    ctx.fillStyle = '#fff';
+    ctx.fill();
+    ctx.strokeStyle = lineColor;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  };
+  canvas.onmouseleave = function() { tooltip.style.display = 'none'; };
+}
+
+// ── Cost Management Helpers ──
+function editTotalCapital() {
+  const row = document.getElementById('costEditRow');
+  const input = document.getElementById('costInput');
+  const current = localStorage.getItem('ai-portfolio-total-capital');
+  input.value = current ? parseFloat(current).toFixed(2) : '';
+  row.style.display = 'flex';
+  setTimeout(function(){ input.focus(); }, 100);
+}
+function saveTotalCapital() {
+  const input = document.getElementById('costInput');
+  const val = parseFloat(input.value);
+  if (!val || val <= 0) { alert('请输入有效的总投入金额（> 0）'); return; }
+  localStorage.setItem('ai-portfolio-total-capital', val.toFixed(2));
+  localStorage.setItem('ai-portfolio-total-capital-ts', Date.now().toString());
+  document.getElementById('costEditRow').style.display = 'none';
+  refreshDashboard();
+}
+function resetTotalCapital() {
+  if (!confirm('确认将总投入重置为当前持仓总成本？')) return;
+  localStorage.removeItem('ai-portfolio-total-capital');
+  localStorage.removeItem('ai-portfolio-total-capital-ts');
+  localStorage.removeItem('ai-portfolio-total-capital-initialized');
+  document.getElementById('costEditRow').style.display = 'none';
+  refreshDashboard();
+}
+
+function simpleMarkdown(text) {
+  if (!text) return '';
+  let html = esc(text);
+
+  // Code blocks (```...```)
+  html = html.replace(/```(\w*)\n([\s\S]*?)```/g, '<pre style="background:rgba(0,0,0,0.3);padding:12px;border-radius:8px;overflow-x:auto;font-size:0.78rem;line-height:1.5;"><code>$2</code></pre>');
+
+  // Inline code
+  html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+
+  // Bold
+  html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+
+  // Italic
+  html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+
+  // Headers
+  html = html.replace(/^#### (.+)$/gm, '<h4>$1</h4>');
+  html = html.replace(/^### (.+)$/gm, '<h3>$1</h3>');
+  html = html.replace(/^## (.+)$/gm, '<h2>$1</h2>');
+  html = html.replace(/^# (.+)$/gm, '<h2>$1</h2>');
+
+  // Blockquotes
+  html = html.replace(/^&gt; (.+)$/gm, '<blockquote>$1</blockquote>');
+
+  // Horizontal rules
+  html = html.replace(/^---$/gm, '<hr style="border-color:rgba(255,255,255,0.1);margin:20px 0;">');
+
+  // Unordered lists
+  html = html.replace(/^[*-] (.+)$/gm, '<li>$1</li>');
+  html = html.replace(/(<li>[\s\S]*?<\/li>)/g, function(m) {
+    // Wrap consecutive <li> in <ul>
+    return '<ul>' + m + '</ul>';
+  });
+  // Clean up nested ULs
+  html = html.replace(/<\/ul>\s*<ul>/g, '');
+
+  // Ordered lists
+  html = html.replace(/^\d+\. (.+)$/gm, '<li>$1</li>');
+
+  // Table rows
+  html = html.replace(/^\|(.+)\|$/gm, function(m, content) {
+    const cells = content.split('|').map(c => c.trim());
+    const isHeader = cells.every(c => /^[-:]+$/.test(c));
+    if (isHeader) return ''; // skip separator rows
+    const isAllBold = cells.length > 0 && cells.slice(0, 1).every(c => c.startsWith('**'));
+    const tag = 'td'; // default to td — headers handled by first-row detection
+    const rowCells = cells.map(c => {
+      // Remove bold markers that simpleMarkdown already processed
+      return `<${tag} style="padding:6px 10px;border-bottom:1px solid rgba(255,255,255,0.06);">${c}</${tag}>`;
+    }).join('');
+    return `<tr>${rowCells}</tr>`;
+  });
+  // Wrap consecutive <tr> in <table>
+  html = html.replace(/(<tr>[\s\S]*?<\/tr>)+/g, '<table>$&</table>');
+
+  // Paragraphs — wrap text blocks in <p>
+  const lines = html.split('\n');
+  const result = [];
+  let inList = false, inTable = false, inPre = false;
+  for (let line of lines) {
+    const trimmed = line.trim();
+    if (trimmed.startsWith('<pre') || trimmed.startsWith('<code')) { inPre = true; result.push(line); continue; }
+    if (trimmed.startsWith('</pre>') || trimmed.startsWith('</code>')) { inPre = false; result.push(line); continue; }
+    if (inPre) { result.push(line); continue; }
+    if (trimmed.startsWith('<h') || trimmed.startsWith('<table') || trimmed.startsWith('<tr') ||
+        trimmed.startsWith('<td') || trimmed.startsWith('<th') || trimmed.startsWith('<ul') ||
+        trimmed.startsWith('<li') || trimmed.startsWith('<ol') || trimmed.startsWith('<blockquote') ||
+        trimmed.startsWith('<hr') || trimmed.startsWith('</')) {
+      result.push(line);
+      continue;
+    }
+    if (trimmed === '') { result.push('<br>'); continue; }
+    result.push('<p>' + trimmed + '</p>');
+  }
+  return result.join('\n');
+}
+
+function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+// ── Live Price Update for Catalog Tables ──
+async function refreshCatalogPrices() {
+  var tickerMap = {};
+  document.querySelectorAll('tr[data-ticker]').forEach(function(tr) {
+    var t = tr.getAttribute('data-ticker');
+    var m = tr.getAttribute('data-market');
+    if (t && m) tickerMap[t + '|' + m] = { ticker: t, market: m };
+  });
+  var entries = Object.values(tickerMap);
+  if (entries.length === 0) return;
+
+  var usList = [], cnList = [];
+  entries.forEach(function(e) { if (e.market === 'us') usList.push(e.ticker); else cnList.push(e.ticker); });
+  var quotes = {};
+
+  if (usList.length > 0) {
+    try {
+      var resp = await fetch(API + '/api/quotes/batch', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tickers: [...new Set(usList)], market: 'us' })
+      });
+      if (resp.ok) { var data = await resp.json(); data.forEach(function(q) { if (q.price) quotes[q.ticker.toUpperCase() + '|us'] = q.price; }); }
+    } catch(e) { /* silent */ }
+  }
+
+  if (cnList.length > 0) {
+    try {
+      var resp = await fetch(API + '/api/quotes/batch', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tickers: [...new Set(cnList)], market: 'cn' })
+      });
+      if (resp.ok) { var data = await resp.json(); data.forEach(function(q) { if (q.price) quotes[q.ticker + '|cn'] = q.price; }); }
+    } catch(e) { /* silent */ }
+  }
+
+  var updated = 0, total = 0;
+  document.querySelectorAll('tr[data-ticker]').forEach(function(tr) {
+    var ticker = tr.getAttribute('data-ticker');
+    var market = tr.getAttribute('data-market');
+    var key = (market === 'us' ? ticker.toUpperCase() : ticker) + '|' + market;
+    var price = quotes[key];
+    total++;
+    var priceCell = tr.querySelector('td.price');
+    if (!priceCell || !price) return;
+    var oldText = priceCell.textContent.trim();
+    if (oldText === '—' || oldText === '') { /* was empty */ }
+    if (market === 'us') {
+      priceCell.textContent = '$' + price.toFixed(2);
+      priceCell.classList.remove('up', 'down');
+    } else {
+      if (price >= 1000) {
+        priceCell.textContent = '¥' + price.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      } else {
+        priceCell.textContent = '¥' + price.toFixed(2);
+      }
+      priceCell.classList.remove('up', 'down');
+    }
+    updated++;
+  });
+  console.log('📊 Catalog prices: ' + updated + '/' + total + ' stocks updated from live quotes');
+}
+
+// ── Init sequence ──
+(function initCatalog() {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() {
+      attachRowAttrs();
+      setTimeout(function() { refreshCatalogPrices(); }, 800);
+    });
+  } else {
+    attachRowAttrs();
+    setTimeout(function() { refreshCatalogPrices(); }, 400);
+  }
+})();
+
+// Auto-load on page ready
+document.addEventListener('DOMContentLoaded', function() {
+  setTimeout(refreshDashboard, 500);
+});
+</script>
+</html>

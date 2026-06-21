@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🇺🇸 美股 AI 持仓管理 | AI Portfolio Tracker</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Inter','Noto Sans SC',-apple-system,BlinkMacSystemFont,sans-serif; background:#f5f6fa; color:#1a1a2e; line-height:1.7; max-width:1300px; margin:0 auto; padding:20px; }
+  .nav-bar { display:flex; gap:12px; margin-bottom:20px; align-items:center; flex-wrap:wrap; }
+  .nav-btn { display:inline-flex; align-items:center; gap:6px; padding:8px 18px; border-radius:8px; font-size:0.84rem; text-decoration:none; font-weight:500; transition:all 0.15s; border:1px solid #ddd; }
+  .nav-btn.back { background:white; color:#555; } .nav-btn.back:hover { background:#f0f1f5; }
+  .nav-btn.active { background:linear-gradient(135deg,#0f0c29,#302b63); color:white; border-color:transparent; }
+  .nav-btn.cn { background:white; color:#e74c3c; border-color:#e74c3c; } .nav-btn.cn:hover { background:#fef2f2; }
+  .api-status { font-size:0.72rem; padding:4px 12px; border-radius:12px; margin-left:auto; }
+  .api-status.on { background:#dcfce7; color:#15803d; } .api-status.off { background:#fef2f2; color:#dc2626; }
+
+  .summary-row { display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; margin-bottom:20px; }
+  .sum-card { background:white; border-radius:12px; padding:18px 20px; box-shadow:0 2px 8px rgba(0,0,0,0.04); }
+  .sum-card .sum-label { font-size:0.72rem; color:#999; text-transform:uppercase; letter-spacing:0.5px; }
+  .sum-card .sum-value { font-size:1.6rem; font-weight:700; margin-top:4px; }
+  .sum-card .sum-sub { font-size:0.74rem; color:#888; margin-top:2px; }
+  .sum-card.gain { border-left:4px solid #22c55e; } .sum-card.loss { border-left:4px solid #e74c3c; } .sum-card.neutral { border-left:4px solid #6366f1; }
+
+  .section { background:white; border-radius:14px; padding:24px 28px; margin-bottom:20px; box-shadow:0 2px 12px rgba(0,0,0,0.04); }
+  .section h2 { font-size:1.2rem; font-weight:700; margin-bottom:16px; display:flex; align-items:center; gap:8px; }
+  .alloc-table { width:100%; font-size:0.82rem; }
+  .alloc-table th { text-align:left; padding:6px 10px; font-size:0.72rem; color:#888; font-weight:500; border-bottom:1px solid #eee; }
+  .alloc-table td { padding:8px 10px; border-bottom:1px solid #f5f5f5; }
+  .bar-wrap { height:22px; background:#f0f1f5; border-radius:11px; overflow:hidden; min-width:150px; }
+  .bar-fill { height:100%; border-radius:11px; transition:width 0.4s; }
+  .cat-dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; }
+
+  .holdings-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px; }
+  .btn { display:inline-flex; align-items:center; gap:4px; padding:7px 16px; border-radius:8px; font-size:0.8rem; font-weight:500; cursor:pointer; border:none; transition:all 0.15s; font-family:inherit; }
+  .btn-primary { background:#6366f1; color:white; } .btn-primary:hover { background:#4f46e5; }
+  .btn-sm { padding:4px 10px; font-size:0.72rem; border-radius:6px; }
+  .btn-edit { background:#eef2ff; color:#4338ca; border:1px solid #c7d2fe; } .btn-edit:hover { background:#e0e7ff; }
+  .btn-del { background:#fef2f2; color:#dc2626; border:1px solid #fecaca; } .btn-del:hover { background:#fee2e2; }
+  .btn-export { background:#ecfdf5; color:#059669; border:1px solid #a7f3d0; }
+  .btn-refresh { background:#eff6ff; color:#2563eb; border:1px solid #bfdbfe; }
+  .btn-reset { background:#fffbeb; color:#d97706; border:1px solid #fde68a; }
+
+  table { width:100%; border-collapse:collapse; font-size:0.8rem; }
+  th { background:#f8f9fd; padding:8px 10px; text-align:left; font-weight:600; font-size:0.74rem; color:#555; border-bottom:2px solid #e0e0e0; white-space:nowrap; }
+  td { padding:7px 10px; border-bottom:1px solid #eee; vertical-align:middle; }
+  tr:hover td { background:#fafbfd; }
+  .code { font-family:'SF Mono','Consolas',monospace; color:#6366f1; font-size:0.74rem; }
+  .up { color:#22c55e; font-weight:600; } .down { color:#e74c3c; font-weight:600; }
+  .empty-state { text-align:center; padding:40px; color:#aaa; } .empty-state .icon { font-size:3rem; margin-bottom:10px; }
+
+  /* SEARCH DROPDOWN */
+  .search-wrap { position:relative; }
+  .search-wrap input { width:100%; padding:8px 12px; border:1px solid #ddd; border-radius:8px; font-size:0.85rem; font-family:inherit; }
+  .search-wrap input:focus { outline:none; border-color:#6366f1; box-shadow:0 0 0 3px rgba(99,102,241,0.1); }
+  .search-dropdown { position:absolute; top:100%; left:0; right:0; background:white; border:1px solid #ddd; border-radius:0 0 8px 8px; max-height:240px; overflow-y:auto; z-index:2000; box-shadow:0 8px 24px rgba(0,0,0,0.12); display:none; }
+  .search-dropdown.show { display:block; }
+  .search-dropdown .s-item { padding:8px 12px; cursor:pointer; font-size:0.82rem; border-bottom:1px solid #f5f5f5; display:flex; justify-content:space-between; align-items:center; }
+  .search-dropdown .s-item:hover, .search-dropdown .s-item.active { background:#eef2ff; }
+  .search-dropdown .s-item .s-ticker { font-weight:700; color:#4338ca; font-family:'SF Mono','Consolas',monospace; min-width:70px; }
+  .search-dropdown .s-item .s-name { color:#555; flex:1; margin:0 8px; }
+  .search-dropdown .s-item .s-sector { font-size:0.68rem; color:#999; }
+  .search-dropdown .s-empty { padding:12px; text-align:center; color:#999; font-size:0.8rem; }
+  .search-spinner { position:absolute; right:10px; top:50%; transform:translateY(-50%); width:16px; height:16px; border:2px solid #e0e0e0; border-top-color:#6366f1; border-radius:50%; animation: spin 0.6s linear infinite; display:none; }
+  @keyframes spin { to { transform:translateY(-50%) rotate(360deg); } }
+
+  .price-fetched { animation: flash 0.6s; }
+  @keyframes flash { 0%,100% { background:transparent; } 50% { background:#dcfce7; } }
+
+  /* MODAL */
+  .modal-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.4); display:flex; align-items:center; justify-content:center; z-index:1000; }
+  .modal { background:white; border-radius:14px; padding:28px 32px; width:540px; max-width:95vw; max-height:90vh; overflow-y:auto; box-shadow:0 20px 60px rgba(0,0,0,0.2); }
+  .modal h3 { font-size:1.1rem; margin-bottom:18px; }
+  .form-group { margin-bottom:14px; }
+  .form-group label { display:block; font-size:0.78rem; font-weight:600; color:#555; margin-bottom:4px; }
+  .form-group input, .form-group select { width:100%; padding:8px 12px; border:1px solid #ddd; border-radius:8px; font-size:0.85rem; font-family:inherit; }
+  .form-group input:focus, .form-group select:focus { outline:none; border-color:#6366f1; box-shadow:0 0 0 3px rgba(99,102,241,0.1); }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .modal-actions { display:flex; gap:8px; justify-content:flex-end; margin-top:20px; }
+  .btn-cancel { background:#f0f1f5; color:#555; } .btn-cancel:hover { background:#e0e1e5; }
+  .btn-save { background:#6366f1; color:white; } .btn-save:hover { background:#4f46e5; }
+
+  .hidden { display:none !important; }
+  @media (max-width:768px) { .summary-row { grid-template-columns: repeat(2, 1fr); } .form-row { grid-template-columns:1fr; } body { padding:10px; } .section { padding:16px 12px; } }
+</style>
+</head>
+<body>
+
+<div class="nav-bar">
+  <a href="AI-catalog.html" class="nav-btn back">← 返回全景图</a>
+  <a href="AI-portfolio-us.html" class="nav-btn active">🇺🇸 美股持仓</a>
+  <a href="AI-portfolio-cn.html" class="nav-btn cn">🇨🇳 A股持仓</a>
+  <a href="AI-portfolio-hk.html" class="nav-btn" style="background:white;color:#de2910;border-color:#de2910;">🇭🇰 港股持仓</a>
+  <span class="api-status" id="apiStatus">🔗 检测中...</span>
+</div>
+
+<div class="summary-row">
+  <div class="sum-card neutral"><div class="sum-label">💰 持仓总市值</div><div class="sum-value" id="totalValue">$0.00</div><div class="sum-sub">Total Market Value</div></div>
+  <div class="sum-card neutral"><div class="sum-label">📊 持仓总成本</div><div class="sum-value" id="totalCost">$0.00</div><div class="sum-sub">Total Cost Basis</div></div>
+  <div class="sum-card gain" id="pnlCard"><div class="sum-label">📈 未实现盈亏</div><div class="sum-value" id="totalPnL">$0.00</div><div class="sum-sub" id="totalPnLPct">0.00%</div></div>
+  <div class="sum-card neutral"><div class="sum-label">📋 持仓数量</div><div class="sum-value" id="holdingCount">0</div><div class="sum-sub">Holdings</div></div>
+</div>
+
+<div class="section">
+  <h2>📊 板块配置比例</h2>
+  <div id="allocationChart"></div>
+</div>
+
+<div class="section">
+  <div class="holdings-header">
+    <h2 style="margin-bottom:0;">📋 持仓明细</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-refresh btn-sm" onclick="refreshAllPrices()">🔄 刷新行情</button>
+      <button class="btn btn-export btn-sm" onclick="exportCSV()">📥 导出CSV</button>
+      <button class="btn btn-reset btn-sm" onclick="resetAll()">🔄 重置</button>
+      <button class="btn btn-primary" onclick="openAddModal()">+ 添加持仓</button>
+    </div>
+  </div>
+  <div id="holdingsTable"></div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay hidden" id="modalOverlay">
+  <div class="modal">
+    <h3 id="modalTitle">+ 添加持仓</h3>
+    <input type="hidden" id="editId">
+    <div class="form-group">
+      <label>代码 🔍 *</label>
+      <div class="search-wrap" id="searchWrap">
+        <input type="text" id="holdingTicker" placeholder="输入代码搜索，例: NVDA" autocomplete="off">
+        <div class="search-spinner" id="searchSpinner"></div>
+        <div class="search-dropdown" id="searchDropdown"></div>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>标的名称</label>
+        <input type="text" id="holdingName" placeholder="自动填充">
+      </div>
+      <div class="form-group">
+        <label>当前价 (USD)</label>
+        <input type="number" id="holdingPrice" step="any" placeholder="自动填充">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>所属板块 *</label>
+      <select id="holdingCategory"></select>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>持仓数量（股）*</label><input type="number" id="holdingShares" step="any" placeholder="0"></div>
+      <div class="form-group"><label>平均成本价 (USD) *</label><input type="number" id="holdingCost" step="any" placeholder="0.00"></div>
+    </div>
+    <div class="form-group"><label>备注</label><input type="text" id="holdingNotes" placeholder="可选"></div>
+    <div class="modal-actions">
+      <button class="btn btn-cancel" onclick="closeModal()">取消</button>
+      <button class="btn btn-save" onclick="saveHolding()">💾 保存</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== CONFIG ====================
+const API_BASE = 'http://127.0.0.1:8765';
+const MARKET = 'us';
+const STORAGE_KEY = 'ai-portfolio-us';
+const CATEGORIES = [
+  { id:'compute',  name:'算',   full:'算 — 芯片/设备/服务器/PCB',  color:'#e74c3c', icon:'🧠' },
+  { id:'memory',   name:'存',   full:'存 — HBM/DRAM/NAND',       color:'#f39c12', icon:'💾' },
+  { id:'power',    name:'电',   full:'电 — 核电/电网/电气设备',   color:'#27ae60', icon:'⚡' },
+  { id:'cooling',  name:'散热', full:'散热 — 液冷/温控',          color:'#3498db', icon:'❄️' },
+  { id:'interconnect', name:'互联', full:'互联 — CPO/光纤/交换机/连接器', color:'#8b5cf6', icon:'🔗' },
+  { id:'cloud',    name:'云',   full:'云 — 云计算/AI云服务',      color:'#06b6d4', icon:'☁️' },
+  { id:'physical', name:'物理AI', full:'物理AI — 机器人/自动驾驶/具身智能', color:'#f97316', icon:'🤖' },
+  { id:'upstream', name:'上游', full:'上游 — 金属/矿产/锂电/储能', color:'#14b8a6', icon:'⛏️' },
+  { id:'etf',      name:'ETF',  full:'ETF — 指数基金',            color:'#eab308', icon:'📈' },
+  { id:'other',    name:'其他', full:'其他 — 其他持仓',            color:'#6b7280', icon:'📦' },
+  { id:'cash',     name:'现金', full:'现金 — 现金及等价物',       color:'#94a3b8', icon:'💵' },
+];
+
+// ==================== API ====================
+let apiOnline = false;
+async function checkApi() {
+  try {
+    const r = await fetch(API_BASE + '/api/health', { signal: AbortSignal.timeout(3000) });
+    apiOnline = r.ok;
+  } catch(e) { apiOnline = false; }
+  const st = document.getElementById('apiStatus');
+  st.textContent = apiOnline ? '🟢 API 在线' : '🔴 API 离线';
+  st.className = 'api-status ' + (apiOnline ? 'on' : 'off');
+}
+
+async function apiSearch(q) {
+  if (!apiOnline) return [];
+  try {
+    const r = await fetch(API_BASE + '/api/search?q=' + encodeURIComponent(q) + '&market=' + MARKET);
+    return r.ok ? await r.json() : [];
+  } catch(e) { return []; }
+}
+
+async function apiQuote(ticker) {
+  if (!apiOnline) return null;
+  try {
+    const r = await fetch(API_BASE + '/api/quote?ticker=' + encodeURIComponent(ticker) + '&market=' + MARKET);
+    return r.ok ? await r.json() : null;
+  } catch(e) { return null; }
+}
+
+async function apiBatchQuotes(tickers) {
+  if (!apiOnline || tickers.length === 0) return [];
+  try {
+    const r = await fetch(API_BASE + '/api/quotes/batch', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({tickers, market: MARKET})
+    });
+    return r.ok ? await r.json() : [];
+  } catch(e) { return []; }
+}
+
+async function apiLoad() {
+  if (!apiOnline) return null;
+  try {
+    const r = await fetch(API_BASE + '/api/holdings/' + MARKET);
+    return r.ok ? await r.json() : null;
+  } catch(e) { return null; }
+}
+
+async function apiSave(holdings) {
+  if (!apiOnline) return;
+  try {
+    const resp = await fetch(API_BASE + '/api/holdings/' + MARKET, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({holdings})
+    });
+    if (!resp.ok) console.warn('Save holdings failed: HTTP ' + resp.status);
+  } catch(e) { console.warn('Save holdings failed:', e); }
+}
+
+// ==================== DATA LAYER ====================
+function loadHoldings() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch(e) { return []; } }
+function saveHoldings(data) { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); apiSave(data); }
+
+async function initData() {
+  await checkApi();
+  // Only pull from server if localStorage is empty (first visit),
+  // otherwise keep local data as source of truth to avoid overwriting unsaved changes.
+  const local = loadHoldings();
+  if (local.length === 0 && apiOnline) {
+    const remote = await apiLoad();
+    if (remote && remote.length > 0) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(remote));
+    }
+  }
+  renderAll();
+}
+
+// ==================== SEARCH DROPDOWN ====================
+let searchTimer = null, searchIdx = -1, searchResults = [];
+
+function setupSearch() {
+  const inp = document.getElementById('holdingTicker');
+  inp.addEventListener('input', function() {
+    const q = this.value.trim();
+    if (q.length < 1) { hideDropdown(); return; }
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => doSearch(q), 300);
+  });
+  inp.addEventListener('keydown', function(e) {
+    const dd = document.getElementById('searchDropdown');
+    if (!dd.classList.contains('show')) return;
+    if (e.key === 'ArrowDown') { e.preventDefault(); searchIdx = Math.min(searchIdx + 1, searchResults.length - 1); updateActive(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); searchIdx = Math.max(searchIdx - 1, 0); updateActive(); }
+    else if (e.key === 'Enter') { e.preventDefault(); if (searchIdx >= 0 && searchResults[searchIdx]) selectResult(searchResults[searchIdx]); }
+    else if (e.key === 'Escape') { hideDropdown(); }
+  });
+  document.addEventListener('click', function(e) { if (!document.getElementById('searchWrap').contains(e.target)) hideDropdown(); });
+}
+
+async function doSearch(q) {
+  const dd = document.getElementById('searchDropdown');
+  const sp = document.getElementById('searchSpinner');
+  if (!apiOnline) { dd.innerHTML = '<div class="s-empty">API 离线，无法搜索</div>'; dd.classList.add('show'); return; }
+  sp.style.display = 'block';
+  searchResults = await apiSearch(q);
+  sp.style.display = 'none';
+  searchIdx = -1;
+  if (searchResults.length === 0) { dd.innerHTML = '<div class="s-empty">未找到匹配股票</div>'; dd.classList.add('show'); return; }
+  dd.innerHTML = searchResults.map((r,i) =>
+    `<div class="s-item" data-idx="${i}" onclick="selectResult(searchResults[${i}])">
+      <span class="s-ticker">${escHtml(r.ticker)}</span>
+      <span class="s-name">${escHtml(r.name)}</span>
+      <span class="s-sector">${r.sector||''}</span>
+    </div>`).join('');
+  dd.classList.add('show');
+}
+
+function updateActive() {
+  const items = document.querySelectorAll('#searchDropdown .s-item');
+  items.forEach((el,i) => el.classList.toggle('active', i === searchIdx));
+  if (searchIdx >= 0 && items[searchIdx]) items[searchIdx].scrollIntoView({block:'nearest'});
+}
+
+function hideDropdown() { document.getElementById('searchDropdown').classList.remove('show'); searchIdx = -1; }
+
+async function selectResult(r) {
+  document.getElementById('holdingTicker').value = r.ticker;
+  hideDropdown();
+  // Auto-fill name
+  document.getElementById('holdingName').value = r.name || '';
+  document.getElementById('holdingName').classList.add('price-fetched');
+  // Auto-fill price
+  const q = await apiQuote(r.ticker);
+  if (q && q.price) {
+    document.getElementById('holdingPrice').value = q.price;
+    document.getElementById('holdingPrice').classList.add('price-fetched');
+  }
+  // Auto-select sector if matched
+  if (r.sector) {
+    const sel = document.getElementById('holdingCategory');
+    for (let o of sel.options) { if (o.value === r.sector) { sel.value = r.sector; break; } }
+  }
+  setTimeout(() => { document.getElementById('holdingName').classList.remove('price-fetched'); document.getElementById('holdingPrice').classList.remove('price-fetched'); }, 1200);
+}
+
+// ==================== RENDER ====================
+function renderAll() {
+  const holdings = loadHoldings();
+  renderSummary(holdings);
+  renderAllocation(holdings);
+  renderTable(holdings);
+}
+
+function renderSummary(holdings) {
+  const totalCost = holdings.reduce((s,h) => s + h.shares * h.avgCost, 0);
+  const totalValue = holdings.reduce((s,h) => s + h.shares * h.currentPrice, 0);
+  const totalPnL = totalValue - totalCost;
+  const pnlPct = totalCost > 0 ? (totalPnL / totalCost * 100) : 0;
+  document.getElementById('totalValue').textContent = fmtUSD(totalValue);
+  document.getElementById('totalCost').textContent = fmtUSD(totalCost);
+  document.getElementById('totalPnL').textContent = (totalPnL >= 0 ? '+' : '') + fmtUSD(totalPnL);
+  document.getElementById('totalPnLPct').textContent = (pnlPct >= 0 ? '+' : '') + pnlPct.toFixed(2) + '%';
+  document.getElementById('holdingCount').textContent = holdings.length;
+  document.getElementById('pnlCard').className = 'sum-card ' + (totalPnL >= 0 ? 'gain' : 'loss');
+  document.getElementById('totalPnL').style.color = totalPnL >= 0 ? '#22c55e' : '#e74c3c';
+}
+
+function renderAllocation(holdings) {
+  const container = document.getElementById('allocationChart');
+  if (holdings.length === 0) { container.innerHTML = '<div class="empty-state"><div class="icon">📊</div><p>暂无持仓数据</p></div>'; return; }
+  const totalValue = holdings.reduce((s,h) => s + h.shares * h.currentPrice, 0);
+  if (totalValue === 0) { container.innerHTML = '<div class="empty-state"><p>持仓总市值为0，请更新当前价格</p></div>'; return; }
+  const catMap = {};
+  CATEGORIES.forEach(c => { catMap[c.id] = { name:c.name, full:c.full, color:c.color, icon:c.icon, value:0, count:0 }; });
+  holdings.forEach(h => { if (catMap[h.category]) { catMap[h.category].value += h.shares * h.currentPrice; catMap[h.category].count++; } });
+  const cats = Object.values(catMap).filter(c => c.value > 0).sort((a,b) => b.value - a.value);
+  let html = '<table class="alloc-table"><tr><th>板块</th><th>占比</th><th>市值</th><th>持仓数</th></tr>';
+  cats.forEach(c => {
+    const pct = (c.value / totalValue * 100);
+    html += `<tr><td><span class="cat-dot" style="background:${c.color}"></span><strong>${c.icon} ${c.name}</strong></td>
+      <td style="min-width:200px;"><div style="display:flex;align-items:center;gap:8px;"><span style="font-weight:600;white-space:nowrap;">${pct.toFixed(1)}%</span>
+      <div class="bar-wrap" style="flex:1;"><div class="bar-fill" style="width:${pct}%;background:${c.color}"></div></div></div></td>
+      <td style="font-weight:600;">${fmtUSD(c.value)}</td><td>${c.count} 只</td></tr>`;
+  });
+  html += '</table>'; container.innerHTML = html;
+}
+
+function renderTable(holdings) {
+  const container = document.getElementById('holdingsTable');
+  if (holdings.length === 0) { container.innerHTML = '<div class="empty-state"><div class="icon">📋</div><p>暂无持仓，点击上方按钮添加</p></div>'; return; }
+  const groups = {}; CATEGORIES.forEach(c => { groups[c.id] = []; });
+  const others = [];
+  holdings.forEach(h => { if (groups[h.category]) groups[h.category].push(h); else others.push(h); });
+  let html = '';
+  CATEGORIES.forEach(cat => {
+    const list = groups[cat.id]; if (list.length === 0) return;
+    const catValue = list.reduce((s,h) => s + h.shares * h.currentPrice, 0);
+    html += `<div style="margin-bottom:16px;"><h3 style="font-size:0.9rem;padding:8px 12px;background:#f8f9fd;border-radius:8px;margin-bottom:8px;display:flex;align-items:center;gap:8px;">
+      <span style="display:inline-block;width:12px;height:12px;border-radius:4px;background:${cat.color}"></span>${cat.icon} ${cat.name}
+      <span style="margin-left:auto;font-size:0.82rem;font-weight:600;">${fmtUSD(catValue)}</span><span style="font-size:0.72rem;color:#888;">${list.length}只</span></h3>
+      <table><tr><th>标的</th><th>代码</th><th>数量</th><th>均价</th><th>现价</th><th>市值</th><th>盈亏</th><th>盈亏%</th><th>备注</th><th>操作</th></tr>`;
+    list.forEach(h => {
+      const mktVal = h.shares * h.currentPrice, costVal = h.shares * h.avgCost, pnl = mktVal - costVal;
+      const pnlPct = costVal > 0 ? (pnl / costVal * 100) : 0, isUp = pnl >= 0;
+      html += `<tr><td><strong>${escHtml(h.name)}</strong></td><td class="code">${escHtml(h.ticker)}</td><td>${fmtNum(h.shares)}</td>
+        <td>${fmtUSD(h.avgCost)}</td><td>${fmtUSD(h.currentPrice)}</td><td style="font-weight:600;">${fmtUSD(mktVal)}</td>
+        <td class="${isUp?'up':'down'}">${isUp?'+':''}${fmtUSD(pnl)}</td><td class="${isUp?'up':'down'}">${isUp?'+':''}${pnlPct.toFixed(2)}%</td>
+        <td style="color:#999;font-size:0.72rem;">${escHtml(h.notes||'')}</td>
+        <td><button class="btn btn-edit btn-sm" onclick="openEditModal('${h.id}')">✏️</button>
+        <button class="btn btn-del btn-sm" onclick="deleteHolding('${h.id}')">🗑</button></td></tr>`;
+    });
+    html += '</table></div>';
+  });
+  if (others.length > 0) {
+    html += '<div style="margin-bottom:16px;"><h3 style="font-size:0.9rem;padding:8px 12px;background:#fefce8;border-radius:8px;">⚠️ 未分类</h3><table>';
+    others.forEach(h => { /* similar rendering */ });
+    html += '</table></div>';
+  }
+  container.innerHTML = html;
+}
+
+// ==================== CRUD ====================
+function openAddModal() {
+  document.getElementById('modalTitle').textContent = '+ 添加持仓';
+  document.getElementById('editId').value = '';
+  document.getElementById('holdingTicker').value = '';
+  document.getElementById('holdingName').value = '';
+  document.getElementById('holdingPrice').value = '';
+  document.getElementById('holdingShares').value = '';
+  document.getElementById('holdingCost').value = '';
+  document.getElementById('holdingNotes').value = '';
+  document.getElementById('holdingCategory').value = 'compute';
+  populateCategorySelect();
+  document.getElementById('modalOverlay').classList.remove('hidden');
+  setTimeout(() => document.getElementById('holdingTicker').focus(), 100);
+}
+
+function openEditModal(id) {
+  const h = loadHoldings().find(x => x.id === id); if (!h) return;
+  document.getElementById('modalTitle').textContent = '✏️ 编辑持仓';
+  document.getElementById('editId').value = h.id;
+  document.getElementById('holdingTicker').value = h.ticker;
+  document.getElementById('holdingName').value = h.name;
+  document.getElementById('holdingPrice').value = h.currentPrice;
+  document.getElementById('holdingShares').value = h.shares;
+  document.getElementById('holdingCost').value = h.avgCost;
+  document.getElementById('holdingNotes').value = h.notes || '';
+  populateCategorySelect();
+  document.getElementById('holdingCategory').value = h.category;
+  document.getElementById('modalOverlay').classList.remove('hidden');
+}
+
+function closeModal() { document.getElementById('modalOverlay').classList.add('hidden'); hideDropdown(); }
+function populateCategorySelect() {
+  const sel = document.getElementById('holdingCategory');
+  sel.innerHTML = CATEGORIES.map(c => `<option value="${c.id}">${c.icon} ${c.full}</option>`).join('');
+}
+
+function saveHolding() {
+  const id = document.getElementById('editId').value;
+  const ticker = document.getElementById('holdingTicker').value.trim().toUpperCase();
+  const name = document.getElementById('holdingName').value.trim();
+  const currentPrice = parseFloat(document.getElementById('holdingPrice').value);
+  const category = document.getElementById('holdingCategory').value;
+  const shares = parseFloat(document.getElementById('holdingShares').value);
+  const avgCost = parseFloat(document.getElementById('holdingCost').value);
+  const notes = document.getElementById('holdingNotes').value.trim();
+  if (!ticker || !name) { alert('请填写代码和名称（可搜索代码自动填充）'); return; }
+  if (isNaN(shares) || shares <= 0) { alert('请填写有效的持仓数量'); return; }
+  if (isNaN(avgCost) || avgCost < 0) { alert('请填写有效的成本价'); return; }
+  if (isNaN(currentPrice) || currentPrice < 0) { alert('请填写有效的当前价（可搜索代码自动填充）'); return; }
+
+  const holdings = loadHoldings();
+  if (id) { const idx = holdings.findIndex(h => h.id === id); if (idx >= 0) holdings[idx] = { ...holdings[idx], name, ticker, category, shares, avgCost, currentPrice, notes }; }
+  else { holdings.push({ id: generateId(), name, ticker, category, shares, avgCost, currentPrice, notes }); }
+  saveHoldings(holdings);
+  closeModal();
+  renderAll();
+}
+
+function deleteHolding(id) { if (!confirm('确定删除该持仓记录吗？')) return; saveHoldings(loadHoldings().filter(h => h.id !== id)); renderAll(); }
+function resetAll() { if (!confirm('确定清空所有美股持仓数据吗？')) return; localStorage.removeItem(STORAGE_KEY); renderAll(); }
+
+// ==================== REFRESH PRICES ====================
+async function refreshAllPrices() {
+  if (!apiOnline) { alert('API 离线，无法刷新行情。请先启动后端服务。'); return; }
+  const holdings = loadHoldings();
+  if (holdings.length === 0) { alert('暂无持仓需要刷新'); return; }
+  const tickers = [...new Set(holdings.map(h => h.ticker))];
+  const btn = document.querySelector('.btn-refresh');
+  btn.textContent = '⏳ 刷新中...'; btn.disabled = true;
+  const quotes = await apiBatchQuotes(tickers);
+  const qMap = {}; quotes.forEach(q => { if (q.price) qMap[q.ticker.toUpperCase()] = q.price; });
+  let updated = 0;
+  holdings.forEach(h => { if (qMap[h.ticker.toUpperCase()]) { h.currentPrice = qMap[h.ticker.toUpperCase()]; updated++; } });
+  saveHoldings(holdings);
+  renderAll();
+  btn.textContent = '🔄 刷新行情'; btn.disabled = false;
+  alert(`已更新 ${updated}/${tickers.length} 只标的价格`);
+}
+
+// ==================== EXPORT ====================
+function exportCSV() {
+  const holdings = loadHoldings(); if (holdings.length === 0) { alert('暂无数据'); return; }
+  const headers = ['名称','代码','板块','数量','均价(USD)','现价(USD)','市值(USD)','盈亏(USD)','盈亏%','备注'];
+  const rows = holdings.map(h => {
+    const mktVal = h.shares * h.currentPrice, pnl = mktVal - h.shares * h.avgCost;
+    const pnlPct = h.avgCost > 0 ? (pnl/(h.shares*h.avgCost)*100).toFixed(2) : '0';
+    const cat = CATEGORIES.find(c => c.id === h.category);
+    return [h.name, h.ticker, cat?cat.name:h.category, h.shares, h.avgCost.toFixed(2), h.currentPrice.toFixed(2), mktVal.toFixed(2), pnl.toFixed(2), pnlPct+'%', h.notes||''];
+  });
+  const csv = [headers, ...rows].map(r => r.map(c => '"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿'+csv], {type:'text/csv;charset=utf-8'}));
+  a.download = 'AI-portfolio-US-'+new Date().toISOString().slice(0,10)+'.csv'; a.click();
+}
+
+// ==================== UTILS ====================
+function generateId() { return 'h_'+Date.now()+'_'+Math.random().toString(36).slice(2,8); }
+function fmtUSD(n) { return '$'+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function fmtNum(n) { return Number(n).toLocaleString('en-US', {maximumFractionDigits:4}); }
+function escHtml(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+document.getElementById('modalOverlay').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeModal(); });
+setupSearch();
+populateCategorySelect();
+initData();
+</script>
+</body>
+</html>
